@@ -79,9 +79,9 @@ export const ONBOARDING_PAGES = [
   {
     topic: 'Find my playbook', icon: '📚', title: 'Which playbook has these formations?',
     openFinder: true,
-    body: 'Open Compare → Find my playbook. Browse by family, then tap each formation you want.',
+    body: 'Open Compare → Find my playbook. Browse by family, then choose Must have or Optional beside each formation.',
     points: [
-      'Try Nickel Over, 3-3-5 Penny, and 3-3-5 High Penny. Picks start as Must. Change a pick to Nice if it is optional.',
+      'Try Nickel Over, 3-3-5 Penny, and 3-3-5 High Penny. The checkbox fills when you choose either priority.',
       'Tap View matching playbooks. Books that meet every Must appear first. Closest alternatives list the required formations they are missing.',
       'Select two books and tap Compare 2 playbooks to see what each includes. Edit picks keeps your selections.',
     ],
