@@ -112,7 +112,9 @@ export default function App() {
   const recommendation = useMemo(() => recommend(recommendationInput), [recommendationInput]);
 
   // ── Navigation — cleans up plan-specific UI when leaving plan/notes ───────────
-  const navigate = useCallback((newStep) => {
+  const [startInFinder, setStartInFinder] = useState(false);
+  const navigate = useCallback((newStep, openFinder = false) => {
+    setStartInFinder(newStep === "compare" && openFinder === true);
     setPlayArtFormation(null);
     if (newStep !== "plan" && newStep !== "notes") {
       setSelFm(null);
@@ -251,9 +253,9 @@ export default function App() {
         navigate("plan");
         document.getElementById('root')?.scrollTo(0, 0);
       }} />}
-      {step === "scout"   && <ScoutScreen   key="scout"   {...sharedProps} />}
+      {step === "scout"   && <ScoutScreen key="scout" {...sharedProps} onOpenPlaybookFinder={() => navigate("compare", true)} />}
       {step === "plan"    && <GamePlanScreen key="plan"    {...sharedProps} />}
-      {step === "compare" && <CompareScreen  key="compare" compareA={compareA} setCompareA={setCompareA} compareB={compareB} setCompareB={setCompareB} setStep={navigate} />}
+      {step === "compare" && <CompareScreen  key="compare" startInFinder={startInFinder} compareA={compareA} setCompareA={setCompareA} compareB={compareB} setCompareB={setCompareB} setStep={navigate} />}
       {step === "macros"  && <MacroBuilder key="macros" />}
       {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Art…</div>}><PlayArtBuilder initialFormation={playArtFormation} /></Suspense>}
       {step === "info"    && <FormationInfo key="info" onCustomize={(name) => { navigate("playart"); setPlayArtFormation(name); }} />}

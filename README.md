@@ -26,7 +26,7 @@ Selecting a team resets run/pass tendency to **Balanced**: the preset describes 
 | **Plan** | Personalized exact-call rankings, four layouts, a compact call mix, setup and coaching, optional match checks, and situation-aware alternatives. |
 | **Call Sheet** | Two-page PDF, in-app preview with zoom, export-only editor, iPhone/iPad sharing, and direct desktop download. |
 | **Compare** | Two-playbook comparison, shared/unique formations, and alphabetical scrolling school lists for each defensive playbook. |
-| **Find my playbook** | Formation search, family filters, Must/Nice priorities, bulk selection, remembered choices, Undo, and ranked exact or closest matches. |
+| **Find my playbook** | Browse formation families, set Must/Nice priorities, see ranked matches, and compare two playbooks in a grid. |
 | **Forms** | Personnel and alignment reference, strengths/risks, formation comparison overlays, and links to Customize and Match Responsibilities. |
 | **Macros** | 62 problem-based adjustment recipes; select up to 10 for a reference loadout with setup, user responsibilities, and tradeoffs. |
 | **Play Art — Beta** | Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
@@ -96,9 +96,13 @@ Open **Call Sheet** from Plan. **Save PDF**, **View PDF**, and **Edit call sheet
 
 **Forms → Compare formations** overlays two catalog alignments. Each side uses **Family → Formation** selection. Translucent red/blue circles with thin borders distinguish the layers; shared locations use a split marker. Hide a layer, inspect a marker, or show labels. **Compare** also sits next to **Customize** on formation detail. This compares starting alignments, not coverage behavior.
 
-**Compare → Find my playbook** upgrades the existing comparison workflow. Search with punctuation-free names such as `335`, use comma-separated alternatives, filter by family, or show prioritized selections only. Set **Must** and **Nice** per formation or in bulk, and Undo the last selection change. Select shown applies only to filtered rows.
+**Compare → Find my playbook** takes you through three steps:
 
-Books satisfying every Must rank by Nice coverage. When none satisfy all requirements, results explicitly list what is missing. Exact catalog names remain distinct. Start with three results and expand for more; open a result in Compare or view its schools. School lists scroll alphabetically rather than using previous/next pages.
+1. **Pick formations.** Expand a family and tap the formations you want. New picks default to **Must**; switch to **Nice** for optional picks. Picks are remembered on this browser.
+2. **View matches.** Books with every Must appear first, ranked by Nice matches. The closest alternatives list missing requirements. Open a book in Compare or view its alphabetical school list.
+3. **Compare two playbooks.** Select two results to see which picked formations each includes. **Edit picks** returns to your selections without clearing them.
+
+The **Find my playbook** topic in Scout → Guide walks through the same steps and opens the finder directly. Exact catalog names remain distinct.
 
 Team headers use full primary/secondary colors with contrasting text. Expanded light-mode details use a muted secondary color, or muted primary when secondary is white; the surrounding border remains consistent with the app theme.
 

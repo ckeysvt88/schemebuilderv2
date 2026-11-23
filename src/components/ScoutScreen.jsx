@@ -28,7 +28,7 @@ export default function ScoutScreen({
   profiles, saveProfiles, loadProfile,
   importMsg, exportProfiles, importProfiles,
   toggle, build,
-  navigateToNotes,
+  navigateToNotes, onOpenPlaybookFinder,
 }) {
   const [showPB, setShowPB] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
@@ -103,6 +103,7 @@ export default function ScoutScreen({
               ))}
             </div>
 
+            {onboarding.openFinder && <button onClick={() => { dismissOnboarding(); onOpenPlaybookFinder(); }} style={{ width: "100%", minHeight: 44, marginBottom: 12, color: "var(--color-text-1)", background: "var(--color-gold-surface)", border: "1px solid var(--color-gold)", borderRadius: "var(--r-md)" }}>Try Find My Playbook →</button>}
             <div style={{ display: "flex", justifyContent: "center", gap: 6, marginBottom: 12 }}>
               {ONBOARDING_PAGES.map((page, index) => <span key={page.title} style={{ width: index === onboardingPage ? 20 : 7, height: 7, borderRadius: 7, background: index === onboardingPage ? "var(--color-gold)" : "var(--color-border)", transition: "width 150ms ease" }} />)}
             </div>

@@ -39,3 +39,19 @@
 .ft-page :is(h1,h2,h3,strong,summary,label){color:var(--color-text-1)}
 
 .ft-page .ft-primary{color:var(--color-gold)}
+
+.pf-page .ft-header .ft-sub{margin-bottom:0}
+.pf-page .pf-summary{margin-bottom:12px}
+.pf-family{margin-bottom:8px}
+.pf-family summary span{float:right;margin-left:8px;color:var(--color-text-2);font-size:12px}
+.pf-page .pf-priority{flex-shrink:0;background:var(--color-gold-surface);border-color:var(--color-gold-border);min-width:70px}
+.pf-page .pf-book{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer;margin-bottom:6px;overflow-wrap:anywhere}
+.pf-book small,.pf-grid small{display:block;color:var(--color-text-2);font-size:11px;font-weight:400;margin-top:4px}
+.pf-footer{position:sticky;bottom:var(--nav-total);z-index:2;margin-top:16px;padding:8px 0;background:var(--color-bg)}
+.pf-footer button{width:100%}
+.pf-grid{table-layout:fixed;width:100%;border-collapse:collapse;background:var(--color-surface-1);font-size:13px}
+.pf-grid caption{text-align:left;color:var(--color-text-2);padding:0 0 10px}
+.pf-grid th,.pf-grid td{border:1px solid var(--color-border);padding:8px 6px;overflow-wrap:anywhere;text-align:center}
+.pf-grid th:first-child{text-align:left;width:42%}
+.pf-grid thead,.pf-grid tfoot{background:var(--color-surface-2)}
+.pf-grid .pf-present span{color:var(--color-success);font-size:18px;font-weight:700}

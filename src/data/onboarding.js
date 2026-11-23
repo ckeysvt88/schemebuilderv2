@@ -71,9 +71,19 @@ export const ONBOARDING_PAGES = [
     body: 'Use Teams, Compare, and Forms to prepare without rebuilding a scout from scratch.',
     points: [
       'Teams offers team profiles as a starting point. Change the scout when your actual opponent plays differently.',
-      'Compare shows which formations two defensive playbooks share and what each adds. Find my playbook matches your selected formations to books, showing included and missing formations. Use Must/Nice priorities, search, and bulk selection to handle large formation lists. Your priorities are remembered on this browser.',
+      'Compare shows which formations two defensive playbooks share and what each adds.',
       'On Forms, Compare formations overlays two starting alignments. You can also open Compare beside Customize on a formation detail.',
       'Forms explains alignments, personnel, strengths, and weaknesses. Customize opens that formation in Play Art. Match responsibilities animates the available coverage checks: follow a defender, pause, scrub, and change the receiver releases. These are schematic teaching examples.',
+    ],
+  },
+  {
+    topic: 'Find my playbook', icon: '📚', title: 'Which playbook has these formations?',
+    openFinder: true,
+    body: 'Open Compare → Find my playbook. Browse by family, then tap each formation you want.',
+    points: [
+      'Try Nickel Over, 3-3-5 Penny, and 3-3-5 High Penny. Picks start as Must. Change a pick to Nice if it is optional.',
+      'Tap View matching playbooks. Books that meet every Must appear first. Closest alternatives list the required formations they are missing.',
+      'Select two books and tap Compare 2 playbooks to see what each includes. Edit picks keeps your selections.',
     ],
   },
   {

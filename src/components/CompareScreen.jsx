@@ -44,8 +44,8 @@ function FmList({ fms, borderColor }) {
   );
 }
 
-export default function CompareScreen({ compareA, setCompareA, compareB, setCompareB }) {
-  const [finderOpen, setFinderOpen] = useState(false);
+export default function CompareScreen({ compareA, setCompareA, compareB, setCompareB, startInFinder = false }) {
+  const [finderOpen, setFinderOpen] = useState(startInFinder);
   const [savedPreferences] = useState(readPlaybookPreferences);
   const [wanted, setWanted] = useState(savedPreferences.wanted);
   const [priorities, setPriorities] = useState(savedPreferences.priorities);
