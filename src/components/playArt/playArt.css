@@ -159,5 +159,39 @@
 #sb-play-art .nm-setup-check{margin:10px 0;color:var(--nm-text)}
 #sb-play-art :is(h1,h2,h3,p,strong,label,summary){color:inherit}
 
-#sb-play-art .nm-play-picker{grid-column:1/-1}
-#sb-play-art .nm-play-picker[hidden]{display:none}
+/* The field matches the stock play diagrams: same turf, same job colors, and
+   dark in both themes so the colors keep their contrast. */
+#sb-play-art .nm-stage{--nm-turf:#10231b;--nm-stripe:#142b21;--nm-line:rgb(255 255 255 / .1);--nm-field-gold:#d4a020;--nm-field-text:#fff;--nm-grass:#10231b;
+ --nm-deep:#3f7ff0;--nm-curl:#a565ee;--nm-seam:#cfa8f5;--nm-flat:#4cc3d2;--nm-hook:#e3e38a;--nm-vertical:#a9c95a;--nm-spy:#f0a04b;--nm-rush:#ff5b4d;--nm-contain:#ff7fd0;--nm-man:#fff}
+#sb-play-art .nm-field{height:auto;border:0;border-radius:10px;background:var(--nm-turf)}
+#sb-play-art .nm-field svg{height:100%}
+#sb-play-art .nm-field svg .nm-name-tag{font:600 10px var(--font-sans);fill:#dbe8e0;paint-order:stroke;stroke:#0a1612;stroke-width:2.5px;stroke-linejoin:round}
+#sb-play-art .nm-player .nm-glyph{display:none}
+#sb-play-art .nm-player[aria-pressed=true]:after{width:26px;height:26px;border:2.5px solid #ffc83d}
+#sb-play-art .nm-player.nm-changed:before{width:26px;height:26px;border-color:#ffc83d}
+#sb-play-art .nm-comparison-ghost{stroke:#a9c0b4}
+#sb-play-art .nm-comparison-move,#sb-play-art .nm-comparison-original path,#sb-play-art .nm-comparison-original ellipse,#sb-play-art .nm-comparison-original circle{stroke:#a9c0b4}
+
+#sb-play-art .nm-start{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:10px;padding:10px 12px;text-align:left;border-color:var(--nm-gold-border);border-radius:8px}
+#sb-play-art .nm-start span{min-width:0}
+#sb-play-art .nm-start small,#sb-play-art .nm-start em{display:block;font:400 12px var(--font-sans);color:var(--nm-muted)}
+#sb-play-art .nm-start strong{display:block;font:700 18px/1.25 var(--font-sans);margin:1px 0 2px;overflow-wrap:anywhere}
+#sb-play-art .nm-start b{flex:none;font:700 13px var(--font-sans);color:var(--nm-gold)}
+#sb-play-art .nm-compare{grid-template-columns:1fr 1fr auto}
+#sb-play-art .nm-restore{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;font-size:13px;color:var(--nm-muted)}
+#sb-play-art .nm-responsibilities{width:100%;margin-top:10px;color:var(--nm-gold);border-color:var(--nm-gold-border)}
+
+/* Job picker: a sheet above the menu, so the play stays in view while you edit. */
+#sb-play-art .nm-editor{position:fixed;z-index:84;left:0;right:0;bottom:var(--nav-total);width:auto;max-width:720px;max-height:46dvh;overflow-y:auto;margin:0 auto;padding:12px 12px 14px;background:var(--nm-paper);border:1px solid var(--nm-gold-border);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgb(0 0 0 / .35)}
+#sb-play-art .nm-editor-head{align-items:flex-start;gap:12px;margin-bottom:10px}
+#sb-play-art .nm-editor-head h3{font-size:17px}
+#sb-play-art .nm-editor-head h3 span{display:inline;font-size:13px}
+#sb-play-art .nm-editor .nm-selected-desc{margin:3px 0 0;font-size:13px;line-height:1.35;color:var(--nm-muted)}
+#sb-play-art .nm-editor .nm-selected-desc b{color:var(--nm-text)}
+#sb-play-art .nm-editor-head button{min-height:44px;flex:none}
+#sb-play-art .nm-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+#sb-play-art .nm-jobs button{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 9px;text-align:left;font-size:13px;line-height:1.15}
+#sb-play-art .nm-jobs i{flex:none;width:11px;height:11px;border-radius:50%;border:1px solid rgb(0 0 0 / .35)}
+#sb-play-art [data-clear-art]{width:100%;margin-top:8px}
+#sb-play-art .nm-comparison-summary{min-height:44px;margin-bottom:0}
+#sb-play-art .nm-hint{margin:0 0 8px}

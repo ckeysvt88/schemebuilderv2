@@ -20,6 +20,12 @@ export function decodePlay(data, formation, call) {
   });
 }
 
+// Where each defender lines up, and his landmark when a play is chosen.
+export function startingSpots(data, formation, call) {
+  const players = call ? decodePlay(data, formation, call) : data?.DIAGRAMS?.[formation]?.p.map(([id, x, y]) => ({ id, x, y }));
+  return players ? Object.fromEntries(players.map(p => [p.id, p])) : null;
+}
+
 export function deepShape(x) {
   if (Math.abs(x - 236) < 12 || Math.abs(x - 765) < 12) return 'half';
   if ([155, 500, 844].some(center => Math.abs(x - center) < 10)) return 'third';

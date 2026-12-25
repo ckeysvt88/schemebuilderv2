@@ -3,14 +3,14 @@ import { JOBS, decodePlay, jobText, playSummary, userDefender, zoneRadius } from
 import useDiagrams from './useDiagrams.js';
 import './playDiagram.css';
 
-function Field({ clip }) {
+function Field({ clip, k }) {
   return <g aria-hidden="true">
-    <rect width="1000" height="450" fill="var(--pd-turf)" />
+    <rect width="1000" height={450 * k} fill="var(--pd-turf)" />
     <g clipPath={`url(#${clip})`}>
-      {[0, 2, 4].map(i => <rect key={i} y={i * 80 - 14} width="1000" height="80" fill="var(--pd-stripe)" />)}
-      {[66, 146, 226, 306].map(y => <line key={y} x1="0" x2="1000" y1={y} y2={y} stroke="var(--pd-line)" strokeWidth="2" />)}
-      {[330, 670].map(x => Array.from({ length: 20 }, (_, i) => <line key={`${x}-${i}`} x1={x - 7} x2={x + 7} y1={2 + i * 16} y2={2 + i * 16} stroke="var(--pd-line)" strokeWidth="2" />))}
-      <line x1="0" x2="1000" y1="390" y2="390" stroke="var(--pd-los)" strokeWidth="4" />
+      {[0, 2, 4].map(i => <rect key={i} y={(i * 80 - 14) * k} width="1000" height={80 * k} fill="var(--pd-stripe)" />)}
+      {[66, 146, 226, 306].map(y => <line key={y} x1="0" x2="1000" y1={y * k} y2={y * k} stroke="var(--pd-line)" strokeWidth="2" />)}
+      {[330, 670].map(x => Array.from({ length: 20 }, (_, i) => <line key={`${x}-${i}`} x1={x - 7} x2={x + 7} y1={(2 + i * 16) * k} y2={(2 + i * 16) * k} stroke="var(--pd-line)" strokeWidth="2" />))}
+      <line x1="0" x2="1000" y1={390 * k} y2={390 * k} stroke="var(--pd-los)" strokeWidth="4" />
     </g>
   </g>;
 }
@@ -30,17 +30,20 @@ function youLabel(p, players) {
   return dir ? { x: p.x + dir * 34, y: p.y + 11, textAnchor: dir > 0 ? 'start' : 'end' } : { x: p.x, y: p.y + (p.ey < p.y ? 56 : -34), textAnchor: 'middle' };
 }
 
-function Art({ players, full, selected, onSelect, you, label }) {
+// tall stretches the depth of the field, not the symbols, for the pop-out.
+function Art({ players: source, full, tall, selected, onSelect, you, label }) {
+  const k = tall ? 1.7 : 1;
+  const players = tall ? source.map(p => ({ ...p, y: p.y * k, ey: p.ey * k })) : source;
   const uid = useId().replace(/:/g, '');
   const zones = players.filter(p => !['rush', 'contain', 'man', 'spy'].includes(p.job));
   const dim = p => selected && selected !== p.id ? .28 : 1;
-  return <svg className="pd-art" viewBox="0 0 1000 450" role={full ? 'group' : 'img'} aria-label={label}>
+  return <svg className="pd-art" viewBox={`0 0 1000 ${450 * k}`} role={full ? 'group' : 'img'} aria-label={label}>
     <defs>
-      <clipPath id={`${uid}c`}><rect width="1000" height="450" /></clipPath>
+      <clipPath id={`${uid}c`}><rect width="1000" height={450 * k} /></clipPath>
       {['rush', 'contain'].map(job => <marker key={job} id={`${uid}${job}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill={JOBS[job].color} /></marker>)}
     </defs>
-    <Field clip={`${uid}c`} />
-    {zones.map(p => { const [rx, ry] = zoneRadius(p); return <ellipse key={p.id} cx={p.ex} cy={p.ey} rx={rx} ry={ry} fill={JOBS[p.job].color} fillOpacity=".3" stroke={JOBS[p.job].color} strokeOpacity=".75" strokeWidth="3" opacity={dim(p)} />; })}
+    <Field clip={`${uid}c`} k={k} />
+    {zones.map(p => { const [rx, ry] = zoneRadius(p); return <ellipse key={p.id} cx={p.ex} cy={p.ey} rx={rx} ry={ry * (k > 1 ? 1.25 : 1)} fill={JOBS[p.job].color} fillOpacity=".3" stroke={JOBS[p.job].color} strokeOpacity=".75" strokeWidth="3" opacity={dim(p)} />; })}
     {players.map(p => p.job === 'spy' ? <circle key={p.id} cx={p.x} cy={p.y} r="32" fill={JOBS.spy.color} fillOpacity=".32" stroke={JOBS.spy.color} strokeWidth="3" opacity={dim(p)} />
       : p.job === 'man' ? <circle key={p.id} cx={p.x} cy={p.y} r="23" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="3" strokeDasharray="8 7" opacity={dim(p)} />
         : <line key={p.id} x1={p.x} y1={p.y} x2={p.ex} y2={p.ey} stroke={JOBS[p.job].color} strokeWidth={full ? 8 : 10} strokeLinecap="round" opacity={dim(p)}
@@ -64,7 +67,7 @@ export function PlayThumb({ data, formation, call }) {
   return <span className="pd-thumb" aria-hidden="true"><Art players={players} /></span>;
 }
 
-export default function PlayDiagram({ formation, call, position, showKey = true }) {
+export default function PlayDiagram({ formation, call, position, showKey = true, tall = false }) {
   const data = useDiagrams();
   const [selected, setSelected] = useState(null);
   const players = data ? decodePlay(data, formation, call) : null;
@@ -74,7 +77,7 @@ export default function PlayDiagram({ formation, call, position, showKey = true 
   const shown = players.find(p => p.id === (selected || you));
   const jobs = [...new Set(players.map(p => p.job))];
   return <figure className="pd-full">
-    <Art players={players} full selected={selected} you={you} onSelect={id => setSelected(current => current === id ? null : id)} label={`${call} from ${formation}. ${playSummary(players)}. Tap a defender for his job.`} />
+    <Art players={players} full tall={tall} selected={selected} you={you} onSelect={id => setSelected(current => current === id ? null : id)} label={`${call} from ${formation}. ${playSummary(players)}. Tap a defender for his job.`} />
     <figcaption>
       <p className="pd-read" aria-live="polite">{shown ? <><strong>{shown.id === you && !selected ? `You · ${shown.id}` : shown.id}</strong> {jobText(shown)}</> : 'Tap a defender to see his job.'}</p>
       <p className="pd-count">{playSummary(players)}</p>

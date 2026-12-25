@@ -125,7 +125,7 @@ export default function App() {
     setStep(newStep);
   }, []);
 
-  const customizePlay = (formation, call) => { navigate("playart"); setPlayArtStart({ formation, call }); };
+  const customizePlay = (formation, call) => { navigate("playart"); setPlayArtStart({ formation, call, blank: !call }); };
 
   // ── Helpers ───────────────────────────────────────────────────────────────────
   const saveProfiles = (updater) => {
@@ -265,7 +265,7 @@ export default function App() {
       {step === "plan"    && <GamePlanScreen key="plan"    {...sharedProps} />}
       {step === "compare" && <CompareScreen  key="compare" startInFinder={startInFinder} compareA={compareA} setCompareA={setCompareA} compareB={compareB} setCompareB={setCompareB} setStep={navigate} />}
       {step === "macros"  && <MacroBuilder key="macros" />}
-      {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Art…</div>}><PlayArtBuilder initialFormation={playArtStart?.formation} initialCall={playArtStart?.call} /></Suspense>}
+      {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Art…</div>}><PlayArtBuilder initialFormation={playArtStart?.formation} initialCall={playArtStart?.call} blank={playArtStart?.blank} /></Suspense>}
       {step === "info"    && <FormationInfo key="info" onCustomize={customizePlay} />}
       {step === "notes"   && <NotesScreen    key={"notes" + (notesInitProfile || "")}   profiles={profiles} setStep={navigate} initProfile={notesInitProfile} handleShare={handleShare} shareToast={shareToast} />}
       </ErrorBoundary>

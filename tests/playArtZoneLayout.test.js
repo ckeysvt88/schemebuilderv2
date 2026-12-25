@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutCoverageZones } from '../src/components/playArt/zoneLayout.js';
+import { defaultDrop, layoutCoverageZones } from '../src/components/playArt/zoneLayout.js';
 import { PLAY_ART_FORMATIONS } from '../src/components/playArt/catalog.js';
 
 function setup(players, overrides = {}) {
@@ -31,7 +31,7 @@ test('same-lane hook curls separate by defender order without changing their sid
   const [left, right] = draw(players, state);
   assert.ok(left.x < right.x);
   assert.ok(right.x < 160);
-  assert.equal(left.depth, 6); assert.equal(right.depth, 6);
+  assert.equal(left.depth, defaultDrop.hook); assert.equal(right.depth, defaultDrop.hook);
   assert.equal(left.y, right.y);
   assert.ok(right.x - left.x > .8 * (left.rx + right.rx), 'avoid heavy duplicate-symbol overlap');
   assert.equal(JSON.stringify(state), original);
@@ -91,7 +91,7 @@ test('crowded custom zones stay finite and bounded in every supported formation 
       assert.ok(zone.x - zone.rx >= 24 - .001 && zone.x + zone.rx <= width - 24 + .001, name);
       assert.ok(zone.rx >= (width - 48) * .11 * .95 - 1e-9, name);
       assert.ok(zone.ry >= (width - 48) * .11 * .37 * .95 - 1e-9, name);
-      assert.equal(zone.depth, 6, name);
+      assert.equal(zone.depth, defaultDrop.hook, name);
     }
     assert.equal(JSON.stringify(state), original, name);
   }
@@ -101,7 +101,7 @@ test('shading biases only LB hook curls; numeric drops stay authoritative', () =
   const players=PLAY_ART_FORMATIONS['Nickel Over'];
   const state=setup(players,{SLB1:{job:'hook'},SLB2:{job:'vertical'},FS:{job:'hook'},CB1:{job:'third'}});
   const base=Object.fromEntries(draw(players,state).map(z=>[z.id,z]));
-  for(const [shading,depth] of [['underneath',5],['overtop',7],['default',6]]){
+  for(const [shading,depth] of [['underneath',defaultDrop.hook-1],['overtop',defaultDrop.hook+1],['default',defaultDrop.hook]]){
     state.zones.shading=shading;
     for(const z of draw(players,state)){
       assert.equal(z.depth,z.id==='SLB1'?depth:base[z.id].depth);

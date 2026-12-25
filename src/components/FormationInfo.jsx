@@ -5,7 +5,7 @@ import { canCustomizeFormation } from './playArt/catalog.js';
 import { useState, useMemo, useEffect } from 'react';
 import { FDB } from '../data/formations.js';
 import { TRAIT_LABELS } from '../data/traits.js';
-import { getCapabilities } from '../data/plays.js';
+import { getCapabilities, PLAYS } from '../data/plays.js';
 import { ALIGN, groupOf, alignCounts } from '../data/alignments.js';
 
 const PRI = {
@@ -120,9 +120,12 @@ export default function FormationInfo({ onCustomize }) {
   const [responsibilities,setResponsibilities] = useState(false);
   const [fam, setFam] = useState(null);
   const [sel, setSel] = useState(null);
+  const [showArt, setShowArt] = useState(false);
 
   useEffect(() => { window.scrollTo(0, 0); document.getElementById('root')?.scrollTo(0, 0); }, []);
   useEffect(() => { if (sel) { window.scrollTo(0, 0); document.getElementById('root')?.scrollTo(0, 0); } }, [sel]);
+
+  const openArt = on => { setShowArt(on); document.getElementById('root')?.scrollTo(0, 0); };
 
   const names = useMemo(() => Object.keys(FDB), []);
   const inFam = useMemo(() => fam ? names.filter(n => n !== "Prevent 3-Deep" && FAMILIES.find(f => f.id === fam).test(n)) : [], [fam, names]);
@@ -157,7 +160,7 @@ export default function FormationInfo({ onCustomize }) {
           {!sel && <div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}><button className="ft-action" onClick={() => setComparing(true)}>Compare formations</button><button className="ft-action" onClick={()=>setResponsibilities(true)}>Match Responsibilities · Beta</button></div>}
           {sel && (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 5 }}>
-              <button style={{ ...smallBtn, minHeight: 32, padding: "0 8px", whiteSpace: "nowrap" }} onClick={() => setSel(null)}>← All</button>
+              <button style={{ ...smallBtn, minHeight: 32, padding: "0 8px", whiteSpace: "nowrap" }} onClick={() => { setSel(null); setShowArt(false); }}>← All</button>
               <button style={{ ...smallBtn, opacity: selIdx > 0 ? 1 : 0.35, cursor: selIdx > 0 ? "pointer" : "default", width: 28, padding: 0, minHeight: 32 }}
                 onClick={goPrev} disabled={selIdx <= 0} aria-label="Previous formation">‹</button>
               <span style={{ fontSize: 10, color: "var(--color-text-3)", fontFamily: "var(--font-mono)", minWidth: 30, textAlign: "center" }}>
@@ -211,17 +214,31 @@ export default function FormationInfo({ onCustomize }) {
           </>)}
         </>)}
 
+        {/* ── Play Art: every play in this formation ── */}
+        {sel && d && showArt && (<>
+          <div className="fi-title" style={{ marginTop: 2 }}>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: 22, fontWeight: 700, color: "var(--color-gold-bright)" }}>{sel}</div>
+            <button type="button" onClick={() => openArt(false)}>‹ Formation</button>
+          </div>
+          {PLAYS[sel]?.length > 0 ? <PlayBrowser key={sel} formation={sel} onCustomize={onCustomize} />
+            : <p style={{ fontSize: 14, color: "var(--color-text-2)" }}>This formation has no play list yet.</p>}
+        </>)}
+
         {/* ── Detail ── */}
-        {sel && d && (<>
+        {sel && d && !showArt && (<>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "start", gap: 8, marginTop: 2 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minHeight: 32 }}>
               <span style={pill(pri.c)}>{pri.l.toUpperCase()}</span>
               <span style={pill("var(--color-text-3)")}>{d.personnel.toUpperCase()}</span>
               <span style={pill("var(--color-gold)")}>BLITZ BASE {d.blitzBase}%</span>
             </div>
-            <div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}><button style={{...smallBtn,minHeight:32}} onClick={()=>setResponsibilities(true)}>Match Responsibilities · Beta</button><button style={{...smallBtn,minHeight:32}} onClick={() => setComparing(true)}>Compare</button>{canCustomizeFormation(sel) && onCustomize && <button style={{ ...smallBtn, minHeight: 32, whiteSpace: "nowrap", color: "var(--color-gold)", borderColor: "var(--color-gold-border)", background: "var(--color-gold-surface)" }} onClick={() => onCustomize(sel)}>Customize</button>}</div>
+            <div style={{display:"flex",gap:6,flexWrap:"wrap"}}><button style={{...smallBtn,minHeight:32}} onClick={()=>setResponsibilities(true)}>Match Responsibilities · Beta</button><button style={{...smallBtn,minHeight:32}} onClick={() => setComparing(true)}>Compare</button></div>
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 22, fontWeight: 700, color: "var(--color-gold-bright)", margin: "12px 0 9px" }}>{sel}</div>
+          <div className="fi-actions">
+            {PLAYS[sel]?.length > 0 && <button type="button" onClick={() => openArt(true)}>Play Art<span>{PLAYS[sel].length} plays</span></button>}
+            {canCustomizeFormation(sel) && onCustomize && <button type="button" onClick={() => onCustomize(sel)}>Customize</button>}
+          </div>
           <div style={{ fontSize: 13.5, color: "var(--color-text-1)", lineHeight: 1.55 }}>{d.desc}</div>
 
           {/* Personnel — diagram-derived when alignment art exists */}
@@ -251,9 +268,6 @@ export default function FormationInfo({ onCustomize }) {
               </div>
             </>);
           })()}
-
-          <div style={goldHead}>Every play</div>
-          <PlayBrowser key={sel} formation={sel} onCustomize={onCustomize} />
 
           {/* Play structure (from art) */}
           {cap ? (<>

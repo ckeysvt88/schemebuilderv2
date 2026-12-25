@@ -4,7 +4,9 @@ import * as data from '../src/data/playDiagrams.js';
 import { PLAYS } from '../src/data/plays.js';
 import { FDB } from '../src/data/formations.js';
 import { ALIGN } from '../src/data/alignments.js';
-import { JOBS, decodePlay, jobText, playSummary, toBuilderAssignments, userDefender } from '../src/components/playDiagram/diagram.js';
+import { PLAY_ART_FORMATIONS } from '../src/components/playArt/catalog.js';
+import { layoutCoverageZones } from '../src/components/playArt/zoneLayout.js';
+import { JOBS, decodePlay, jobText, playSummary, startingSpots, toBuilderAssignments, userDefender } from '../src/components/playDiagram/diagram.js';
 
 const all = Object.entries(data.DIAGRAMS).flatMap(([f, d]) => Object.keys(d.plays).map(call => [f, call]));
 
@@ -56,4 +58,35 @@ test('the highlighted user defender follows the saved position', () => {
   assert.match(userDefender(players, 'safety'), /^FS/);
   assert.match(userDefender(players, 'slot'), /^SLCB/);
   assert.match(userDefender(players, 'line'), /^(RRE|DT|NT)/);
+});
+
+test('the builder draws every untouched play zone exactly where the diagram has it', () => {
+  const W = 1000, scale = 16, los = 390;
+  for (const [formation, call] of all) {
+    const players = PLAY_ART_FORMATIONS[formation], spots = startingSpots(data, formation, call), a = toBuilderAssignments(decodePlay(data, formation, call), call);
+    assert.deepEqual(Object.keys(spots).sort(), players.map(p => p[0]).sort(), formation);
+    const landmarks = Object.fromEntries(Object.values(spots).map(p => [p.id, { x: p.ex, depth: (los - p.ey) / scale }]));
+    const shown = { a, zones: { flats: 'default', curls: 'default', hooks: 'default', shading: 'default' }, team: { sDepth: 'default' } };
+    for (const z of layoutCoverageZones(players, shown, spots, W, scale, los, { margin: 4, landmarks })) {
+      assert.ok(Math.abs(z.x - spots[z.id].ex) < .01 && Math.abs(z.y - spots[z.id].ey) < .01, `${formation} · ${call}: ${z.id}`);
+    }
+  }
+});
+
+test('every formation the builder offers has a starting spot for all eleven defenders', () => {
+  for (const [formation, players] of Object.entries(PLAY_ART_FORMATIONS)) {
+    const spots = startingSpots(data, formation, '');
+    if (!spots) { assert.ok(!data.DIAGRAMS[formation], formation); continue; }
+    for (const [id] of players) assert.ok(Number.isFinite(spots[id]?.x), `${formation}: ${id}`);
+  }
+});
+
+test('a changed job sits beside the starting play instead of moving it', () => {
+  const formation = '4-2-5 Even', call = 'Cover 3 Sky', players = PLAY_ART_FORMATIONS[formation], spots = startingSpots(data, formation, call);
+  const a = toBuilderAssignments(decodePlay(data, formation, call), call);
+  a.FS = { job: 'hook', area: 'right', shade: 'default' };
+  const landmarks = Object.fromEntries(Object.values(spots).filter(p => p.id !== 'FS').map(p => [p.id, { x: p.ex, depth: (390 - p.ey) / 16 }]));
+  const zones = Object.fromEntries(layoutCoverageZones(players, { a, zones: { flats: 'default', curls: 'default', hooks: 'default' }, team: { sDepth: 'default' } }, spots, 1000, 16, 390, { margin: 4, landmarks }).map(z => [z.id, z]));
+  assert.ok(Math.abs(zones.SLB1.x - spots.SLB1.ex) < .01);
+  assert.ok(Math.abs(zones.FS.x - zones.SLB1.x) > zones.FS.rx);
 });
