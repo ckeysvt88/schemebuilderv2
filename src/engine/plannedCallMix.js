@@ -10,7 +10,7 @@ import { isFourthAndShort, isLongYardageCall, scoreWithoutLead } from './callPol
 // Separate game-plan selection from isolated-call fit. These budgets
 // are ordinal policy choices to review, not success probabilities or a claim
 // about how often an opponent adapts. Never mutate matchup scores or scout tags.
-export const MIX_POLICY = Object.freeze({ maxFitLoss: 8, maxThreatLoss: 18, threatFloor: 35, maxCalls: 4 });
+export const MIX_POLICY = Object.freeze({ maxFitLoss: 8, fourthShortPressureLoss: 14, maxThreatLoss: 18, threatFloor: 35, maxCalls: 4 });
 const TEMPO = new Set(['hurry_up', 'no_huddle', 'tempo_shift']);
 const key = candidate => `${candidate.formation}::${candidate.call.name}`;
 
@@ -78,9 +78,9 @@ function projectedResponseGrade(candidate, response, result, traits) {
   return grades.reduce((sum, grade) => sum + grade, 0) / grades.length;
 }
 
-export function eligible(anchor, candidate, result, traits, tempo) {
+export function eligible(anchor, candidate, result, traits, tempo, maxFitLoss = MIX_POLICY.maxFitLoss) {
   if (!describe(candidate) || candidate.call.matchup.status !== 'verified' || !Number.isFinite(candidate.call.sc)) return false;
-  if (scoreWithoutLead(candidate.call) < scoreWithoutLead(anchor.call) - MIX_POLICY.maxFitLoss || !assessCallRisk(candidate.call, traits, result.purpose.coverageKey).eligible) return false;
+  if (scoreWithoutLead(candidate.call) < scoreWithoutLead(anchor.call) - maxFitLoss || !assessCallRisk(candidate.call, traits, result.purpose.coverageKey).eligible) return false;
   if (result.purpose.coverageKey === '3lg' && !isLongYardageCall(candidate.call.name, stockPlay(candidate))) return false;
   if (result.gameObjective.id === 'no_quick_td' && getPressureProfile(candidate.call).extraRush) return false;
   if (tempo && candidate.formation !== anchor.formation) return false;
@@ -142,19 +142,20 @@ export function buildPlannedCallMix(result, traits = []) {
   const tempo = traits.some(t => TEMPO.has(t));
   const isolated = result.planningSelection?.isolatedBest;
   const guard = isolated && candidates.find(c => c.formation === isolated.formation && c.call.name === isolated.call);
-  const pool = candidates.filter(c => key(c) !== key(anchor) && eligible(anchor, c, result, traits, tempo)
-    && (!guard || eligible(guard, c, result, traits, tempo)));
+  const within = maxFitLoss => candidates.filter(c => key(c) !== key(anchor) && eligible(anchor, c, result, traits, tempo, maxFitLoss)
+    && (!guard || eligible(guard, c, result, traits, tempo, maxFitLoss)));
+  const pool = within(MIX_POLICY.maxFitLoss);
   const chosen = [anchor], calls = [entry(anchor, anchor, 'foundation')];
   const startingSignature = c => assessAuthoredSetup(c.formation,c.call.name,c.call.adjustmentPlan?.settings || [])?.preSnap?.signature;
   const anchorSignature = startingSignature(anchor);
   const sameAuthoredLook = c => !!anchorSignature && startingSignature(c) === anchorSignature;
 
 
-  function choose(role, reference, sameFormation = false, pressureOnly = false, manOnly = false) {
+  function choose(role, reference, sameFormation = false, pressureOnly = false, manOnly = false, from = pool) {
     const structure = describe(reference), response = structure.response;
     const referenceGrade = projectedResponseGrade(reference, response, result, traits);
     const usedSignatures = new Set(chosen.map(c => describe(c).signature));
-    const options = pool.filter(c => !chosen.some(p => key(p) === key(c))
+    const options = from.filter(c => !chosen.some(p => key(p) === key(c))
       && !usedSignatures.has(describe(c).signature)
       && (!sameFormation || c.formation === anchor.formation)
       && (!manOnly || describe(c).family === 'man')
@@ -191,8 +192,12 @@ export function buildPlannedCallMix(result, traits = []) {
   // Prefer changing coverage from the same formation over announcing a new
   // package. Also anticipate the counter to the variation, not only the base.
   const pressureAllowed = !anchorStructure.pressure && result.gameObjective.id !== 'no_quick_td';
-  // 4th and short: pressure is the second call, from the same front if possible.
-  if (isFourthAndShort(result.context) && pressureAllowed && !choose('conditional-pressure', anchor, true, true)) choose('conditional-pressure', anchor, false, true);
+  // 4th and short: pressure is the second call (CK 2026-12-25), from the same front
+  // if possible. It gets a wider fit budget; every threat safeguard still applies.
+  if (isFourthAndShort(result.context) && pressureAllowed) {
+    const heat = within(MIX_POLICY.fourthShortPressureLoss).filter(c => c.call.matchup.facts.deep > 0);
+    if (!choose('conditional-pressure', anchor, true, true, false, heat)) choose('conditional-pressure', anchor, false, true, false, heat);
+  }
   if (!choose('coverage-variation', anchor, true)) choose('coverage-variation', anchor);
   if (chosen.length > 1) choose('response-counter', chosen[1]);
   if (calls.length < MIX_POLICY.maxCalls) choosePressureLook();

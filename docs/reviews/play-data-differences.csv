@@ -1,200 +1,179 @@
-formation,play,stored,art
-3-3-5 3 High,3 Double Buzz,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-3-5 3 High,3 Double Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-3-5 3 High,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-3-3-5 3 High,Cover 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0
-3-3-5 3 High,Cover 4 Quarters,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0
-3-3-5 3 High,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0
-3-3-5 3 High,Cover 6 Invert,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0
-3-3-5 3 High,Tampa 2 Spy,rush4 deep2 und4 man0 spy1 cont0,rush3 deep2 und5 man0 spy1 cont0
-3-3-5 3 High Odd,2 Invert Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0
-3-3-5 3 High Odd,3 Double Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-3-5 3 High Odd,3 Double Sky,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-3-5 3 High Odd,Cover 3 Man,rush4 deep3 und0 man4 spy0 cont0,rush3 deep3 und0 man5 spy0 cont0
-3-3-5 3 High Odd,Cover 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0
-3-3-5 3 High Odd,Cover 4 Quarters,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0
-3-3-5 3 High Odd,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0
-3-3-5 3 High Odd,Cover 6 Invert,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0
-3-3-5 3 High Odd,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-3-3-5 3 High Odd,Tampa 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0
-3-3-5 3 High Penny,3 Double Buzz,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-3-5 3 High Penny,3 Double Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-3-5 3 High Penny,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-3-3-5 3 High Penny,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0
-3-3-5 Mint,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-3-3-5 Mint,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-3-3-5 Mint,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-3-3-5 Mint,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-3-3-5 Mint,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-3-3-5 Odd Ghost,Cover 1 Dbl Hook,rush4 deep1 und2 man4 spy0 cont0,rush3 deep1 und2 man5 spy0 cont0
-3-3-5 Odd Ghost,Cover 2 Tampa Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0
-3-3-5 Odd Ghost,Cover 3 Sky Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-3-5 Over Flex,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-3-3-5 Over Flex,CB Bench Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-3-3-5 Over Flex,Cover 4 Drop Field,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-3-3-5 Over Flex,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-3-3-5 Split,Cover 1 SS Blitz,rush4 deep1 und0 man6 spy0 cont0,rush5 deep1 und0 man5 spy0 cont0
-3-3-5 Split,Double Edge Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-3-3-5 Stack,Cover 3 Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-4 Bear,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0
-3-4 Even,Cov 1 Robber Press,rush5 deep1 und0 man5 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0
-3-4 Grizzly,Cover 3 Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-3-4 Grizzly,Mike Hot Blitz 3,rush5 deep1 und2 man3 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0
-3-4 Odd,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0
-3-4 Odd,Cover 4 Drop Show 2,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-3-4 Odd,Storm Brave 1,rush6 deep1 und0 man4 spy0 cont0,rush5 deep1 und0 man5 spy0 cont0
-3-4 Over,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0
-3-4 Over,Sting Pinch,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-3-4 Over Ed,Cover 1 QB Contain,rush4 deep1 und0 man6 spy0 cont1,rush5 deep1 und0 man5 spy0 cont1
-3-4 Over Ed,Hot Blitz 3,rush5 deep3 und3 man0 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0
-3-4 Over Ed,OLB Fire Man,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-3-4 Tite,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-3-4 Tite,Hot Blitz 3,rush5 deep1 und2 man3 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0
-4-2-5 Even,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Even,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Even,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Even,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Even,Cover 2 Contain,rush4 deep2 und5 man0 spy0 cont2,rush3 deep2 und6 man0 spy0 cont2
-4-2-5 Even,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-4-2-5 Over G,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Over G,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Over G,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Over G,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-4-2-5 Over G,Casino Blitz,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-4-2-5 Over G,Cover 2 Contain,rush4 deep2 und5 man0 spy0 cont2,rush3 deep2 und6 man0 spy0 cont2
-4-2-5 Over G,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-4-3 Even 6-1,Mike Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-4-3 Even 6-1,Sam Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-3 Over,Cover 1 Contain,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2
-4-3 Over,OLB Fire Man,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-3 Odd,LB Dogs,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-4-3 Odd,Pinch 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush5 deep4 und2 man0 spy0 cont0
-4-3 Over Solid,FS Blitz,rush5 deep1 und0 man5 spy0 cont0,rush5 deep1 und0 man5 spy0 cont2
-4-3 Over Walk,Corner Blitz 3,rush5 deep3 und3 man0 spy0 cont0,rush5 deep3 und3 man0 spy0 cont1
-4-3 Over Walk,Cover 1 Contain,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2
-4-3 Over Walk,Mike Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-3 Over Walk,Sam Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-3 Over Walk,SS Blitz 3,rush5 deep3 und3 man0 spy0 cont0,rush5 deep3 und3 man0 spy0 cont1
-4-3 Over Wide,Cover 1 Contain,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2
-4-3 Over Wide,Fire Man,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-3 Tite Leo,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0
-4-3 Tite Leo,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-4-3 Tite Leo,Hot Blitz 3,rush5 deep1 und2 man3 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0
-4-3 Under,1 Contain Press,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2
-4-3 Under,1 Robber Press,rush4 deep1 und1 man5 spy0 cont0,rush5 deep1 und1 man4 spy0 cont0
-4-3 Under,Cover 1 Robber Press,rush4 deep1 und1 man5 spy0 cont0,rush5 deep1 und1 man4 spy0 cont0
-4-3 Under Wide,Cover 1 Contain Press,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2
-4-3 Under Wide,Free Fire,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-3 Under Wide,Safety Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-4 Split,Cover 2 Invert,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont2
-4-4 Split,FS Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-4 Split,LB Fire,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-4-4 Split,Monster Green,rush5 deep2 und4 man0 spy0 cont0,rush5 deep3 und3 man0 spy0 cont0
-46 Bear,46 Mid Blitz,rush6 deep1 und0 man4 spy0 cont0,rush7 deep1 und0 man3 spy0 cont0
-46 Bear,Cover 1,rush5 deep1 und1 man4 spy0 cont0,rush5 deep1 und0 man5 spy0 cont0
-46 Bear,Cover 9,rush5 deep3 und3 man0 spy0 cont0,rush4 deep3 und4 man0 spy0 cont0
-46 Bear,Gap Press,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-46 Bear,Safety Fire,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-46 Bear,Slant Weak,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-5-2 Normal,DT Loop,rush5 deep1 und1 man4 spy0 cont0,rush5 deep0 und1 man5 spy0 cont0
-5-2 Normal,Flash Blitz,rush6 deep1 und1 man3 spy0 cont0,rush5 deep3 und3 man0 spy0 cont0
-5-2 Normal,Smash Blitz,rush6 deep1 und2 man2 spy0 cont0,rush5 deep2 und4 man0 spy0 cont0
-Dime 2-3-6,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Dime 2-3-6,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Dime 2-3-6,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Dime 2-3-6,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Dime 2-3-6,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Dime 2-3-6,Man Double Buzz,rush4 deep2 und0 man5 spy0 cont0,rush4 deep0 und2 man5 spy0 cont0
-Dime 2-3 Odd,1 Double WR1,rush3 deep0 und0 man8 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Dime 2-3 Odd,1 Double WR2,rush3 deep0 und0 man8 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Dime 2-3 Odd,Cover 2 Sink,rush4 deep2 und5 man0 spy0 cont2,rush4 deep2 und5 man0 spy0 cont0
-Dime 2-3 Odd,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-Dime 2-3 Odd,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Dime 3-2,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Dime 3-2,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Dime 3-2,Cover 2 Hard Flat,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und5 man0 spy1 cont2
-Dime 3-2,Cover 3 Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-Dime 3-2,Cover 3 Lock,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man1 spy0 cont0
-Dime 3-2,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-Dime 3-2,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Dime 3-2,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Dime 3-2,Tampa 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0
-Dime 3-2 Single Mug,Cover 1 Robber Press,rush4 deep1 und1 man5 spy0 cont0,rush5 deep1 und1 man4 spy0 cont0
-Dime 3-2 Single Mug,Dbl Safety Blitz,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-Dime Load Weak,Pinch Blitz,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-Dime Normal,LB Blitz 1,rush5 deep1 und0 man5 spy0 cont0,rush5 deep1 und0 man5 spy0 cont2
-Dime Single Mug,Cover 1 Robber Press,rush4 deep1 und1 man5 spy0 cont0,rush5 deep1 und1 man4 spy0 cont0
-Dime Single Mug,Dbl Safety Blitz,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-Dime Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1
-Dollar 3-2,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Dollar 3-2,Cover 3 Cloud Show 2,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-Dollar 3-2,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-Dollar 3-2,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Dollar 3-2,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Dollar 3-2,Okie Roll 3,rush5 deep3 und3 man0 spy0 cont0,rush4 deep3 und4 man0 spy0 cont0
-Dollar 3-2,Tampa 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0
-Dollar Sugar 3-2,Dbl Safety Go,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-Goal Line 5-3,GL Man,rush7 deep0 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-Goal Line 6-2,60 Out,rush6 deep0 und0 man5 spy0 cont2,rush6 deep0 und0 man5 spy0 cont0
-Nickel 2-4,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 2-4,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 2-4,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 2-4,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 2-4,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Nickel 2-4 Load,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 2-4 Load,1 LB Cross Games,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel 2-4 Load,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Nickel 2-4 Load Dbl Mug,Blitz Loop 0,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-Nickel 2-4 Load Dbl Mug,Cover 1 LB Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel 2-4 Load Dbl Mug,Redzone DT Drop,rush4 deep0 und2 man5 spy0 cont0,rush5 deep0 und2 man4 spy0 cont0
-Nickel 2-4 Load Mug,Cover 2 Man,rush4 deep2 und0 man5 spy0 cont0,rush5 deep2 und0 man4 spy0 cont0
-Nickel 2-4 Load Mug,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush5 deep3 und2 man1 spy0 cont0
-Nickel 2-4 Load Mug,Nickel Blitz 1,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel 2-4 Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1
-Nickel 3-3 Cub,1 Sam SS Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel 3-3 Cub,Cover 1 Contain,rush4 deep1 und0 man5 spy1 cont2,rush5 deep1 und0 man5 spy0 cont2
-Nickel 3-3 Load Dbl Mug,Blitz Loop 0,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-Nickel 3-3 Load Dbl Mug,Cover 1 LB Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel 3-3 Load Dbl Mug,Redzone DT Drop,rush4 deep0 und2 man5 spy0 cont0,rush5 deep0 und2 man4 spy0 cont0
-Nickel 3-3 Load Mug,Cover 2 Man,rush4 deep2 und0 man5 spy0 cont0,rush5 deep2 und0 man4 spy0 cont0
-Nickel 3-3 Load Mug,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush5 deep3 und2 man1 spy0 cont0
-Nickel 3-3 Load Mug,Nickel Blitz 1,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel 3-3 Mint,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 3-3 Mint,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 3-3 Mint,3 Buzz Sting Press,rush5 deep3 und3 man0 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0
-Nickel 3-3 Mint,Cover 4 Palms,rush3 deep4 und4 man0 spy0 cont0,rush4 deep4 und3 man0 spy0 cont0
-Nickel 3-3 Mint,Cover 4 Quarters,rush3 deep4 und4 man0 spy0 cont0,rush4 deep4 und3 man0 spy0 cont0
-Nickel 3-3 Mint,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Nickel 3-3 Mint,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0
-Nickel 3-3 Over Jack,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 3-3 Over Jack,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel 3-3 Over Jack,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Nickel 3-3 Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1
-Nickel 3-3 Stack,Cover 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0
-Nickel 3-3 Stack,Cover 3 Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0
-Nickel 3-3 Stack,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-Nickel 3-3 Stack,Cover 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0
-Nickel 3-3 Stack,Cover 4 Quarters,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0
-Nickel 3-3 Stack,LB Blitz 1,rush5 deep1 und0 man5 spy0 cont0,rush5 deep1 und0 man5 spy0 cont1
-Nickel 3-3 Stack,Tampa 2 Nickel Blitz,rush5 deep2 und4 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont0
-Nickel Double Mug,Mid Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0
-Nickel Load,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel Load,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel Load,1 LB Cross Games,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel Load,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Nickel Load Dbl Mug,Blitz Loop 0,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0
-Nickel Load Dbl Mug,Cover 1 LB Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel Load Dbl Mug,Redzone DT Drop,rush4 deep0 und2 man5 spy0 cont0,rush5 deep0 und2 man4 spy0 cont0
-Nickel Load Mug,Cover 2 Man,rush4 deep2 und0 man5 spy0 cont0,rush5 deep2 und0 man4 spy0 cont0
-Nickel Load Mug,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush5 deep3 und2 man1 spy0 cont0
-Nickel Load Mug,Nickel Blitz 1,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0
-Nickel Over,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel Over,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel Over,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel Over,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush4 deep0 und0 man7 spy0 cont0
-Nickel Over,Cov 2 Man Contain,rush4 deep2 und0 man4 spy1 cont2,rush3 deep2 und0 man5 spy1 cont2
-Nickel Over,Cover 2 Drop,rush4 deep2 und4 man0 spy1 cont0,rush3 deep2 und5 man0 spy1 cont2
-Nickel Over,Cover 4 Drop Field,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0
-Nickel Over,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Nickel Over,Cover 9 Sammie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0
-Nickel Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1
+formation,play,was,now,status
+3-3-5 3 High,3 Double Buzz,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High,3 Double Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High,Tampa 2 Spy,rush4 deep2 und4 man0 spy1 cont0,rush3 deep2 und5 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,2 Invert Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,3 Double Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,3 Double Sky,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,Tampa 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High Penny,3 Double Buzz,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High Penny,3 Double Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High Penny,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 Mint,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 Mint,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0,corrected 2026-12-25
+3-3-5 Odd Ghost,Cover 2 Tampa Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 Odd Ghost,Cover 3 Sky Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 Over Flex,Cover 4 Drop Field,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+3-3-5 Stack,Cover 3 Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-4 Even,Cov 1 Robber Press,rush5 deep1 und0 man5 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0,corrected 2026-12-25
+3-4 Grizzly,Cover 3 Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+3-4 Odd,Cover 4 Drop Show 2,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+3-4 Tite,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+4-2-5 Even,Cover 2 Contain,rush4 deep2 und5 man0 spy0 cont2,rush3 deep2 und6 man0 spy0 cont2,corrected 2026-12-25
+4-2-5 Over G,Cover 2 Contain,rush4 deep2 und5 man0 spy0 cont2,rush3 deep2 und6 man0 spy0 cont2,corrected 2026-12-25
+4-3 Tite Leo,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+46 Bear,Cover 9,rush5 deep3 und3 man0 spy0 cont0,rush4 deep3 und4 man0 spy0 cont0,corrected 2026-12-25
+Dime 2-3 Odd,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+Dime 2-3 Odd,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0,corrected 2026-12-25
+Dime 3-2,Cover 3 Cloud,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+Dime 3-2,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+Dime 3-2,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0,corrected 2026-12-25
+Dime 3-2,Tampa 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0,corrected 2026-12-25
+Dollar 3-2,Cover 3 Cloud Show 2,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+Dollar 3-2,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+Dollar 3-2,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0,corrected 2026-12-25
+Dollar 3-2,Okie Roll 3,rush5 deep3 und3 man0 spy0 cont0,rush4 deep3 und4 man0 spy0 cont0,corrected 2026-12-25
+Dollar 3-2,Tampa 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Mint,Double Bracket,rush4 deep0 und0 man7 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Stack,Cover 2 Drop,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und6 man0 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Stack,Cover 3 Drop,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und5 man0 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Stack,Cover 4 Drop,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Stack,Tampa 2 Nickel Blitz,rush5 deep2 und4 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont0,corrected 2026-12-25
+Nickel Over,Cover 4 Drop Field,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und4 man0 spy0 cont0,corrected 2026-12-25
+4-3 Even 6-1,Sam Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-3 Over Walk,Mike Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-3 Over Walk,Sam Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+46 Bear,Gap Press,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+46 Bear,Safety Fire,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+5-2 Normal,DT Loop,rush5 deep1 und1 man4 spy0 cont0,rush5 deep0 und1 man5 spy0 cont0,corrected 2026-12-25
+3-3-5 Split,Cover 1 SS Blitz,rush4 deep1 und0 man6 spy0 cont0,rush5 deep1 und0 man5 spy0 cont0,corrected 2026-12-25
+3-4 Over Ed,Cover 1 QB Contain,rush4 deep1 und0 man6 spy0 cont1,rush5 deep1 und0 man5 spy0 cont1,corrected 2026-12-25
+4-2-5 Over G,Casino Blitz,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0,corrected 2026-12-25
+4-3 Odd,LB Dogs,rush6 deep0 und0 man5 spy0 cont0,rush7 deep0 und0 man4 spy0 cont0,corrected 2026-12-25
+46 Bear,46 Mid Blitz,rush6 deep1 und0 man4 spy0 cont0,rush5 deep1 und0 man5 spy0 cont0,corrected 2026-12-25
+Nickel 2-4 Load,1 LB Cross Games,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0,corrected 2026-12-25
+Nickel 2-4 Load Dbl Mug,Redzone DT Drop,rush4 deep0 und2 man5 spy0 cont0,rush5 deep0 und2 man4 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Load Dbl Mug,Redzone DT Drop,rush4 deep0 und2 man5 spy0 cont0,rush5 deep0 und2 man4 spy0 cont0,corrected 2026-12-25
+Nickel Load,1 LB Cross Games,rush5 deep1 und0 man5 spy0 cont0,rush6 deep1 und0 man4 spy0 cont0,corrected 2026-12-25
+Nickel Load Dbl Mug,Redzone DT Drop,rush4 deep0 und2 man5 spy0 cont0,rush5 deep0 und2 man4 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+3-3-5 Mint,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+3-3-5 Over Flex,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+4-2-5 Even,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+4-2-5 Over G,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Dime 2-3-6,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Dime 3-2,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Dollar 3-2,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel 2-4,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel 2-4 Load,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Mint,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Over Jack,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel Load,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel Over,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel Over,Cover 9 Sammie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+3-3-5 Over Flex,CB Bench Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+3-3-5 Split,Double Edge Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+3-4 Over,Sting Pinch,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+3-4 Over Ed,OLB Fire Man,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-3 Even 6-1,Mike Will Blitz,rush6 deep1 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-3 Over,OLB Fire Man,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-3 Over Wide,Fire Man,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-3 Under Wide,Free Fire,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-3 Under Wide,Safety Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-4 Split,FS Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+4-4 Split,LB Fire,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+46 Bear,Slant Weak,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+Nickel Double Mug,Mid Blitz,rush5 deep1 und0 man5 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+3-3-5 3 High,Cover 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High,Cover 4 Quarters,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High,Cover 6 Invert,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,Cover 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,Cover 4 Quarters,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,Cover 6 Invert,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High Penny,Cover 6,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man0 spy1 cont0,corrected 2026-12-25
+Nickel 3-3 Stack,Cover 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0,corrected 2026-12-25
+Nickel 3-3 Stack,Cover 4 Quarters,rush4 deep4 und3 man0 spy0 cont0,rush3 deep4 und3 man0 spy1 cont0,corrected 2026-12-25
+3-3-5 3 High Odd,Cover 3 Man,rush4 deep3 und0 man4 spy0 cont0,rush3 deep3 und0 man5 spy0 cont0,corrected 2026-12-25
+3-3-5 Odd Ghost,Cover 1 Dbl Hook,rush4 deep1 und2 man4 spy0 cont0,rush3 deep1 und2 man5 spy0 cont0,corrected 2026-12-25
+3-4 Bear,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0,corrected 2026-12-25
+3-4 Odd,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0,corrected 2026-12-25
+3-4 Odd,Storm Brave 1,rush6 deep1 und0 man4 spy0 cont0,rush5 deep1 und0 man5 spy0 cont0,corrected 2026-12-25
+3-4 Over,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0,corrected 2026-12-25
+4-3 Tite Leo,Cover 1 Hole,rush5 deep1 und1 man4 spy0 cont0,rush4 deep1 und1 man5 spy0 cont0,corrected 2026-12-25
+Dime 3-2,Cover 3 Lock,rush4 deep3 und4 man0 spy0 cont0,rush3 deep3 und4 man1 spy0 cont0,corrected 2026-12-25
+Goal Line 5-3,GL Man,rush7 deep0 und0 man4 spy0 cont0,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+Nickel Over,Cov 2 Man Contain,rush4 deep2 und0 man4 spy1 cont2,rush3 deep2 und0 man5 spy1 cont2,corrected 2026-12-25
+4-3 Over Walk,Corner Blitz 3,rush5 deep3 und3 man0 spy0 cont0,rush5 deep3 und3 man0 spy0 cont1,corrected 2026-12-25
+4-3 Over Walk,SS Blitz 3,rush5 deep3 und3 man0 spy0 cont0,rush5 deep3 und3 man0 spy0 cont1,corrected 2026-12-25
+Dime Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1,corrected 2026-12-25
+Nickel 2-4 Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1,corrected 2026-12-25
+Nickel 3-3 Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1,corrected 2026-12-25
+Nickel 3-3 Stack,LB Blitz 1,rush5 deep1 und0 man5 spy0 cont0,rush5 deep1 und0 man5 spy0 cont1,corrected 2026-12-25
+Nickel Single Mug,Tampa 2,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont1,corrected 2026-12-25
+4-3 Over,Cover 1 Contain,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2,corrected 2026-12-25
+4-3 Over Walk,Cover 1 Contain,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2,corrected 2026-12-25
+4-3 Over Wide,Cover 1 Contain,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2,corrected 2026-12-25
+4-3 Under,1 Contain Press,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2,corrected 2026-12-25
+4-3 Under Wide,Cover 1 Contain Press,rush4 deep1 und0 man6 spy0 cont2,rush4 deep1 und0 man5 spy1 cont2,corrected 2026-12-25
+3-4 Over Ed,Hot Blitz 3,rush5 deep3 und3 man0 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0,corrected 2026-12-25
+4-3 Odd,Pinch 4 Palms,rush4 deep4 und3 man0 spy0 cont0,rush5 deep4 und2 man0 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Mint,3 Buzz Sting Press,rush5 deep3 und3 man0 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Mint,Cover 4 Palms,rush3 deep4 und4 man0 spy0 cont0,rush4 deep4 und3 man0 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Mint,Cover 4 Quarters,rush3 deep4 und4 man0 spy0 cont0,rush4 deep4 und3 man0 spy0 cont0,corrected 2026-12-25
+4-3 Over Solid,FS Blitz,rush5 deep1 und0 man5 spy0 cont0,rush5 deep1 und0 man5 spy0 cont2,corrected 2026-12-25
+4-4 Split,Cover 2 Invert,rush4 deep2 und5 man0 spy0 cont0,rush4 deep2 und5 man0 spy0 cont2,corrected 2026-12-25
+Dime Normal,LB Blitz 1,rush5 deep1 und0 man5 spy0 cont0,rush5 deep1 und0 man5 spy0 cont2,corrected 2026-12-25
+3-4 Grizzly,Mike Hot Blitz 3,rush5 deep1 und2 man3 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0,corrected 2026-12-25
+3-4 Tite,Hot Blitz 3,rush5 deep1 und2 man3 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0,corrected 2026-12-25
+4-3 Tite Leo,Hot Blitz 3,rush5 deep1 und2 man3 spy0 cont0,rush6 deep3 und2 man0 spy0 cont0,corrected 2026-12-25
+Nickel 2-4 Load Mug,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel 3-3 Load Mug,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Nickel Load Mug,Cover 6 Willie,rush4 deep3 und4 man0 spy0 cont0,rush4 deep3 und2 man2 spy0 cont0,corrected 2026-12-25
+Dime 2-3 Odd,Cover 2 Sink,rush4 deep2 und5 man0 spy0 cont2,rush4 deep2 und5 man0 spy0 cont0,corrected 2026-12-25
+Goal Line 6-2,60 Out,rush6 deep0 und0 man5 spy0 cont2,rush6 deep0 und0 man5 spy0 cont0,corrected 2026-12-25
+Dime 3-2,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,rush3 deep1 und1 man6 spy0 cont0,corrected 2026-12-25
+Dime 3-2,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,rush3 deep1 und1 man6 spy0 cont0,corrected 2026-12-25
+Dime 2-3 Odd,1 Double WR1,rush3 deep0 und0 man8 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0,corrected 2026-12-25
+Dime 2-3 Odd,1 Double WR2,rush3 deep0 und0 man8 spy0 cont0,rush3 deep0 und1 man7 spy0 cont0,corrected 2026-12-25
+Dime 2-3-6,Man Double Buzz,rush4 deep2 und0 man5 spy0 cont0,rush4 deep0 und2 man5 spy0 cont0,corrected 2026-12-25
+4-4 Split,Monster Green,rush5 deep2 und4 man0 spy0 cont0,rush5 deep3 und3 man0 spy0 cont0,corrected 2026-12-25
+5-2 Normal,Smash Blitz,rush6 deep1 und2 man2 spy0 cont0,rush5 deep2 und4 man0 spy0 cont0,corrected 2026-12-25
+5-2 Normal,Flash Blitz,rush6 deep1 und1 man3 spy0 cont0,rush5 deep3 und3 man0 spy0 cont0,corrected 2026-12-25
+Dime 3-2,Cover 2 Hard Flat,rush4 deep2 und5 man0 spy0 cont0,rush3 deep2 und5 man0 spy1 cont2,corrected 2026-12-25
+Nickel Over,Cover 2 Drop,rush4 deep2 und4 man0 spy1 cont0,rush3 deep2 und5 man0 spy1 cont2,corrected 2026-12-25
+Nickel 3-3 Cub,Cover 1 Contain,rush4 deep1 und0 man5 spy1 cont2,rush5 deep1 und0 man5 spy0 cont2,corrected 2026-12-25
+46 Bear,Cover 1,rush5 deep1 und1 man4 spy0 cont0,rush5 deep1 und0 man5 spy0 cont0,corrected 2026-12-25
+3-3-5 Mint,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+3-3-5 Mint,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+3-3-5 Over Flex,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Even,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Even,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Even,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Even,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Over G,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Over G,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Over G,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+4-2-5 Over G,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Dime 2-3-6,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Dime 2-3-6,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Dime 2-3-6,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Dime 2-3-6,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Dollar 3-2,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 2-4,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 2-4,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 2-4,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 2-4,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 2-4 Load,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 3-3 Mint,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 3-3 Mint,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 3-3 Over Jack,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel 3-3 Over Jack,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel Load,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel Load,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel Over,1 Double Slot,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel Over,1 Double TE,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel Over,1 Double WR1,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check
+Nickel Over,1 Double WR2,rush4 deep1 und0 man6 spy0 cont0,unchanged,art draws no deep safety; name says Cover 1; needs an in-game check

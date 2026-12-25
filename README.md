@@ -29,7 +29,7 @@ Selecting a team resets run/pass tendency to **Balanced**: the preset describes 
 | **Find my playbook** | Browse formation families, set Must have/Optional priorities, see ranked matches, and compare two playbooks in a grid. |
 | **Forms** | Personnel and alignment reference. **Play Art** opens every play in the formation, filtered by man, zone, match, or blitz; tap one to enlarge it and customize it. **Customize** opens a blank canvas of the formation. Also strengths/risks, formation comparison overlays, and links to Customize and Match Responsibilities. |
 | **Macros** | 62 problem-based adjustment recipes; select up to 10 for a reference loadout with setup, user responsibilities, and tradeoffs. |
-| **Play Art — Beta** | Start from any diagrammed play or a blank canvas. Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
+| **Play Builder** | Start from any diagrammed play or a blank canvas. Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
 | **Match Responsibilities — Beta** | Animated, release-dependent examples for six called-coverage contexts and 17 named concepts, with playback, scrubbing, and full rule explanations. |
 | **Notes and call tests** | Opponent notes, drive entries, and manual Test This Call observations. These records do not automatically train the engine. |
 
@@ -110,7 +110,7 @@ The **Find my playbook** topic in Scout → Guide walks through the same steps a
 
 Team headers use full primary/secondary colors with contrasting text. Expanded light-mode details use a muted secondary color, or muted primary when secondary is white; the surrounding border remains consistent with the app theme.
 
-## Play Art — Beta
+## Play Builder
 
 Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. **Starting play** opens a picker with a diagram of every stock play (1,240 in all); Before then shows that play, and Reset returns to it. The field uses the same art as the play diagrams. Tap a defender to pick his job from a sheet above the menu. Starting over keeps the edits it replaced for that visit under **Bring back my last edits**. Five 3-3-5 Odd Ghost calls (Bear Claw 3, Cover 4 Palms, Cover 4 Quarters, Razor 3, Stinger 3) have no diagram yet. Diagrams are drawn from assignment data in `src/data/playDiagrams.js`; no game images ship with the app. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
 
@@ -136,11 +136,11 @@ Smooth green/red gradients show qualitative benefit/risk, with an intensity slid
 - Pre-snap view uses eligible position overlays. Before hides overlays; After restores the chosen display. A centered zone uses its owner's side when available; if both are centered, inside/outside is not guessed.
 - Underneath/Overtop slightly shifts supported linebacker Hook Curl landmarks; explicit numeric hook depth wins. Other zone sizes and pre-snap positions do not change. The offset is illustrative.
 
-Play Art macros do not automatically alter planner scores or execute in-game adjustments. **Report a bug** opens an email to help@schemebuilders.com with the setup included.
+Play Builder macros do not automatically alter planner scores or execute in-game adjustments. **Report a bug** opens an email to help@schemebuilders.com with the setup included.
 
 ## Match Responsibilities — Beta
 
-Open from **Play Art** or **Forms**. Select called coverage, offensive look, available check, and receiver releases. Play/pause/replay at fixed **2×**, scrub, jump between stages, follow a role, or flip the field. Reduced-motion preferences disable automatic playback while preserving manual controls.
+Open from **Play Builder** or **Forms**. Select called coverage, offensive look, available check, and receiver releases. Play/pause/replay at fixed **2×**, scrub, jump between stages, follow a role, or flip the field. Reduced-motion preferences disable automatic playback while preserving manual controls.
 
 The first **Match Adjustment** disclosure is gold and **collapsed by default**, including when the check changes. Descriptions include inherited rules, so Bingo can be understood without jumping to Box. The old Menu coverage & sources section is removed; source metadata remains in code and documentation.
 
@@ -156,9 +156,9 @@ These are schematic teaching examples for the relevant coverage group, not a ful
 
 On iPhone, use Safari → Share → Add to Home Screen. Other supported browsers offer Install/Add to Home Screen. The service worker caches the app shell and visited assets; this is not a guarantee every unvisited feature works offline.
 
-Profiles, notes, observations, preferences, macro loadouts, and Play Art saves are browser-local and do not sync between devices. Active navigation/scouting is additionally restored through session storage. **Profile Export/Import backs up opponent profiles, not all app data or Play Art macros.** Localhost and the live domain have separate storage.
+Profiles, notes, observations, preferences, macro loadouts, and Play Builder saves are browser-local and do not sync between devices. Active navigation/scouting is additionally restored through session storage. **Profile Export/Import backs up opponent profiles, not all app data or Play Art macros.** Localhost and the live domain have separate storage.
 
-Coverage Lab, a My Defense workspace, public Play Art macro sharing, automatic live tendency tracking, and prototype workload/RPO controls are **not shipped features**. Review files do not make a feature live.
+Coverage Lab, a My Defense workspace, public Play Builder macro sharing, automatic live tendency tracking, and prototype workload/RPO controls are **not shipped features**. Review files do not make a feature live.
 
 ## Development
 

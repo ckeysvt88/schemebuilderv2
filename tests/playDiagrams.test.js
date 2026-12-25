@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as data from '../src/data/playDiagrams.js';
 import { PLAYS } from '../src/data/plays.js';
 import { FDB } from '../src/data/formations.js';
+import { getPlayAssignmentEvidence } from '../src/data/playEvidence.js';
 import { ALIGN } from '../src/data/alignments.js';
 import { PLAY_ART_FORMATIONS } from '../src/components/playArt/catalog.js';
 import { layoutCoverageZones } from '../src/components/playArt/zoneLayout.js';
@@ -89,4 +90,27 @@ test('a changed job sits beside the starting play instead of moving it', () => {
   const zones = Object.fromEntries(layoutCoverageZones(players, { a, zones: { flats: 'default', curls: 'default', hooks: 'default' }, team: { sDepth: 'default' } }, spots, 1000, 16, 390, { margin: 4, landmarks }).map(z => [z.id, z]));
   assert.ok(Math.abs(zones.SLB1.x - spots.SLB1.ex) < .01);
   assert.ok(Math.abs(zones.FS.x - zones.SLB1.x) > zones.FS.rx);
+});
+
+test('stored counts match the art for every play, apart from two known conventions', () => {
+  const off = [];
+  for (const [formation, call] of all) {
+    const p = PLAYS[formation].find(x => x.n === call), players = decodePlay(data, formation, call), n = job => players.filter(x => x.job === job).length;
+    const art = { rush: n('rush') + n('contain'), cont: n('contain'), deep: n('deep'), man: n('man'), spy: n('spy') };
+    art.und = 11 - art.rush - art.deep - art.man - art.spy;
+    const same = Object.keys(art).every(k => art[k] === p[k]);
+    // Some Tampa 2 records count the pole runner as a deep defender.
+    const pole = p.shell === 'tampa' && art.deep === p.deep - 1 && art.und === p.und + 1 && art.rush === p.rush;
+    // The card draws no safety zone on these, but the name says Cover 1. Unresolved.
+    const oneDouble = call.startsWith('1 Double') && p.deep === 1 && art.deep === 0 && art.man === p.man + 1 && art.rush === p.rush && art.und === p.und;
+    if (!same && !pole && !oneDouble) off.push(`${formation} · ${call}: art ${JSON.stringify(art)}`);
+  }
+  assert.deepEqual(off, []);
+});
+
+test('every catalog play keeps valid counts and matching assignment evidence', () => {
+  for (const [formation, plays] of Object.entries(PLAYS)) for (const p of plays) {
+    assert.equal(p.rush + p.deep + p.und + p.man + p.spy, 11, `${formation} · ${p.n}`);
+    assert.ok(getPlayAssignmentEvidence(formation, p.n, p), `${formation} · ${p.n}`);
+  }
 });

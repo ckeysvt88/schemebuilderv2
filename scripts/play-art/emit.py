@@ -19,6 +19,14 @@ fix(('Dime Rush','Mug Sim Pressure'),SLCB1=(315,362,'rush',430,425))
 fix(('Nickel 2-4','Roll Cover 2 Invert'),FS=(440,163,'deep',765,72),SS=(657,326,'hookw',681,259)); fix(('Nickel Over','Roll Cover 2 Invert'),SS=(657,326,'hookw',681,259))
 for f in ('Nickel 2-4 Load Dbl Mug','Nickel Load Dbl Mug'): fix((f,'Nickel Sim 2'),FS=(656,323,'flat',873,293))
 fix(('5-2 Normal','Smash Blitz'),CB1=(160,306,'deep',236,73),SS=(647,262,'rush',622,425),MIKE=(544,330,'rush',520,425),NT=(502,371,'hookw',681,259))
+# Checked by eye, 2026-12-25: this man stands over a teammate's arrow and has none of his own.
+BARE=[["4-3 Under", "1 Robber Press", ["SAM"]], ["4-3 Under", "Cover 1 Robber Press", ["SAM"]], ["46 Bear", "46 Mid Blitz", ["SAM", "WILL"]], ["Dime 3-2 Single Mug", "Cover 1 Robber Press", ["SLB"]], ["Dime 3-2 Single Mug", "Dbl Safety Blitz", ["SLB"]], ["Dime Load Weak", "Pinch Blitz", ["SLB1"]], ["Dime Single Mug", "Cover 1 Robber Press", ["SLB"]], ["Dime Single Mug", "Dbl Safety Blitz", ["SLB"]], ["Dollar Sugar 3-2", "Dbl Safety Go", ["SLB2"]], ["Nickel 2-4 Load Dbl Mug", "Blitz Loop 0", ["SLB2"]], ["Nickel 2-4 Load Dbl Mug", "Cover 1 LB Blitz", ["SLB2"]], ["Nickel 2-4 Load Mug", "Cover 2 Man", ["SLB2"]], ["Nickel 2-4 Load Mug", "Nickel Blitz 1", ["SLB2"]], ["Nickel 3-3 Cub", "1 Sam SS Blitz", ["RLE"]], ["Nickel 3-3 Load Dbl Mug", "Blitz Loop 0", ["SLB2"]], ["Nickel 3-3 Load Dbl Mug", "Cover 1 LB Blitz", ["SLB2"]], ["Nickel 3-3 Load Mug", "Cover 2 Man", ["SLB2"]], ["Nickel 3-3 Load Mug", "Nickel Blitz 1", ["SLB2"]], ["Nickel Load Dbl Mug", "Blitz Loop 0", ["SLB2"]], ["Nickel Load Dbl Mug", "Cover 1 LB Blitz", ["SLB2"]], ["Nickel Load Mug", "Cover 2 Man", ["SLB2"]], ["Nickel Load Mug", "Nickel Blitz 1", ["SLB2"]], ["4-3 Even 6-1", "Mike Will Blitz", ["SAM"]], ["Nickel 2-4 Load Mug", "Cover 6 Willie", ["SLB2"]], ["Nickel 3-3 Load Mug", "Cover 6 Willie", ["SLB2"]], ["Nickel Load Mug", "Cover 6 Willie", ["SLB2"]]]
+for fm,n,labs in BARE:
+    for a in F[(fm,n)]:
+        if a[0] in labs: a[3:]=['none',a[1],a[2]]
+# Two arrows that crossed or overlapped were read as one end point.
+for fm,n,x0,x1 in (('46 Bear','46 Mid Blitz',502,570),('4-3 Even 6-1','Mike Will Blitz',467,495),('Dime 3-2 Single Mug','Dbl Safety Blitz',566,461),('Dime Single Mug','Dbl Safety Blitz',566,461)):
+    a=min((a for a in F[(fm,n)] if a[3]=='rush' and a[2]>340),key=lambda a:abs(a[1]-x0)); assert abs(a[1]-x0)<9,(fm,n,a); a[4]=x1
 T={'deep':'deep','curl':'curl','curlm':'curl','qflat':'quarterFlat','flat':'flat','mid':'middle','hook':'hook','hookw':'hook'}
 # One flat color can shift where a line crosses another zone. The shell settles it.
 for (fm,n),v in F.items():

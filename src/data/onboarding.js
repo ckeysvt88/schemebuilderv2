@@ -47,23 +47,23 @@ export const ONBOARDING_PAGES = [
     ],
   },
   {
-    topic: 'Play Art: create a macro', icon: '✏️', title: 'Design Your Play — Beta',
-    body: 'Open Play Art, then choose Family → Formation. Each new session starts with a blank Custom setup; saved macros can still be loaded.',
+    topic: 'Play Builder: create a macro', icon: '✏️', title: 'Build your own play',
+    body: 'Open Play Builder and choose Family → Formation. Start from a blank canvas, or tap Starting play and pick one from the drawings.',
     points: [
-      'Tap a defender to choose from that position’s assignments. Your choice immediately updates the diagram.',
-      'Compare Before and After without editing your macro. Reset restores Custom: LOS DL/edge players rush; other defenders are unassigned. Zone drops & shading offers Default, Underneath and Overtop; numeric hook drops take priority. Expand Setup & responsibilities for starting-safety and assignment counts; man receiver selection remains in game.',
+      'Tap a defender to pick his job from the panel at the bottom. The play redraws right away and stays in view.',
+      'Compare Before and After without editing your macro. Reset returns to your starting play, or to the blank canvas. If you start over by accident, tap Bring back my last edits. Zone drops & shading offers Default, Underneath and Overtop; numeric hook drops take priority. Expand Setup & responsibilities for starting-safety and assignment counts; man receiver selection remains in game.',
       'Match Responsibilities · Beta opens animated checks at fixed 2× speed, with a scrubbable timeline. Menus follow the Gaming Tailgate CFB27 guide. Try RB flat / #2 drag: matching defenders exchange pickups based on the releases. Numbers track the original receivers; fixed locks still follow the selected check. Solid links show matches; dashed links show reads or help. Zone It shows areas; declared matches follow receivers without bubbles. Why & Tradeoff explains limits. Your macro stays in place when you return.',
       'Saved macros: Load opens the original formation. Apply here keeps your current formation and transfers matching position adjustments, including SLB/SLB1, DT/DT1 and SLCB/SLCB1 aliases; skipped settings are listed.',
-      'Custom canvases show schematic formation alignments. The Beta does not reproduce every stock play or exact in-game reaction.',
+      'The drawings show assignments and starting spots. They do not show timing or every in-game reaction.',
     ],
   },
   {
-    topic: 'Play Art: alignments and rushes', icon: '↔️', title: 'Make the picture match your setup',
+    topic: 'Play Builder: alignments and rushes', icon: '↔️', title: 'Make the picture match your setup',
     body: 'Open Zone drops, Defensive line, or Player alignment & show blitz beneath the field. These controls change the play art.',
     points: [
       'Set zone depth, CB and safety alignment, or shift linebackers. Secondary Show Blitz brings safeties to 6 yards; it does not move your corners.',
       'Selecting a stunt or QB contain assigns the needed rushers. If both need the same defender, your latest choice takes priority. Unavailable stunts explain why.',
-      'DL Rush draws a short straight arrow. Assignments shows paths; Pre-snap shows alignment. The diagram illustrates the setup, not exact in-game movement.',
+      'Assignments shows paths; Pre-snap shows alignment. The diagram illustrates the setup, not exact in-game movement.',
     ],
   },
   {
@@ -73,7 +73,7 @@ export const ONBOARDING_PAGES = [
       'Teams offers team profiles as a starting point. Change the scout when your actual opponent plays differently.',
       'Compare shows which formations two defensive playbooks share and what each adds.',
       'On Forms, Compare formations overlays two starting alignments. You can also open Compare beside Customize on a formation detail.',
-      'Forms explains alignments, personnel, strengths, and weaknesses. Customize opens that formation in Play Art. Match responsibilities animates the available coverage checks: follow a defender, pause, scrub, and change the receiver releases. These are schematic teaching examples.',
+      'Forms explains alignments, personnel, strengths, and weaknesses. Play Art shows every play in the formation: tap one to enlarge it, then Customize this play. Customize on the formation page opens it blank in Play Builder. Match responsibilities animates the available coverage checks: follow a defender, pause, scrub, and change the receiver releases. These are schematic teaching examples.',
     ],
   },
   {
@@ -92,7 +92,7 @@ export const ONBOARDING_PAGES = [
     points: [
       'Call Sheet offers Save PDF, View PDF, and Edit call sheet without leaving your plan. Promote or exclude existing calls per situation, then Update PDF; the live plan stays unchanged. On iPhone, use Save to Files when the share sheet opens.',
       'Notes and Drive Log keep game observations. Share lets you send or copy your current recommendation summary.',
-      'Export / Import backs up saved opponent profiles. Play Art macros save separately on this device; profile exports do not include them.',
+      'Export / Import backs up saved opponent profiles. Play Builder macros save separately on this device; profile exports do not include them.',
     ],
   },
   {
@@ -100,7 +100,7 @@ export const ONBOARDING_PAGES = [
     body: 'Use your browser’s Add to Home Screen or Install option to open Scheme Builders like an app. The far-right navigation button switches light and dark mode.',
     points: [
       'Saved profiles, notes, call tests, and macros live in this browser on this device. They do not automatically sync to another device.',
-      'In Play Art, name your setup and tap Save macro. Report a bug opens an email to help@schemebuilders.com with the setup included—add what happened and a screenshot, then send it.',
+      'In Play Builder, name your setup and tap Save macro. Report a bug opens an email to help@schemebuilders.com with the setup included—add what happened and a screenshot, then send it.',
       'Reopen this guide anytime from Guide on Scout. Use the topic picker to jump directly to a feature.',
     ],
   },

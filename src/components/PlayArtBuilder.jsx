@@ -41,7 +41,7 @@ export default function PlayArtBuilder({ initialFormation, initialCall, blank = 
   const players = start?.play ? decodePlay(data, start.formation, start.play) : null;
   const pick = call => { app.current?.startFrom(call); setPicking(false); };
   return <>
-    <section id="sb-play-art" ref={root} hidden={responsibilities!==null} aria-label="Design Your Play Macro Builder - Beta" />
+    <section id="sb-play-art" ref={root} hidden={responsibilities!==null} aria-label="Play Builder" />
     {start?.slot && plays.length > 0 && createPortal(<button type="button" className="nm-start" onClick={() => setPicking(true)}>
       <span><small>Starting play</small><strong>{start.play || 'Blank canvas'}</strong>
         <em>{players ? playSummary(players) : `Draw your own, or start from one of ${plays.length} plays`}</em></span>
