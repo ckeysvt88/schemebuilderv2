@@ -5,7 +5,7 @@ import { recommend, buildRecommendationShareText } from './engine/recommendation
 import { scoreAll } from './engine/scoring.js';
 import { groupTraits } from './data/traits.js';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
-import { getAvailableFamilies, getDefaultFamily } from './data/personnel.js';
+import { PERSONNEL_FAMILIES, getAvailableFamilies, getDefaultFamily } from './data/personnel.js';
 import { DEFAULT_USER_PROFILE, normalizeUserProfile } from './data/userProfile.js';
 
 import TeamsScreen from './components/TeamsScreen.jsx';
@@ -25,7 +25,7 @@ export default function App() {
   });
   // ── Navigation ──────────────────────────────────────────────────────────────
   const [step, setStep] = useState(restored.step);
-  const [playArtFormation, setPlayArtFormation] = useState(null);
+  const [playArtStart, setPlayArtStart] = useState(null);
 
   // ── Theme ────────────────────────────────────────────────────────────────────
   const [isDark, setIsDark] = useState(() => {
@@ -106,7 +106,7 @@ export default function App() {
   const flat = useMemo(() => Object.values(sel).flat(), [sel]);
   const personnelSel = sel.personnel || [];
   const availableFamilies = getAvailableFamilies(flat, selectedTeam?.id);
-  const activeFamily = availableFamilies.includes(activeP) ? activeP : (availableFamilies[0] || null);
+  const activeFamily = PERSONNEL_FAMILIES[activeP] ? activeP : (availableFamilies[0] || null);
   const familyId = mainTab === 'personnel' ? activeFamily : null;
   const scored = useMemo(() => scoreAll(flat, myBook, runPass), [flat, myBook, runPass]);
   const recommendationInput = useMemo(() => ({ traits: flat, book: myBook, runPass, familyId, down: situDown, distance: situDist, userProfile, gameObjective }),
@@ -117,13 +117,15 @@ export default function App() {
   const [startInFinder, setStartInFinder] = useState(false);
   const navigate = useCallback((newStep, openFinder = false) => {
     setStartInFinder(newStep === "compare" && openFinder === true);
-    setPlayArtFormation(null);
+    setPlayArtStart(null);
     if (newStep !== "plan" && newStep !== "notes") {
       setSelFm(null);
       setQuickAdjOpen(false);
     }
     setStep(newStep);
   }, []);
+
+  const customizePlay = (formation, call) => { navigate("playart"); setPlayArtStart({ formation, call }); };
 
   // ── Helpers ───────────────────────────────────────────────────────────────────
   const saveProfiles = (updater) => {
@@ -240,7 +242,7 @@ export default function App() {
     compareA, setCompareA,
     compareB, setCompareB,
     situDown, setSituDown, situDist, setSituDist, gameObjective, setGameObjective: chooseGameObjective, setupSelections,
-    setStep: navigate,
+    setStep: navigate, customizePlay,
     navigateToNotes: (profileName) => { setNotesInitProfile(profileName); navigate("notes"); },
     selectedTeam,
     userProfile, setUserProfile,
@@ -263,8 +265,8 @@ export default function App() {
       {step === "plan"    && <GamePlanScreen key="plan"    {...sharedProps} />}
       {step === "compare" && <CompareScreen  key="compare" startInFinder={startInFinder} compareA={compareA} setCompareA={setCompareA} compareB={compareB} setCompareB={setCompareB} setStep={navigate} />}
       {step === "macros"  && <MacroBuilder key="macros" />}
-      {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Art…</div>}><PlayArtBuilder initialFormation={playArtFormation} /></Suspense>}
-      {step === "info"    && <FormationInfo key="info" onCustomize={(name) => { navigate("playart"); setPlayArtFormation(name); }} />}
+      {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Art…</div>}><PlayArtBuilder initialFormation={playArtStart?.formation} initialCall={playArtStart?.call} /></Suspense>}
+      {step === "info"    && <FormationInfo key="info" onCustomize={customizePlay} />}
       {step === "notes"   && <NotesScreen    key={"notes" + (notesInitProfile || "")}   profiles={profiles} setStep={navigate} initProfile={notesInitProfile} handleShare={handleShare} shareToast={shareToast} />}
       </ErrorBoundary>
 

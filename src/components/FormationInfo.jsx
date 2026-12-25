@@ -1,3 +1,4 @@
+import PlayBrowser from './playDiagram/PlayBrowser.jsx';
 import AdjustmentResponsibilities from './AdjustmentResponsibilities.jsx';
 import FormationCompare from './FormationCompare.jsx';
 import { canCustomizeFormation } from './playArt/catalog.js';
@@ -151,7 +152,7 @@ export default function FormationInfo({ onCustomize }) {
 
       <div className="app-page-header" style={{ background: "linear-gradient(135deg, var(--color-surface-1), var(--color-surface-2))", borderBottom: "2px solid var(--color-gold)", padding: "12px 16px", paddingTop: "calc(env(safe-area-inset-top) + 12px)", position: "sticky", top: 0, zIndex: 80 }}>
         <div style={{ fontSize: 10, color: "var(--color-gold-dim)", letterSpacing: "2px", textTransform: "uppercase", fontFamily: "var(--font-mono)", marginBottom: 5 }}>Scheme Builders</div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", gap: 8 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
           <div style={{ fontSize: 20, fontWeight: "700", lineHeight: 1.2, color: "var(--color-text-1)", fontFamily: "var(--font-mono)" }}>Formation Info</div>
           {!sel && <div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}><button className="ft-action" onClick={() => setComparing(true)}>Compare formations</button><button className="ft-action" onClick={()=>setResponsibilities(true)}>Match Responsibilities · Beta</button></div>}
           {sel && (
@@ -212,7 +213,7 @@ export default function FormationInfo({ onCustomize }) {
 
         {/* ── Detail ── */}
         {sel && d && (<>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "start", gap: 8, marginTop: 2 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "start", gap: 8, marginTop: 2 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minHeight: 32 }}>
               <span style={pill(pri.c)}>{pri.l.toUpperCase()}</span>
               <span style={pill("var(--color-text-3)")}>{d.personnel.toUpperCase()}</span>
@@ -250,6 +251,9 @@ export default function FormationInfo({ onCustomize }) {
               </div>
             </>);
           })()}
+
+          <div style={goldHead}>Every play</div>
+          <PlayBrowser key={sel} formation={sel} onCustomize={onCustomize} />
 
           {/* Play structure (from art) */}
           {cap ? (<>

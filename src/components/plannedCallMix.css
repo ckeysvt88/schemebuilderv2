@@ -1,17 +1,17 @@
 .planned-call-mix { border:1px solid var(--color-gold-border); background:var(--color-gold-surface); border-radius:10px; padding:8px; margin:12px 0 16px; color:var(--color-text-1); line-height:1.5; }
 .planned-call-mix [hidden] { display:none!important; }
 .planned-call-mix h3 { margin:0 0 6px; font-size:15px; color:var(--color-text-1); }
-.mix-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
-.mix-tile { min-width:0; min-height:44px; padding:6px 8px; background:var(--color-surface-1); border:1px solid var(--color-border-subtle); border-top:3px solid var(--mix-role-color); border-radius:7px; display:flex; flex-direction:column; align-items:flex-start; gap:1px; text-align:left; font-family:var(--font-sans); cursor:pointer; }
+.mix-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.mix-tile { min-width:0; min-height:44px; padding:6px 7px 9px; background:var(--color-surface-1); border:1px solid var(--color-border-subtle); border-top:3px solid var(--mix-role-color); border-radius:7px; display:flex; flex-direction:column; align-items:flex-start; gap:1px; text-align:left; font-family:var(--font-sans); cursor:pointer; }
 .mix-role-foundation { --mix-role-color:var(--color-gold); }
 .mix-role-coverage-variation { --mix-role-color:var(--color-pass); }
 .mix-role-response-counter { --mix-role-color:var(--color-success); }
 .mix-role-conditional-pressure { --mix-role-color:var(--color-pressure); }
 .mix-role-pressure-look { --mix-role-color:var(--color-hybrid); }
 .mix-role-additional-variation { --mix-role-color:var(--color-hybrid); }
-.mix-role-label { font-size:11px; font-weight:750; color:var(--mix-role-color); }
-.mix-play { font-size:14px; font-weight:750; line-height:1.25; color:var(--color-text-1); overflow-wrap:anywhere; }
-.mix-formation { font-size:12px; line-height:1.3; color:var(--color-text-3); overflow-wrap:anywhere; }
+.mix-role-label { font-size:12px; font-weight:750; color:var(--mix-role-color); }
+.mix-play { font-size:16px; font-weight:750; line-height:1.25; color:var(--color-text-1); overflow-wrap:anywhere; }
+.mix-formation { font-size:13px; line-height:1.3; color:var(--color-text-3); overflow-wrap:anywhere; }
 .mix-coach-cue { margin-top:4px; font-size:11px; color:var(--color-text-2); }
 .mix-featured { width:100%; }
 .mix-featured .mix-play { font-size:18px; }
@@ -24,7 +24,7 @@
 .mix-detail { border:1px solid var(--color-border-subtle); border-top:3px solid var(--mix-role-color); border-radius:8px; background:var(--color-surface-1); padding:12px; }
 .mix-detail-toolbar,.mix-detail-title { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .mix-detail-title { align-items:baseline; margin-top:8px; }
-.mix-detail-title h4 { color:var(--color-text-1); font-size:18px; margin:0; overflow-wrap:anywhere; }
+.mix-detail-title h4 { color:var(--color-text-1); font-size:22px; margin:0; overflow-wrap:anywhere; }
 .mix-detail-title > span { color:var(--color-text-3); font-size:12px; white-space:nowrap; }
 .planned-call-mix p { margin:4px 0 0; color:var(--color-text-2); font-size:12px; overflow-wrap:anywhere; }
 .mix-detail .mix-detail-formation { color:var(--color-text-3); }
@@ -34,3 +34,17 @@
 .mix-detail > .mix-back { margin-top:12px; }
 .mix-shared-content { padding-bottom:8px; }
 .planned-call-mix .mix-limited { font-size:11px; margin-top:7px; }
+
+.mix-tile .pd-thumb { margin-bottom:5px; }
+.mix-detail .pd-full { margin-top:10px; }
+.planned-call-mix .mix-now { margin:12px 0 0; }
+.mix-now div { display:grid; grid-template-columns:76px 1fr; gap:10px; padding:9px 0; border-top:1px solid var(--color-border-subtle); }
+.mix-now dt { font-size:13px; font-weight:600; line-height:1.45; color:var(--color-text-3); }
+.mix-now dd { margin:0; font-size:15px; line-height:1.45; color:var(--color-text-1); overflow-wrap:anywhere; }
+.mix-actions { display:flex; gap:8px; margin-top:8px; }
+.mix-actions .mix-back { flex:1; font-size:14px; font-weight:600; }
+.mix-why { margin-top:8px; }
+.mix-why > summary { min-height:44px; display:flex; align-items:center; font-size:14px; font-weight:600; color:var(--color-text-2); cursor:pointer; }
+.mix-why .mix-section:first-of-type { margin-top:0; }
+.mix-detail-anchor { scroll-margin-top:calc(env(safe-area-inset-top) + 158px); }
+.mix-detail-title { margin-top:2px; }

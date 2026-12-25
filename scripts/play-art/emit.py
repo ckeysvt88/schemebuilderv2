@@ -1,0 +1,82 @@
+import pickle,json,numpy as np,re
+from collections import Counter,defaultdict
+F=pickle.load(open('final.pkl','rb')); P=json.load(open('plays.json')); AL=json.load(open('align.json'))
+def fix(k,drop=(),**kw):
+    d=[a for a in F[k] if a[0] not in kw and a[0] not in drop]
+    for l,v in kw.items():
+        old=next((a for a in F[k] if a[0]==l),None); x,y,t,ex,ey=v if len(v)==5 else (old[1],old[2],*v); d.append([l,x,y,t,ex,ey])
+    F[k]=d; assert len(d)==11 and len({a[0] for a in d})==11,(k,len(d))
+fix(('3-3-5 Penny','Cover 3 Sky'),REDG=('hook',341,228),MIKE=('hook',659,226))
+fix(('3-4 Odd','SS 2 Trap'),FS=(523,192,'deep',765,72),SS=(682,342,'rush',682,425))
+fix(('3-4 Odd','Tampa 2'),FS=(392,207,'deep',236,73),SS=(609,207,'deep',765,72),CB1=(170,266,'flat',130,297),CB2=(835,266,'flat',873,293))
+fix(('4-3 Under','Cover 3 Hard Flat'),SS=(356,222,'flat',132,271)); fix(('4-3 Under','Cover 3 Sky Wk'),SS=(356,222,'curl',131,245))
+fix(('4-4 Split','Zone Blitz'),FS=('hook',500,248))
+fix(('Dime 2-3 Odd','Cover 3 Cloud'),SLB=(436,312,'hook',341,228),CB2=(864,266,'flat',873,293))
+fix(('Dime 2-3 Odd','Okie Eagle 3'),SLB=(440,314,'curl',131,245),SLCB2=(710,328,'rush',689,427),SLCB=(631,308,'rush',631,427),CB2=(864,266,'flat',873,293))
+fix(('Dime 3-2','Okie Eagle 3'),SLB2=(440,314,'curl',131,245))
+fix(('Dollar 3-2','Okie Roll 3'),SLB=(440,314,'curl',131,245),SS=(632,311,'rush',632,424),CB2=(866,266,'flat',873,293))
+fix(('Dime Rush','Mug Sim Pressure'),SLCB1=(315,362,'rush',430,425))
+fix(('Nickel 2-4','Roll Cover 2 Invert'),FS=(440,163,'deep',765,72),SS=(657,326,'hookw',681,259)); fix(('Nickel Over','Roll Cover 2 Invert'),SS=(657,326,'hookw',681,259))
+for f in ('Nickel 2-4 Load Dbl Mug','Nickel Load Dbl Mug'): fix((f,'Nickel Sim 2'),FS=(656,323,'flat',873,293))
+fix(('5-2 Normal','Smash Blitz'),CB1=(160,306,'deep',236,73),SS=(647,262,'rush',622,425),MIKE=(544,330,'rush',520,425),NT=(502,371,'hookw',681,259))
+T={'deep':'deep','curl':'curl','curlm':'curl','qflat':'quarterFlat','flat':'flat','mid':'middle','hook':'hook','hookw':'hook'}
+# One flat color can shift where a line crosses another zone. The shell settles it.
+for (fm,n),v in F.items():
+    deep=[round(a[4]) for a in v if a[3]=='deep']; q=any(min(abs(x-c) for c in (129,379,622,870))<9 for x in deep); thirds=len(deep)==3 and not q
+    side=[a for a in v if a[3] in('curl','curlm','qflat')]
+    if thirds:
+        for a in side: a[3]='curl'
+    elif len(side)==2 and (side[0][3]=='qflat')!=(side[1][3]=='qflat'):
+        for a in side: a[3]='curl' if 'Drop' in n else 'qflat'
+Z=[];zi={}
+def zone(t,x,y):
+    k=(T[t],round(x),round(y))
+    for i,z in enumerate(Z):
+        if z[0]==k[0] and abs(z[1]-k[1])<=5 and abs(z[2]-k[2])<=5: return i
+    Z.append(list(k)); return len(Z)-1
+for k,v in F.items():
+    for a in v:
+        if a[3] in T: zi[zone(a[3],a[4],a[5])]=1
+forms={}
+for fm in AL:
+    ks=[k for k in F if k[0]==fm]
+    if not ks: continue
+    labs=[a[0] for a in AL[fm]]; pos={l:[] for l in labs}
+    for k in ks:
+        assert sorted(a[0] for a in F[k])==sorted(labs),(k,)
+        for a in F[k]: pos[a[0]].append((a[1],a[2]))
+    base={l:Counter((round(x/8)*8,round(y/8)*8) for x,y in p).most_common(1)[0][0] for l,p in pos.items()}
+    base={l:tuple(int(round(v)) for v in np.median([q for q in pos[l] if abs(q[0]-b[0])<12 and abs(q[1]-b[1])<12],0)) for l,b in base.items()}
+    plays={}
+    for p in P[fm]:
+        if (fm,p['n']) not in F: continue
+        A={a[0]:a for a in F[(fm,p['n'])]}; tok=[]
+        for l in labs:
+            _,x,y,t,ex,ey=A[l]; s={'rush':f'r{round(ex)}','contain':f'c{round(ex)}','spy':'s','none':'m'}.get(t) or f'z{zone(t,ex,ey)}'
+            if abs(x-base[l][0])>11 or abs(y-base[l][1])>11: s+=f'@{round(x)},{round(y)}'
+            tok.append(s)
+        plays[p['n']]=' '.join(tok)
+    forms[fm]={'p':[[l,*base[l]] for l in labs],'plays':plays}
+print(len(Z),Z)
+js="""// Generated play diagrams. One token per defender, in the order of `p`.
+//   zN   drop to ZONES[N]      rX  rush, arrow ends at x     cX  contain rush
+//   s    spy the quarterback   m   man coverage              @x,y  moved from the usual spot
+// Coordinates sit on a 1000-wide field; y grows toward the line of scrimmage.
+// Read from the owner's own play-call screenshots by scripts/play-art. Facts
+// only (who starts where and what his job is); no source artwork is stored.
+"""
+js+='export const ZONES = '+json.dumps(Z,separators=(',',':'))+';\nexport const DIAGRAMS = {\n'
+for fm,d in forms.items():
+    js+=json.dumps(fm)+':{p:'+json.dumps(d['p'],separators=(',',':'))+',plays:{\n'+',\n'.join(json.dumps(n)+':'+json.dumps(s) for n,s in d['plays'].items())+'}},\n'
+js+='};\n'
+open('../../src/data/playDiagrams.js','w').write(js); import gzip
+print(len(js),len(gzip.compress(js.encode())),sum(len(d['plays']) for d in forms.values()))
+pickle.dump(F,open('final_fixed.pkl','wb'))
+# catalog differences
+rows=[]
+for k,v in F.items():
+    c=Counter(a[3] for a in v); s=dict(rush=c['rush']+c['contain'],deep=c['deep'],und=sum(c[t] for t in T if t!='deep'),man=c['none'],spy=c['spy'],cont=c['contain'])
+    p=next(q for q in P[k[0]] if q['n']==k[1])
+    t=(s['deep']+1==p['deep'] and s['und']-1==p['und'] and c['mid']==1 and all(s[x]==p[x] for x in('rush','man','spy','cont')))
+    if any(s[x]!=p[x] for x in s): rows.append(dict(formation=k[0],play=k[1],tampaConvention=t,stored={x:p[x] for x in s},art=s))
+json.dump(rows,open('catalog_diff.json','w'),indent=0); print('diffs',len(rows),'tampa',sum(r['tampaConvention'] for r in rows))

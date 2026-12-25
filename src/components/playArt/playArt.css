@@ -158,3 +158,6 @@
 
 #sb-play-art .nm-setup-check{margin:10px 0;color:var(--nm-text)}
 #sb-play-art :is(h1,h2,h3,p,strong,label,summary){color:inherit}
+
+#sb-play-art .nm-play-picker{grid-column:1/-1}
+#sb-play-art .nm-play-picker[hidden]{display:none}

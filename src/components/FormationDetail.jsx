@@ -5,6 +5,7 @@ import { getFrontStructure } from '../engine/frontStructure.js';
 import { getCoverageGuidance } from '../engine/coverageGuidance.js';
 import { buildAdjustmentPlan } from '../engine/adjustmentPlan.js';
 import CallPlanPanel from './CallPlanPanel.jsx';
+import PlayDiagram from './playDiagram/PlayDiagram.jsx';
 
 function AdjustmentsPanel({ fm, flat, situation, onLogCall }) {
   const plan = fm.personalizedCall?.adjustmentPlan || buildAdjustmentPlan(fm, flat, situation);
@@ -83,7 +84,7 @@ function AdjustmentsPanel({ fm, flat, situation, onLogCall }) {
   );
 }
 
-function CoverageCard({ call, index, flat, recommended = false, playerChoice = false, onLogCall }) {
+function CoverageCard({ formation, call, index, flat, recommended = false, playerChoice = false, onLogCall }) {
   const guidance = getCoverageGuidance(call.name, call.tag, flat);
   return (
     <div style={{ background: "var(--color-surface-1)", border: "1px solid var(--color-border-subtle)", borderLeft: `3px solid ${["#b8880c","#6090b8","#7858a0","#508860"][index] || "#b8880c"}`, borderRadius: 5, padding: "14px 16px", marginBottom: 12 }}>
@@ -104,6 +105,7 @@ function CoverageCard({ call, index, flat, recommended = false, playerChoice = f
         </div>
       )}
       {playerChoice && call.playerChoiceReason && <div style={{ fontSize: 11, color: "var(--color-gold)", lineHeight: 1.45, marginBottom: 7 }}><strong>Why it fits you:</strong> {call.playerChoiceReason}</div>}
+      <details style={{ marginBottom: 8 }}><summary style={{ cursor: "pointer", minHeight: 32, fontSize: 13, color: "var(--color-gold)", fontWeight: 700 }}>See the play</summary><PlayDiagram formation={formation} call={call.name} /></details>
       <div style={{ fontSize: 11, color: "var(--color-text-2)", lineHeight: 1.65 }}>
         <div><strong>Use it when:</strong> {guidance.bestSpot}</div>
         <div><strong>Make them beat you with:</strong> {guidance.offenseAnswer}</div>
@@ -120,7 +122,7 @@ function CoverageCard({ call, index, flat, recommended = false, playerChoice = f
   );
 }
 
-export default function FormationDetail({ fm, flat, situation, onLogCall }) {
+export default function FormationDetail({ fm, flat, situation, position, onCustomize, onLogCall }) {
   const [tab, setTab] = useState("coverages");
   const [showWhy, setShowWhy] = useState(false);
   const [showScoring, setShowScoring] = useState(false);
@@ -129,6 +131,11 @@ export default function FormationDetail({ fm, flat, situation, onLogCall }) {
 
   return (
     <div style={{ background: "var(--color-bg)", border: "1px solid var(--color-gold)", borderTop: "none", borderLeft: "3px solid var(--color-gold)", borderRadius: "0 0 9px 9px", overflow: "hidden", marginBottom: 18 }}>
+      <div style={{ padding: 12 }}>
+        <div style={{ fontSize: 17, fontWeight: 700, color: "var(--color-text-1)", marginBottom: 8 }}>{fm.personalizedCoverage || fm.recommendedCoverage}</div>
+        <PlayDiagram key={fm.personalizedCoverage} formation={fm.name} call={fm.personalizedCoverage || fm.recommendedCoverage} position={position} />
+        {onCustomize && <button type="button" className="mix-back" style={{ width: "100%", marginTop: 8, fontSize: 14, fontWeight: 600 }} onClick={() => onCustomize(fm.name, fm.personalizedCoverage || fm.recommendedCoverage)}>Customize this play</button>}
+      </div>
       {/* Why This Formation Was Selected — collapsible */}
       <div style={{ borderBottom: "1px solid var(--color-border-subtle)", background: "var(--color-bg)" }}>
         <button
@@ -214,11 +221,11 @@ export default function FormationDetail({ fm, flat, situation, onLogCall }) {
             <CallPlanPanel plan={fm.callPlan} showFormation={false} heading="Plan in this formation" />
             <details>
               <summary style={{ cursor: 'pointer', color: 'var(--color-gold)', fontSize: 11, fontWeight: 700, marginBottom: 10 }}>Call coaching and other options</summary>
-              {choices.map((call, index) => <CoverageCard key={call.name} call={call} index={index} flat={flat} recommended={call.name === fm.recommendedCoverage} playerChoice={call.name === fm.personalizedCoverage} onLogCall={onLogCall} />)}
+              {choices.map((call, index) => <CoverageCard key={call.name} formation={fm.name} call={call} index={index} flat={flat} recommended={call.name === fm.recommendedCoverage} playerChoice={call.name === fm.personalizedCoverage} onLogCall={onLogCall} />)}
             {more.length > 0 && (
               <details style={{ marginTop: 8 }}>
                 <summary style={{ cursor: "pointer", color: "var(--color-gold)", fontSize: 11, fontWeight: 700, marginBottom: 10 }}>More calls in this formation ({more.length})</summary>
-                {more.map((call, index) => <CoverageCard key={call.name} call={call} index={index + choices.length} flat={flat} onLogCall={onLogCall} />)}
+                {more.map((call, index) => <CoverageCard key={call.name} formation={fm.name} call={call} index={index + choices.length} flat={flat} onLogCall={onLogCall} />)}
               </details>
             )}
             </details>

@@ -26,8 +26,8 @@ function PlanEntry({ entry, primary = false, showFormation = true }) {
   </div>;
 }
 
-export default function CallPlanPanel({ plan, mix, userPosition, onLogCall, showFormation = true, heading = 'Your call plan' }) {
-  if (mix?.calls?.length) return <PlannedCallMix mix={mix} purpose={plan?.purpose} userPosition={userPosition} onLogCall={onLogCall} />;
+export default function CallPlanPanel({ plan, mix, userPosition, position, diagrams, onCustomize, onLogCall, showFormation = true, heading = 'Your call plan' }) {
+  if (mix?.calls?.length) return <PlannedCallMix mix={mix} purpose={plan?.purpose} userPosition={userPosition} position={position} diagrams={diagrams} onCustomize={onCustomize} onLogCall={onLogCall} />;
   if (!plan?.primary) return null;
   return <section aria-label={heading} style={{ border: '1px solid var(--color-gold-border)', background: 'var(--color-gold-surface)', borderRadius: 8, padding: '11px 12px', margin: '12px 0 16px' }}>
     <h3 style={{ fontSize: 13, margin: 0, color: 'var(--color-text-1)' }}>{heading}</h3>
