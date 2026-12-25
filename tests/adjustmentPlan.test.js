@@ -157,5 +157,5 @@ test('every catalog call has consistent setup, toolbox and reset instructions', 
       if(/drop/i.test(play.n)) assert.ok(!all.some(s=>s.setting==='Formation Check'));
     }
   }
-  assert.equal(count,1245);
+  assert.equal(count,1258);
 });

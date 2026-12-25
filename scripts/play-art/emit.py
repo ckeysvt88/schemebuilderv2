@@ -27,6 +27,34 @@ for fm,n,labs in BARE:
 # Two arrows that crossed or overlapped were read as one end point.
 for fm,n,x0,x1 in (('46 Bear','46 Mid Blitz',502,570),('4-3 Even 6-1','Mike Will Blitz',467,495),('Dime 3-2 Single Mug','Dbl Safety Blitz',566,461),('Dime Single Mug','Dbl Safety Blitz',566,461)):
     a=min((a for a in F[(fm,n)] if a[3]=='rush' and a[2]>340),key=lambda a:abs(a[1]-x0)); assert abs(a[1]-x0)<9,(fm,n,a); a[4]=x1
+# Read by eye from cfb.fan, 2026-12-25: not in the screenshot set. `ref` lends
+# the starting spots; `moved` lists men who start somewhere else.
+def hand(fm,n,ref,moved={},**jobs):
+    F[(fm,n)]=[[a[0],*moved.get(a[0],a[1:3]),*(('rush',jobs[a[0]],425) if type(jobs[a[0]]) is int else jobs[a[0]])] for a in F[(fm,ref)]]
+L3,M3,R3=('deep',155,73),('deep',500,73),('deep',844,73); Q1,Q2,Q3,Q4=('deep',129,73),('deep',379,72),('deep',622,74),('deep',870,73); LH,RH=('deep',236,73),('deep',765,72)
+CL,CR,QL,QR,MID=('curl',131,245),('curl',871,242),('qflat',131,245),('qflat',871,242),('hook',500,248); HL,HR,WL,WR=('hook',341,228),('hook',659,225),('hook',320,260),('hook',681,259)
+FL,FR,FR2=('flat',130,297),('flat',873,293),('flat',872,271); G='3-3-5 Odd Ghost'; DL=dict(DT1=460,NT=481,DT2=498)
+hand(G,'Bear Claw 3','Cover 3 Sky',FS=M3,CB1=L3,SS1=CL,SS2=CR,CB2=R3,WILL=MID,MIKE=615,SAM=540,**DL)
+hand(G,'Razor 3','Cover 3 Sky',FS=M3,CB1=L3,SS1=CL,SS2=R3,CB2=824,WILL=MID,MIKE=CR,SAM=547,**DL)
+hand(G,'Stinger 3','Cover 3 Sky',FS=M3,CB1=L3,SS1=CL,SS2=569,CB2=R3,WILL=MID,MIKE=CR,SAM=542,**DL)
+for n in ('Cover 4 Palms','Cover 4 Quarters'): hand(G,n,'Cover 3 Sky',FS=Q2,CB1=Q1,SS1=QL,SS2=Q3,CB2=Q4,WILL=MID,MIKE=484,SAM=QR,**{**DL,'DT2':542})
+hand(G,'Cover 6 Invert','Cover 3 Sky',FS=Q2,CB1=Q1,SS1=QL,SS2=FR,CB2=RH,WILL=MID,MIKE=484,SAM=('hook',712,286),**{**DL,'DT2':542})
+W='4-3 Under Wide'; U=dict(REDG=376,DT=452,NT=527,LEDG=605)
+hand(W,'2 Invert Hard Flat','Cover 4 Quarters',{'FS':(523,192)},SS=FL,FS=RH,CB1=LH,CB2=FR2,WILL=WL,MIKE=('mid',500,159),SAM=WR,**U)
+hand(W,'FS Fires','Cover 4 Quarters',{'SS':(326,312),'FS':(502,163)},SS=380,FS=M3,CB1=L3,CB2=R3,WILL=CL,MIKE=MID,SAM=CR,**{**U,'REDG':475,'DT':500})
+hand(W,'Wk Corner Blitz','Cover 4 Quarters',SS=L3,FS=M3,CB1=221,CB2=R3,WILL=CL,MIKE=MID,SAM=CR,**{**U,'REDG':399})
+BUZZ=dict(FS=M3,SS=HR,CB1=L3,CB2=R3)
+hand('Dime 3-2 Single Mug','Cov 3Buzz Show 1','Cover 2 Man',{'FS':(502,163)},**BUZZ,SLCB1=CL,SLCB2=CR,SLB=HL,RRE=378,NT=440,DT=565,RLE=627)
+hand('Dime Normal','Cov 3Buzz Show 1','Cover 2 Man',{'FS':(502,163)},**BUZZ,SLCB1=CL,SLCB2=CR,SLB=HL,RRE=388,NT=481,DT=551,RLE=615)
+QTR=dict(FS=Q2,SS=Q3,CB1=Q1,CB2=Q4)
+hand('Dime 3-2','Press Quarters','Cover 4 Quarters',**QTR,SLCB1=QL,SLCB2=QR,SLB1=MID,SLB2=570,RRE=428,DT=502,RLE=581)
+J='Nickel 3-3 Wide Jack'; JL=dict(RRE=362,NT=450,DT=554,RLE=642)
+hand(J,'Cover 4 Zone','Cover 4 Quarters',**QTR,SLCB=QL,SLB1=MID,SLB2=QR,**JL)
+hand(J,'Cover 6 Zone','Cover 4 Quarters',FS=Q2,SS=RH,CB1=Q1,CB2=FR,SLCB=CL,SLB1=HL,SLB2=HR,**JL)
+hand(J,'Cover 9 Zone','Cover 4 Quarters',FS=LH,SS=Q3,CB1=FL,CB2=Q4,SLCB=WL,SLB1=HR,SLB2=CR,**JL)
+hand('Nickel Over','Press Quarters','Cover 4 Quarters',**QTR,SLCB=QL,SLB1=MID,SLB2=QR,RRE=388,NT=481,DT=551,RLE=615)
+hand('Nickel Wide','Press Quarters','Cover 4 Quarters',**QTR,SLCB=QL,SLB1=MID,SLB2=QR,**JL)
+hand('Nickel Wide','Cov 3Buzz Match Wk','Cover 4 Quarters',**BUZZ,SLCB=CL,SLB1=HL,SLB2=CR,**JL)
 T={'deep':'deep','curl':'curl','curlm':'curl','qflat':'quarterFlat','flat':'flat','mid':'middle','hook':'hook','hookw':'hook'}
 # One flat color can shift where a line crosses another zone. The shell settles it.
 for (fm,n),v in F.items():
@@ -72,6 +100,7 @@ js="""// Generated play diagrams. One token per defender, in the order of `p`.
 // Coordinates sit on a 1000-wide field; y grows toward the line of scrimmage.
 // Read from the owner's own play-call screenshots by scripts/play-art. Facts
 // only (who starts where and what his job is); no source artwork is stored.
+// Eighteen plays were read by eye from the same art on cfb.fan.
 """
 js+='export const ZONES = '+json.dumps(Z,separators=(',',':'))+';\nexport const DIAGRAMS = {\n'
 for fm,d in forms.items():

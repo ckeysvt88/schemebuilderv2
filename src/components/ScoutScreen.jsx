@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { TRAITS } from '../data/traits.js';
 import PlaybookModal from './PlaybookModal.jsx';
 import { FDB } from '../data/formations.js';
+import PlayDiagram from './playDiagram/PlayDiagram.jsx';
 
 const ICONS = {
   runStyle:   '🏃',
@@ -95,6 +96,7 @@ export default function ScoutScreen({
 
             <div style={{ background: "var(--color-bg)", border: "1px solid var(--color-border-subtle)", borderRadius: "var(--r-md)", padding: "12px 13px", marginBottom: 18 }}>
               <div style={{ fontSize: 12.5, color: "var(--color-text-2)", lineHeight: 1.55, marginBottom: 10 }}>{onboarding.body}</div>
+              {onboarding.play && <div style={{ marginBottom: 12 }}><PlayDiagram {...onboarding.play} tall /></div>}
               {onboarding.points.map(point => (
                 <div key={point} style={{ display: "flex", gap: 8, fontSize: 12.5, color: "var(--color-text-2)", lineHeight: 1.5, marginTop: 7 }}>
                   <span style={{ color: "var(--color-gold)", flexShrink: 0 }}>▸</span>

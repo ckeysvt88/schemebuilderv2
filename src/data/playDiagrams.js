@@ -4,6 +4,7 @@
 // Coordinates sit on a 1000-wide field; y grows toward the line of scrimmage.
 // Read from the owner's own play-call screenshots by scripts/play-art. Facts
 // only (who starts where and what his job is); no source artwork is stored.
+// Eighteen plays were read by eye from the same art on cfb.fan.
 export const ZONES = [["deep",500,73],["hook",500,248],["flat",132,271],["flat",872,271],["hook",320,260],["hook",681,259],["deep",236,73],["deep",765,72],["middle",500,159],["curl",871,242],["deep",155,73],["deep",844,73],["hook",341,228],["hook",659,225],["curl",131,245],["deep",379,72],["deep",622,74],["deep",129,73],["deep",870,73],["quarterFlat",131,245],["quarterFlat",871,242],["flat",873,293],["hook",712,286],["flat",130,297],["hook",293,286],["hook",741,286],["hook",672,217],["hook",207,218],["hook",658,326]];
 export const DIAGRAMS = {
 "2-5 Over Wide":{p:[["FS",336,204],["SS",668,204],["CB2",166,264],["CB1",838,264],["WILL",418,308],["MIKE",502,304],["SAM",585,308],["REDG",378,364],["NT",476,364],["DT",552,364],["LEDG",626,364]],plays:{
@@ -156,7 +157,8 @@ export const DIAGRAMS = {
 "Sam Mike 3 Press":"z0@502,132 z9 z10 z11 z14 z1 r610 r416 r481 r545 r608",
 "Tampa 2":"z6 z7 z23 z21 z4 z8 z5 r459 r502 r549 r637",
 "Tampa Sim Pressure":"z6@440,162 z21 z23 z7 r322 z4 z8 r450 r502 r546 z5"}},
-"3-3-5 Odd Ghost":{p:[["FS",502,162],["CB1",144,318],["SS1",274,342],["SS2",688,266],["CB2",866,312],["WILL",357,284],["MIKE",471,308],["SAM",533,308],["DT1",429,369],["NT",502,369],["DT2",574,369]],plays:{
+"3-3-5 Odd Ghost":{p:[["FS",502,162],["CB1",143,318],["SS1",274,341],["SS2",688,266],["CB2",864,312],["WILL",357,282],["MIKE",471,308],["SAM",533,308],["DT1",429,368],["NT",502,368],["DT2",574,368]],plays:{
+"Bear Claw 3":"z0 z10 z14 z9 z11 z1 r615 r540 r460 r481 r498",
 "Cover 1 Dbl Hook":"z0 m m m m z12 m z13 r431 r503 r576",
 "Cover 2 Invert":"z6 z23 z4 z21 z7 z8 r483 z5 r461 r487 r542",
 "Cover 2 Man":"z6 m m z7 m m m r515 r408 r481 r551",
@@ -165,12 +167,17 @@ export const DIAGRAMS = {
 "Cover 3 Match":"z0 z10 z14 z9 z11 z12 r484 z13 r462 r488 r542",
 "Cover 3 Sky":"z0 z10 z14 z9 z11 z12 r483 z13 r461 r488 r539",
 "Cover 3 Sky Drop":"z0 z10 z14 z9 z11 z12 z1 z13 r463 r503 r544",
+"Cover 4 Palms":"z15 z17 z19 z16 z18 z1 r484 z20 r460 r481 r542",
+"Cover 4 Quarters":"z15 z17 z19 z16 z18 z1 r484 z20 r460 r481 r542",
 "Cover 6":"z15 z17 z19 z7 z21 z1 r483 z25 r461 r477 r544",
+"Cover 6 Invert":"z15 z17 z19 z21 z7 z1 r484 z22 r460 r481 r542",
 "Hot Blitz 3":"z0 z10 r458@330,362 z13 z11 z12 r449 r517 r408 r572 r597",
 "LB Blitz 0":"m m m m m r475 r483 r518 r475 r502 r597",
 "Mid Blitz 1":"z0 m m m m m r444 r518 r408 r501 r597",
 "Mike Will 3":"z0 z10 z14 z9 z11 r375 r453 z1 r409 r594 r598",
+"Razor 3":"z0 z10 z14 z11 r824 z1 z9 r547 r460 r481 r498",
 "Saw Blitz 1":"z0 m m m m m r413 r600 r418 r503 r596",
+"Stinger 3":"z0 z10 z14 r569 z11 z1 z9 r542 r460 r481 r498",
 "Tampa Sim Pressure":"z6@440,162 z23 r330 z21 z7 z4@326,263 z8 z5 r453 r526 r599"}},
 "3-3-5 Over Flex":{p:[["FS",336,207],["SS2",668,207],["CB1",170,266],["CB2",834,267],["SS1",284,319],["MIKE",450,312],["WILL",554,312],["REDG",388,368],["NT",476,368],["DT",528,368],["LEDG",616,368]],plays:{
 "1 Double WR1":"m m m m m m m r372 r491 r568 r633",
@@ -603,7 +610,8 @@ export const DIAGRAMS = {
 "Sam Crash 3":"z0 z9@670,311 z10 z11 z1 r599 r638 z14 r522 r451 r536",
 "Tampa 2":"z6 z7 z23 z21 z4 z8 z5 r408 r519 r452 r580",
 "Will Go Fire 3":"z14 z0 z10 z11 r405 z1 z9 r365 r571 r501 r646"}},
-"4-3 Under Wide":{p:[["SS",336,216],["FS",668,208],["CB1",170,268],["CB2",834,267],["WILL",434,312],["MIKE",554,312],["REDG",377,368],["DT",452,368],["NT",528,368],["LEDG",605,369],["SAM",646,357]],plays:{
+"4-3 Under Wide":{p:[["SS",336,217],["FS",668,208],["CB1",170,269],["CB2",834,269],["WILL",434,314],["MIKE",554,312],["REDG",377,370],["DT",452,370],["NT",528,370],["LEDG",606,370],["SAM",647,358]],plays:{
+"2 Invert Hard Flat":"z23 z7@523,192 z6 z3 z4 z8 r376 r452 r527 r605 z5",
 "Cover 1 Contain Press":"m z0 m m s m c378 r452 r528 c606 m",
 "Cover 1 FS Fire":"r380@326,310 z0@502,161 m m m m r494 r501 r528 r606 m",
 "Cover 1 Hole":"m z0 m m z1 m r377 r450 r516 r578 m",
@@ -617,13 +625,15 @@ export const DIAGRAMS = {
 "Cover 4 Quarters":"z15 z16 z17 z18 z19 z1 r376 r452 r528 r607 z20",
 "Free Fire":"m m m m r411 r554 r380 r492 r530 r608 m",
 "FS Fire 3":"r380@326,310 z0@502,160 z10 z11 z14 z1 r494 r501 r529 r608 z9",
+"FS Fires":"r380@326,312 z0@502,163 z10 z11 z14 z1 r475 r500 r527 r605 z9",
 "Hammer 0 Blast":"m m m m r455 m r377 r450 r528 r594 r612",
 "Mike Sam Crash Press":"z0 z9@669,310 z10 z11 z1 r597 z14 r447 r513 r414 r647",
 "Safety Blitz":"r429 r572 m m m m r379 r451 r517 r570 m",
 "Sam Blitz 2":"z6 z7 z23 z21 z24 z22 r377 r452 r518 r519 r616",
 "SS Sam Crash Press":"z0@502,161 r616 z10 z11 z1 r594 z14 r450 r514 r514 z9",
 "Tampa 2":"z6 z7 z23 z21 z4 z8 r377 r452 r527 r607 z5",
-"Will Go Fire 3":"z14 z0 z10 z11 r408 z1 r379 r501 r568 r640 z9"}},
+"Will Go Fire 3":"z14 z0 z10 z11 r408 z1 r379 r501 r568 r640 z9",
+"Wk Corner Blitz":"z10 z0 r221 z11 z14 z1 r399 r452 r527 r605 z9"}},
 "4-4 Split":{p:[["FS",506,224],["CB1",170,269],["CB2",834,269],["WILL",368,350],["MIKE2",450,306],["MIKE1",553,306],["SAM",636,350],["REDG",419,371],["DT",466,370],["NT",537,371],["LEDG",584,371]],plays:{
 "Cover 1":"z0 m m m m z1 m r419 r468 r538 r586",
 "Cover 2 Invert":"z8 z6 z7 z23 z4 z5 z21 c420 r466 r538 c586",
@@ -734,7 +744,7 @@ export const DIAGRAMS = {
 "Strg Corner 2 Fire":"z7 z21 z23 r828 z6@296,314 z24 z22 r690 r379 r467 r570",
 "Tampa 2":"z6 z7 z23 z21 z4 r454 z8 z5 r389 r503 r617",
 "Zero Blitz":"m m m m r350 r454 r549 m r429 r529 r576"}},
-"Dime 3-2":{p:[["FS",346,179],["SS",658,178],["CB1",140,269],["CB2",864,269],["SLCB1",294,328],["SLB1",440,316],["SLB2",569,315],["SLCB2",689,358],["RRE",398,370],["DT",502,370],["RLE",606,368]],plays:{
+"Dime 3-2":{p:[["FS",346,179],["SS",658,178],["CB1",140,269],["CB2",864,269],["SLCB1",294,327],["SLB1",440,316],["SLB2",569,315],["SLCB2",689,358],["RRE",398,370],["DT",502,370],["RLE",606,368]],plays:{
 "1 Double WR1":"m m m m m z1 m m r400 r503 r606",
 "1 Double WR2":"m m m m m z1 m m r400 r503 r608",
 "Cover 1 Contain Spy":"z0 m m m m r440 s m c398 r515 c609",
@@ -762,16 +772,18 @@ export const DIAGRAMS = {
 "Okie Eagle 3":"z0@326,180 z11@680,179 z10 z21 z13@570,318 r634@634,314 z14@440,314 r669 r401 z12 r570",
 "Okie Roll 2":"z6@326,194 z7@678,194 z23 z21 z22@571,318 z4 r634@631,316 r669 r377@377,364 r466 r569",
 "Overload 3 Seam Press":"z14 z0 z10 z11 r343 r454 z1 z9 r400 r530 r638",
+"Press Quarters":"z15 z16 z17 z18 z19 z1 r570 z20 r428 r502 r581",
 "SS Zone Blitz":"z0 r571@668,269 z10 z11 z14 z1 r502 z9 r366 r487 r570",
 "Strg Corner 2 Fire":"z7 z21 z23 r825 z6@294,314 z24 z22 r667 r379@377,364 r466 r569",
 "Tampa 2":"z6 z7 z23 z21 z4 r454 z8 z5 r400 r503 r606",
 "Tampa 2 Drop":"z6 z7 z23 z21 z4 z8 z1 z5 r400 r503 r608",
 "Zero Blitz":"m m m m r350 r454 r550 m r426 r529 r580"}},
-"Dime 3-2 Single Mug":{p:[["FS",336,176],["SS",669,176],["CB1",139,266],["CB2",866,266],["SLCB1",295,310],["SLCB2",710,310],["RRE",378,368],["NT",438,367],["SLB",502,367],["DT",566,367],["RLE",628,368]],plays:{
+"Dime 3-2 Single Mug":{p:[["FS",336,176],["SS",669,176],["CB1",139,266],["CB2",866,266],["SLCB1",295,310],["SLCB2",710,310],["RRE",378,368],["NT",438,367],["SLB",502,367],["DT",566,367],["RLE",628,367]],plays:{
 "1 LB Dog":"z0 m m m m m r377 r508 r499 r548 r630",
 "Blitz Tex 3":"z0 z9 z10 z11 z14 r689 r377 r458 z1 r548 r573",
 "Bracket Switch Willie":"m z7 m m m m r378 r440 m r566 r629",
 "Cov 3 Buzz Show 1":"z0@502,160 z13 z10 z11 z14 z9 r378 r440 z12 r565 r627",
+"Cov 3Buzz Show 1":"z0@502,163 z13 z10 z11 z14 z9 r378 r440 z12 r565 r627",
 "Cover 1 Games":"z0 m m m m m r378 r503 r529 r599 r571",
 "Cover 1 Hole":"z0 m m m m m r377 r504 z1 r548 r628",
 "Cover 1 Robber Press":"z0 z1 m m m m r378 r503 m r547 r627",
@@ -796,9 +808,10 @@ export const DIAGRAMS = {
 "Sim 3 Match":"z0 z9 z10 z11 z14 r630 r401 z12 z13 r529 r589",
 "Sim Pressure 3":"z0 z9 z10 z11 z14 r626 r400 z12 z13 r525 r589",
 "Tampa 2":"z6 z7 z23 z21 z4 z5 r401 r440 z8 r566 r630"}},
-"Dime Normal":{p:[["FS",336,180],["SS",668,179],["CB1",140,269],["CB2",864,268],["SLCB1",294,321],["SLCB2",710,314],["RRE",388,370],["SLB",502,312],["NT",482,370],["DT",551,370],["RLE",616,370]],plays:{
+"Dime Normal":{p:[["FS",336,180],["SS",668,179],["CB1",140,269],["CB2",864,269],["SLCB1",295,321],["SLCB2",710,314],["RRE",388,370],["SLB",502,313],["NT",482,370],["DT",551,370],["RLE",616,370]],plays:{
 "3 Double Buzz":"z12 z13 z10 z11 z14 z9 r389 z0 r482 r552 r617",
 "Cov 3 Buzz Show 1":"z0@502,161 z13 z10 z11 z14 z9 r390 z12 r483 r552 r617",
+"Cov 3Buzz Show 1":"z0@502,163 z13 z10 z11 z14 z9 r388 z12 r481 r551 r615",
 "Cover 1 Contain":"z0 m m m m m c389 s r484 r554 c619",
 "Cover 1 Robber Press":"z0 z1 m m m m r371 m r487 r557 r633",
 "Cover 2 Man":"z6 z7 m m m m r390 m r483 r554 r617",
@@ -1128,7 +1141,7 @@ export const DIAGRAMS = {
 "Nickel 2 Trap":"z6@440,162 z21@658,326 z23 z7 r393 z22 r371 r452 z24 r577 r617",
 "Nickel Blitz 3":"z14 z0 z10 z11 r432 z9 r453 r456 z1 r577 r617",
 "Tampa 2":"z6 z7 z23 z21 z4 z5 r363 r440 z8 r566 c643"}},
-"Nickel 3-3 Wide Jack":{p:[["FS",326,178],["SS",678,178],["CB1",140,267],["CB2",864,268],["SLCB",294,315],["SLB1",440,314],["SLB2",565,314],["RRE",362,368],["NT",450,368],["DT",554,368],["RLE",642,368]],plays:{
+"Nickel 3-3 Wide Jack":{p:[["FS",326,178],["SS",678,178],["CB1",140,267],["CB2",864,267],["SLCB",294,314],["SLB1",440,314],["SLB2",565,314],["RRE",362,368],["NT",450,368],["DT",554,368],["RLE",642,368]],plays:{
 "CB Zone Blitz Press":"z0 z11 z10 r826 z14 z1 z9 r364 r451 r554 r642",
 "Cov 3 Buzz Match Wk":"z0 z13 z10 z11 z14 z12 z9 r364 r452 r556 r642",
 "Cover 1 Hole":"z0 m m m m z1 m r388 r502 r554 r617",
@@ -1142,8 +1155,11 @@ export const DIAGRAMS = {
 "Cover 3 Sky":"z0 z9 z10 z11 z14 z12 z13 r363 r452 r554 r642",
 "Cover 4 Palms":"z15 z16 z17 z18 z19 z1 z20 r364 r451 r554 r642",
 "Cover 4 Quarters":"z15 z16 z17 z18 z19 z1 z20 r364 r451 r554 r642",
+"Cover 4 Zone":"z15 z16 z17 z18 z19 z1 z20 r362 r450 r554 r642",
 "Cover 6":"z15 z7 z17 z21 z19 z1 z22 r364 r453 r554 r643",
+"Cover 6 Zone":"z15 z7 z17 z21 z14 z12 z13 r362 r450 r554 r642",
 "Cover 9 Show 2":"z6 z16 z23 z18 z24 z1 z20 r364 r451 r554 r641",
+"Cover 9 Zone":"z6 z16 z23 z18 z4 z13 z9 r362 r450 r554 r642",
 "Dbl Safety Blitz":"r427@356,266 r619@648,266 m m m m m r388 r504 r497 r614",
 "Nickel 2 Trap":"z6@440,162 z21@665,326 z23 z7 r380 z24 z22 r394 r463 r566 r615",
 "Nickel Blitz 3":"z14 z0 z10 z11 r455 z1 z9 r460 r464 r568 r618",
@@ -1221,7 +1237,7 @@ export const DIAGRAMS = {
 "Nickel Blitz 3":"z14 z0 z10 z11 r309 z1 r434 r504 r575 r647 z9",
 "Nickel Sim 2":"z6@440,162 z21@656,327 z23 z7 r343 z4 r369 r487 r539 z8 z5",
 "Tampa 2":"z6 z7 z23 z21 z4 z8 r387 r455 r575 z5 r631"}},
-"Nickel Over":{p:[["FS",326,177],["SS",678,177],["CB1",139,267],["CB2",865,267],["SLCB",294,326],["SLB1",440,312],["SLB2",570,312],["RRE",388,368],["NT",482,368],["DT",552,368],["RLE",616,368]],plays:{
+"Nickel Over":{p:[["FS",326,177],["SS",678,177],["CB1",139,267],["CB2",864,267],["SLCB",294,326],["SLB1",440,312],["SLB2",570,312],["RRE",388,368],["NT",482,368],["DT",552,368],["RLE",616,368]],plays:{
 "1 Double Slot":"m m m m m m m r372 r488 r556 r633",
 "1 Double TE":"m m m m m m m r373 r489 r556 r634",
 "1 Double WR1":"m m m m m m m r373 r489 r557 r633",
@@ -1270,6 +1286,7 @@ export const DIAGRAMS = {
 "Over Storm Brave":"m m m m m r410 r594 r389 r482 r553 r618",
 "Overload 3 Seam":"z14 z0 z10 z11 r343 r454 z1 r369@368,362 r576 r649 z9",
 "Overload Blitz":"m m m m r349 r454 m r430 r487 r552 r616",
+"Press Quarters":"z15 z16 z17 z18 z19 z1 z20 r388 r481 r551 r615",
 "Roll Cover 2 Invert":"z7@440,162 z5@657,326 z6 z21 z23 z12 z5 r389 r482 r552 r617",
 "Roll Cover 3 Cloud":"z0 z11 z10 z21 z14 z12 z13 r389 r482 r553 r616",
 "Show SS Sim 2":"z7@524,192 r614 z6 z21@672,266 z23 z8 z5 z4 r449 r519 r583",
@@ -1297,8 +1314,9 @@ export const DIAGRAMS = {
 "Nickel 2 Trap":"z6@440,162 z28@658,326 z23 z7 r393 z22 r371 r451 z24 r577 r617",
 "Nickel Blitz 3":"z14 z0 z10 z11 r432 z9 r453 r456 z1 r577 r617",
 "Tampa 2":"z6 z7 z23 z21 z4 z5 r363 r440 z8 r566 c643"}},
-"Nickel Wide":{p:[["FS",326,178],["SS",678,177],["CB1",139,267],["CB2",865,267],["SLCB",294,314],["SLB1",440,314],["SLB2",565,315],["RRE",362,368],["NT",450,368],["DT",554,368],["RLE",642,368]],plays:{
+"Nickel Wide":{p:[["FS",326,177],["SS",678,177],["CB1",139,267],["CB2",865,266],["SLCB",294,314],["SLB1",440,314],["SLB2",565,314],["RRE",362,368],["NT",450,368],["DT",554,368],["RLE",642,368]],plays:{
 "Cov 3 Buzz Match Wk":"z0 z13 z10 z11 z14 z12 z9 r363 r451 r554 r642",
+"Cov 3Buzz Match Wk":"z0 z13 z10 z11 z14 z12 z9 r362 r450 r554 r642",
 "Cover 1 Hole":"z0 m m m m z1 m r387 r501 r554 r617",
 "Cover 1 LB Blitz":"z0 m m m m r454 m r364 r450 r556 r618",
 "Cover 1 Robber Press":"z0 z1 m m m m m r388 r502 r555 r618",
@@ -1315,6 +1333,7 @@ export const DIAGRAMS = {
 "Nickel 2 Trap":"z6@440,162 z21@658,327 z23 z7 r398 z24 z22 r393 r463 r566 r617",
 "Nickel Blitz 3":"z14 z0 z10 z11 r442 z1 z9 r457 r463 r567 r617",
 "Over Storm Brave":"m m m m m r407 r596 r363 r451 r554 r642",
+"Press Quarters":"z15 z16 z17 z18 z19 z1 z20 r362 r450 r554 r642",
 "Silver Shoot Pinch":"m m m m r310 m r551 r447 r451 r501 r616",
 "Tampa 2 Contain":"z6 z7 z23 z21 z4 z8 z5 c363 r451 r555 c643"}},
 };
