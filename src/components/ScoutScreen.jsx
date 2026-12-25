@@ -172,7 +172,7 @@ export default function ScoutScreen({
                 </label>
               </div>
             </div>
-            {importMsg && <div style={{ fontSize: 11, color: "var(--color-success)", marginBottom: 8, fontFamily: "var(--font-mono)" }}>{importMsg}</div>}
+            {importMsg && <div role="status" style={{ fontSize: 12, color: importMsg.startsWith("✗") ? "var(--color-danger)" : "var(--color-success)", marginBottom: 8 }}>{importMsg}</div>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {Object.keys(profiles).map(n => (
                 pendingDelete === n ? (
@@ -353,6 +353,14 @@ export default function ScoutScreen({
               Save Opponent Profile
             </button>
           )}
+
+          {Object.keys(profiles).length === 0 && <>
+            <label style={{ minHeight: 44, display: 'inline-flex', alignItems: 'center', fontSize: 12, color: 'var(--color-text-3)', textDecoration: 'underline', cursor: 'pointer' }}>
+              Import saved opponents
+              <input type="file" accept=".json" onChange={importProfiles} style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} />
+            </label>
+            {importMsg && <div role="status" style={{ fontSize: 12, color: importMsg.startsWith('✗') ? 'var(--color-danger)' : 'var(--color-text-2)' }}>{importMsg}</div>}
+          </>}
 
           {/* ── Primary CTA ── */}
           <button

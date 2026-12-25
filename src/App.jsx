@@ -1,8 +1,10 @@
 import { readActiveSession, writeActiveSession } from './data/activeSession.js';
-import { normalizeOpponentProfile, readOpponentProfiles, writeOpponentProfiles } from './data/opponentProfile.js';
+import { normalizeOpponentProfile, parseProfileImport, readOpponentProfiles, writeOpponentProfiles } from './data/opponentProfile.js';
 import { useState, useCallback, useEffect, useMemo, lazy, Suspense } from 'react';
 import { recommend, buildRecommendationShareText } from './engine/recommendations.js';
 import { scoreAll } from './engine/scoring.js';
+import { groupTraits } from './data/traits.js';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { getAvailableFamilies, getDefaultFamily } from './data/personnel.js';
 import { DEFAULT_USER_PROFILE, normalizeUserProfile } from './data/userProfile.js';
 
@@ -202,12 +204,18 @@ export default function App() {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      try {
-        const parsed   = JSON.parse(ev.target.result);
-        const incoming = parsed.profiles || parsed;
-        if (typeof incoming === "object") { saveProfiles(p => ({ ...p, ...incoming })); setImportMsg(`✓ ${Object.keys(incoming).length} profile(s) imported`); }
-        else setImportMsg("✗ Invalid file format");
-      } catch(err) { setImportMsg("✗ Could not read file"); }
+      const { profiles: incoming, error } = parseProfileImport(ev.target.result);
+      if (error) setImportMsg('✗ ' + error);
+      else {
+        const replaced = Object.keys(incoming).filter(name => Object.hasOwn(profiles, name));
+        if (replaced.length && !window.confirm(`Replace ${replaced.length === 1 ? `your saved "${replaced[0]}"` : `${replaced.length} saved opponents`} with the imported version?`)) {
+          setImportMsg('Import canceled. Nothing changed.');
+        } else {
+          saveProfiles(p => ({ ...p, ...incoming }));
+          const count = Object.keys(incoming).length;
+          setImportMsg(`✓ ${count} opponent${count === 1 ? '' : 's'} imported`);
+        }
+      }
       setTimeout(() => setImportMsg(null), 3000);
     };
     reader.readAsText(file);
@@ -240,11 +248,9 @@ export default function App() {
 
   return (
     <>
+      <ErrorBoundary resetKey={step}>
       {step === "teams"   && <TeamsScreen   key="teams"   onBack={() => navigate("scout")} onBuildFromTeam={(team) => {
-        setMyBook("All");
-        setSetupSelections(current => ({ ...current, book: false }));
-        try { localStorage.removeItem("cfb26_myBook"); } catch(e) {}
-        setSel({ _team: team.traits });
+        setSel(groupTraits(team.traits)); // Keep the user's own playbook: it does not depend on the opponent.
         setRunPass(4); // Team presets describe available concepts, not measured frequency.
         setActiveP(getDefaultFamily(team.traits, team.id));
         setSelFm(null); setMainTab("personnel");
@@ -260,6 +266,7 @@ export default function App() {
       {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Art…</div>}><PlayArtBuilder initialFormation={playArtFormation} /></Suspense>}
       {step === "info"    && <FormationInfo key="info" onCustomize={(name) => { navigate("playart"); setPlayArtFormation(name); }} />}
       {step === "notes"   && <NotesScreen    key={"notes" + (notesInitProfile || "")}   profiles={profiles} setStep={navigate} initProfile={notesInitProfile} handleShare={handleShare} shareToast={shareToast} />}
+      </ErrorBoundary>
 
       <BottomNav step={step} setStep={navigate} hasPlan={scored.length > 0} isDark={isDark} onToggle={onToggle} />
     </>

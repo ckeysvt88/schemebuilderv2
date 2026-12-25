@@ -68,6 +68,7 @@ export default function GamePlanScreen({
   const [listOpacity, setListOpacity] = useState(1);
   const [showAlignment, setShowAlignment] = useState(false);
   const [showTeamInfo, setShowTeamInfo] = useState(false);
+  const [showAllFormations, setShowAllFormations] = useState(false);
   const [callTestDefaults, setCallTestDefaults] = useState(null);
   const [planLayout, setPlanLayout] = useState(readPlanLayout);
   const [formationBrowserOpen, setFormationBrowserOpen] = useState(Boolean(selFm));
@@ -260,7 +261,7 @@ export default function GamePlanScreen({
               const fam = PERSONNEL_FAMILIES[activeP];
               const pd  = fam ? PMAP[fam.base] : PMAP[activeP];
               const adj = FAMILY_ADJUSTMENTS[activeP];
-              const persMatches = recommendation.formations.slice(0, 10);
+              const persMatches = showAllFormations ? recommendation.formations : recommendation.formations.slice(0, 10);
 
               return (
                 <div>
@@ -383,6 +384,10 @@ export default function GamePlanScreen({
                       {selFm === fm.name && <FormationDetail fm={fm} flat={fm.effectiveTraits} situation={{ down: situDown, distance: situDist }} onLogCall={selection => openCallTest(fm, selection)} />}
                     </div>
                   ))}
+                  {recommendation.formations.length > 10 && <button type="button" aria-expanded={showAllFormations} onClick={() => setShowAllFormations(v => !v)}
+                    style={{ width: "100%", minHeight: 48, background: "transparent", border: "1px solid var(--color-border)", borderRadius: "var(--r-md)", color: "var(--color-text-1)", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+                    {showAllFormations ? "Show top 10" : `Show all ${recommendation.formations.length} formations`}
+                  </button>}
                   </div>
                 </div>
               );

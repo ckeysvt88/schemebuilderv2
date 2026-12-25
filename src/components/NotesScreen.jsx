@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { readLog, readNotes } from '../data/localNotes.js';
 
 
 const RESULTS       = ["TD","FG","Punt","Turnover","Turnover on Downs","Safety","Missed FG","End of Half"];
@@ -21,15 +22,15 @@ const fmt = (ts) => new Date(ts).toLocaleString('en-US', {
 const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
 
 function loadNotes() {
-  try { const s = localStorage.getItem('cfb26_game_notes'); return s ? JSON.parse(s) : {}; }
-  catch(e) { return {}; }
+  try { return readNotes(localStorage.getItem('cfb26_game_notes')); }
+  catch { return {}; }
 }
 function saveNotes(data) {
   try { localStorage.setItem('cfb26_game_notes', JSON.stringify(data)); } catch(e) {}
 }
 function loadLog() {
-  try { const s = localStorage.getItem('cfb26_drive_log'); return s ? JSON.parse(s) : []; }
-  catch(e) { return []; }
+  try { return readLog(localStorage.getItem('cfb26_drive_log')); }
+  catch { return []; }
 }
 function saveLog(data) {
   try { localStorage.setItem('cfb26_drive_log', JSON.stringify(data)); } catch(e) {}
