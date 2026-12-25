@@ -256,7 +256,8 @@ function coverageStructure(play, coverageName) {
   if (play.badge === 'MAN' && play.deep >= 2) return 'two-man';
   if (play.badge === 'MAN') return 'one-man';
   if (getCoverageResponsibilities(play, coverageName)?.pole) return 'tampa-two';
-  if (play.shell === '6') return 'split-field-six';
+  // The catalog stores this shell as both '6' and 6.
+  if (String(play.shell) === '6') return 'split-field-six';
   if (play.deep >= 4) return 'quarters';
   if (play.deep === 3) return play.badge === 'MATCH' ? 'three-match' : 'three-zone';
   if (play.deep === 2) return 'two-zone';
@@ -316,7 +317,7 @@ function gradeScenario(play, coverageName, scenario) {
       else if (structure === 'two-zone') seamGrade = 48;
       else if (responsibilities?.threeMatch) seamGrade = 76;
       else if (structure === 'three-zone' || structure === 'three-match') seamGrade = 66;
-      else if (responsibilities?.split) seamGrade = 68;
+      else if (structure === 'split-field-six') seamGrade = 68;
       else if (structure === 'quarters' && play.badge === 'MATCH') seamGrade = 82;
       grade = scenario.attack === 'mixed' ? Math.round((grade + seamGrade) / 2) : seamGrade;
       return { grade,
@@ -326,7 +327,7 @@ function gradeScenario(play, coverageName, scenario) {
             ? 'Two deep halves cap the outside throws; the inside seam still stresses the middle underneath defender.'
             : responsibilities?.threeMatch || (structure === 'quarters' && play.badge === 'MATCH')
               ? 'Match responsibilities can carry the inside vertical release; confirm the check against this formation.'
-              : responsibilities?.split
+              : structure === 'split-field-six'
                 ? 'The quarters side and half-field side answer seams differently; identify which side the offense attacks.'
                 : 'Deep middle help can cap a seam, but underneath collision and receiver distribution still matter.',
         concession: responsibilities?.pole
@@ -454,7 +455,11 @@ function gradeScenario(play, coverageName, scenario) {
     if (responsibilities?.cloud) return { grade: 58,
       support: 'The cloud corner layers the flat beneath deep help on the rotated side.',
       concession: 'Only the cloud side gets that structure; the attack side and drop depth are not known.' };
-    if (structure === 'split-field-six') return { grade: 66, support: 'The half-field side includes a cloud corner with a deep cap.', concession: 'The offense can attack the opposite side, and the call side is not known.' };
+    // One half plays like Cover 2 (58) and the other has no flat corner (50), so a
+    // split field sits between them. Cover 6 Willie's half-side corner is in man.
+    if (structure === 'split-field-six') return play.man > 0
+      ? { grade: 50, support: 'The half-field corner plays man under a deep half; nobody sits in the flat on that side.', concession: 'A flood-like high-low can stress one outside defender.' }
+      : { grade: 54, support: 'The half-field side includes a cloud corner with a deep cap.', concession: 'The offense can attack the opposite side, and the call side is not known.' };
     if (structure === 'two-zone' || structure === 'tampa-two') return { grade: 58, support: 'A flat defender and deep half can layer the sideline.', concession: 'A high-low combination can still force that flat defender to choose.' };
     return { grade: 50, support: 'The exact curl/flat depth and sideline leverage are not stored.', concession: 'A flood-like high-low can stress one outside defender.' };
   }
