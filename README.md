@@ -33,7 +33,7 @@ Selecting a team resets run/pass tendency to **Balanced**: the preset describes 
 | **Match Responsibilities** | Animated, release-dependent examples for six called-coverage contexts and 17 named concepts, with playback, scrubbing, and full rule explanations. |
 | **Notes and call tests** | Opponent notes, drive entries, and manual Test This Call observations. These records do not automatically train the engine. |
 
-The catalog contains **72 formation reference entries**, **1,245 plays across 71 formations**, and **31 named defensive playbooks**. **Prevent 3-Deep** is reference-only without an exact-play inventory or customizable canvas. All is an aggregate filter, not a 32nd playbook. Counts describe the current dataset, not guaranteed coverage of every item in the game.
+The catalog contains **72 formation reference entries**, **1,258 plays across 71 formations**, and **31 named defensive playbooks**. **Prevent 3-Deep** is reference-only without an exact-play inventory or customizable canvas. All is an aggregate filter, not a 32nd playbook. Counts describe the current dataset, not guaranteed coverage of every item in the game.
 
 ## Planning and recommendations
 
@@ -112,7 +112,7 @@ Team headers use full primary/secondary colors with contrasting text. Expanded l
 
 ## Play Builder
 
-Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. **Starting play** opens a picker with a diagram of every stock play (1,245 in all); Before then shows that play, and Reset returns to it. The field uses the same art as the play diagrams. Tap a defender to pick his job from a sheet above the menu. Starting over keeps the edits it replaced for that visit under **Bring back my last edits**. Diagrams are drawn from assignment data in `src/data/playDiagrams.js`; no game images ship with the app. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
+Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. **Starting play** opens a picker with a diagram of every stock play (1,258 in all); Before then shows that play, and Reset returns to it. The field uses the same art as the play diagrams. Tap a defender to pick his job from a sheet above the menu. Starting over keeps the edits it replaced for that visit under **Bring back my last edits**. Diagrams are drawn from assignment data in `src/data/playDiagrams.js`; no game images ship with the app. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
 
 - **Assignments:** supported zones, man labels, spies, rushes, blitzes, and contain. Man labels do not link to offensive receivers on this custom canvas; set matchups in the game.
 - **Zone drops:** Default or 0–30 yards in five-yard increments for flats, curl flats, and hooks. Hooks applies to Hook Curl, Vertical Hook, and 3 Rec Hook; Middle Read retains its Cover 2-specific depth.

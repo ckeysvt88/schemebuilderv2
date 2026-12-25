@@ -1,8 +1,8 @@
 // Owner-confirmed assignment snapshot, 2026-09-15.
 // Captured from plays.js at 8baebc0; do not regenerate without validating changed records.
 // Rows ending in a date were corrected against the owner's play-call screenshots
-// on that day, card by card, with his approval. Bear Claw 3, Razor 3 and Stinger 3
-// took their Match label from the same art on cfb.fan.
+// on that day, card by card, with his approval. Rows ending in
+// "cfb.fan" and a date were added or relabeled from the play art on that site.
 // Row fields: n, rush, deep, und, man, spy, cont, badge, shell, [corrected].
 export const VALIDATED_PLAY_SNAPSHOT = {
 "3-4 Under 4 Tech": [
@@ -328,6 +328,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Will Go Fire 3",5,3,3,0,0,0,"BLITZ",3]
 ],
 "4-3 Under Wide": [
+  ["2 Invert Hard Flat",4,2,5,0,0,0,"ZONE",2,"cfb.fan 2026-12-25"],
   ["Cover 1 Contain Press",4,1,0,5,1,2,"MAN",1,"2026-12-25"],
   ["Cover 1 FS Fire",5,1,0,5,0,0,"BLITZ",1],
   ["Cover 1 Hole",4,1,1,5,0,0,"MAN",1],
@@ -341,13 +342,15 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Cover 4 Quarters",4,4,3,0,0,0,"MATCH",4],
   ["Free Fire",6,0,0,5,0,0,"BLITZ",0,"2026-12-25"],
   ["FS Fire 3",5,3,3,0,0,0,"BLITZ",3],
+  ["FS Fires",5,3,3,0,0,0,"BLITZ",3,"cfb.fan 2026-12-25"],
   ["Hammer 0 Blast",6,0,0,5,0,0,"BLITZ",0],
   ["Mike Sam Crash Press",5,3,3,0,0,0,"BLITZ",3],
   ["Safety Blitz",6,0,0,5,0,0,"BLITZ",0,"2026-12-25"],
   ["Sam Blitz 2",5,2,4,0,0,0,"BLITZ",2],
   ["SS Sam Crash Press",5,3,3,0,0,0,"BLITZ",3],
   ["Tampa 2",4,3,4,0,0,0,"ZONE","tampa"],
-  ["Will Go Fire 3",5,3,3,0,0,0,"BLITZ",3]
+  ["Will Go Fire 3",5,3,3,0,0,0,"BLITZ",3],
+  ["Wk Corner Blitz",5,3,3,0,0,0,"BLITZ",3,"cfb.fan 2026-12-25"]
 ],
 "2-5 Over Wide": [
   ["Cover 1 Contain",4,1,0,5,1,2,"MAN",1],
@@ -612,7 +615,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Tampa Sim Pressure",4,2,5,0,0,0,"BLITZ",2]
 ],
 "3-3-5 Odd Ghost": [
-  ["Bear Claw 3",5,3,3,0,0,0,"MATCH",3,"2026-12-25"],
+  ["Bear Claw 3",5,3,3,0,0,0,"MATCH",3,"cfb.fan 2026-12-25"],
   ["Cover 1 Dbl Hook",3,1,2,5,0,0,"MAN",1,"2026-12-25"],
   ["Cover 2 Invert",4,2,5,0,0,0,"ZONE",2],
   ["Cover 2 Man",4,2,0,5,0,0,"MAN",2],
@@ -624,13 +627,14 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Cover 4 Palms",4,4,3,0,0,0,"MATCH",4],
   ["Cover 4 Quarters",4,4,3,0,0,0,"MATCH",4],
   ["Cover 6",4,3,4,0,0,0,"MATCH",6],
+  ["Cover 6 Invert",4,3,4,0,0,0,"MATCH",6,"cfb.fan 2026-12-25"],
   ["Hot Blitz 3",6,3,2,0,0,0,"BLITZ",3],
   ["LB Blitz 0",6,0,0,5,0,0,"BLITZ",0],
   ["Mid Blitz 1",5,1,0,5,0,0,"BLITZ",1],
   ["Mike Will 3",5,3,3,0,0,0,"BLITZ",3],
-  ["Razor 3",5,3,3,0,0,0,"MATCH",3,"2026-12-25"],
+  ["Razor 3",5,3,3,0,0,0,"MATCH",3,"cfb.fan 2026-12-25"],
   ["Saw Blitz 1",5,1,0,5,0,0,"BLITZ",1],
-  ["Stinger 3",5,3,3,0,0,0,"MATCH",3,"2026-12-25"],
+  ["Stinger 3",5,3,3,0,0,0,"MATCH",3,"cfb.fan 2026-12-25"],
   ["Tampa Sim Pressure",4,2,5,0,0,0,"ZONE",2]
 ],
 "3-3-5 Over Flex": [
@@ -705,6 +709,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Over Storm Brave",6,0,0,5,0,0,"BLITZ",0],
   ["Overload 3 Seam",5,3,3,0,0,0,"BLITZ",3],
   ["Overload Blitz",6,0,0,5,0,0,"BLITZ",0],
+  ["Press Quarters",4,4,3,0,0,0,"MATCH",4,"cfb.fan 2026-12-25"],
   ["Roll Cover 2 Invert",4,2,5,0,0,0,"ZONE",2],
   ["Roll Cover 3 Cloud",4,3,4,0,0,0,"ZONE",3],
   ["Show SS Sim 2",4,2,5,0,0,0,"BLITZ",2],
@@ -713,6 +718,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
 ],
 "Nickel Wide": [
   ["Cov 3 Buzz Match Wk",4,3,4,0,0,0,"MATCH",3],
+  ["Cov 3Buzz Match Wk",4,3,4,0,0,0,"MATCH",3,"cfb.fan 2026-12-25"],
   ["Cover 1 Hole",4,1,1,5,0,0,"MAN",1],
   ["Cover 1 LB Blitz",5,1,0,5,0,0,"BLITZ",1],
   ["Cover 1 Robber Press",4,1,1,5,0,0,"MAN",1],
@@ -729,6 +735,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Nickel 2 Trap",5,2,4,0,0,0,"BLITZ",2],
   ["Nickel Blitz 3",5,3,3,0,0,0,"BLITZ",3],
   ["Over Storm Brave",6,0,0,5,0,0,"BLITZ",0],
+  ["Press Quarters",4,4,3,0,0,0,"MATCH",4,"cfb.fan 2026-12-25"],
   ["Silver Shoot Pinch",6,0,0,5,0,0,"BLITZ",0],
   ["Tampa 2 Contain",4,2,5,0,0,2,"ZONE",2]
 ],
@@ -938,8 +945,11 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Cover 3 Sky",4,3,4,0,0,0,"ZONE",3],
   ["Cover 4 Palms",4,4,3,0,0,0,"MATCH",4],
   ["Cover 4 Quarters",4,4,3,0,0,0,"MATCH",4],
+  ["Cover 4 Zone",4,4,3,0,0,0,"ZONE",4,"cfb.fan 2026-12-25"],
   ["Cover 6",4,3,4,0,0,0,"MATCH",6],
+  ["Cover 6 Zone",4,3,4,0,0,0,"ZONE",6,"cfb.fan 2026-12-25"],
   ["Cover 9 Show 2",4,3,4,0,0,0,"MATCH",3],
+  ["Cover 9 Zone",4,3,4,0,0,0,"ZONE",6,"cfb.fan 2026-12-25"],
   ["Dbl Safety Blitz",6,0,0,5,0,0,"BLITZ",0],
   ["Nickel 2 Trap",5,2,4,0,0,0,"BLITZ",2],
   ["Nickel Blitz 3",5,3,3,0,0,0,"BLITZ",3],
@@ -1152,6 +1162,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
 "Dime Normal": [
   ["3 Double Buzz",4,3,4,0,0,0,"ZONE",3],
   ["Cov 3 Buzz Show 1",4,3,4,0,0,0,"ZONE",3],
+  ["Cov 3Buzz Show 1",4,3,4,0,0,0,"ZONE",3,"cfb.fan 2026-12-25"],
   ["Cover 1 Contain",4,1,0,5,1,2,"MAN",1],
   ["Cover 1 Robber Press",4,1,1,5,0,0,"MAN",1],
   ["Cover 2 Man",4,2,0,5,0,0,"MAN",2],
@@ -1194,6 +1205,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Okie Eagle 3",4,3,4,0,0,0,"BLITZ",3],
   ["Okie Roll 2",5,2,4,0,0,0,"BLITZ",2],
   ["Overload 3 Seam Press",5,3,3,0,0,0,"BLITZ",3],
+  ["Press Quarters",4,4,3,0,0,0,"MATCH",4,"cfb.fan 2026-12-25"],
   ["SS Zone Blitz",5,3,3,0,0,0,"BLITZ",3],
   ["Strg Corner 2 Fire",5,2,4,0,0,0,"BLITZ",2],
   ["Tampa 2",4,2,5,0,0,0,"ZONE",2],
@@ -1307,6 +1319,7 @@ export const VALIDATED_PLAY_SNAPSHOT = {
   ["Blitz Tex 3",5,3,3,0,0,0,"BLITZ",3],
   ["Bracket Switch Willie",4,1,0,6,0,0,"MAN",1],
   ["Cov 3 Buzz Show 1",4,3,4,0,0,0,"ZONE",3],
+  ["Cov 3Buzz Show 1",4,3,4,0,0,0,"ZONE",3,"cfb.fan 2026-12-25"],
   ["Cover 1 Games",5,1,0,5,0,0,"BLITZ",1],
   ["Cover 1 Hole",4,1,1,5,0,0,"MAN",1],
   ["Cover 1 Robber Press",4,1,1,5,0,0,"MAN",1],

@@ -337,6 +337,7 @@ export const PLAYS = {
     { n:"Will Go Fire 3",       badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Will go fire zone" },
   ],
   "4-3 Under Wide": [
+    { n:"2 Invert Hard Flat", badge:"ZONE", rush:4, cont:0, spy:0, deep:2, shell:2, und:5, man:0, notes:"Cover 2 invert, SS to the hard flat" },
     { n:"Cover 1 Contain Press",badge:"MAN",   rush:4, cont:2, spy:1, deep:1, shell:1, und:0, man:5, press:true, notes:"Man free, both edges contain (purple arrows) + brown spy, press — mobile-QB answer" },
     { n:"Cover 1 FS Fire",      badge:"BLITZ", rush:5, cont:0, spy:0, deep:1, shell:1, und:0, man:5, notes:"FS fire, single-high man" },
     { n:"Cover 1 Hole",         badge:"MAN",   rush:4, cont:0, spy:0, deep:1, shell:1, und:1, man:5, notes:"Man free hole rat" },
@@ -350,6 +351,7 @@ export const PLAYS = {
     { n:"Cover 4 Quarters",     badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Pattern-match quarters" },
     { n:"Free Fire",            badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"6 rush, nobody deep, 5 man" },
     { n:"FS Fire 3",            badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"FS fire zone; three-deep three-under" },
+    { n:"FS Fires", badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Safety fires off the left edge; three-deep three-under" },
     { n:"Hammer 0 Blast",       badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"Cover 0 hammer blast" },
     { n:"Mike Sam Crash Press", badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, press:true, notes:"Mike+Sam crash fire zone, press outside" },
     { n:"Safety Blitz",         badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"6 rush, nobody deep, 5 man" },
@@ -357,6 +359,7 @@ export const PLAYS = {
     { n:"SS Sam Crash Press",   badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, press:true, notes:"SS+Sam crash fire zone, press outside" },
     { n:"Tampa 2",              badge:"ZONE",  rush:4, cont:0, spy:0, deep:3, shell:"tampa", und:4, man:0, notes:"Two halves + LB pole; teal cloud flats" },
     { n:"Will Go Fire 3",       badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Will go fire zone" },
+    { n:"Wk Corner Blitz", badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Left corner blitzes, SS takes his deep third" },
   ],
   "2-5 Over Wide": [
     { n:"Cover 1 Contain", badge:"MAN", rush:4, cont:2, spy:1, deep:1, shell:1, und:0, man:5, notes:"Wide edges contain, one LB spies, FS deep, man across" },
@@ -633,6 +636,7 @@ export const PLAYS = {
   { n:"Cover 4 Palms",      badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Palms 2-read, 4 deep" },
   { n:"Cover 4 Quarters",   badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Quarters, 4 deep, 3 under" },
   { n:"Cover 6",            badge:"MATCH", rush:4, cont:0, spy:0, deep:3, shell:6, und:4, man:0, notes:"Quarter-quarter-half, 3 deep" },
+  { n:"Cover 6 Invert", badge:"MATCH", rush:4, cont:0, spy:0, deep:3, shell:6, und:4, man:0, notes:"Cover 6 inverted, SS2 to the flat, 3 deep" },
   { n:"Hot Blitz 3",        badge:"BLITZ", rush:6, cont:0, spy:0, deep:3, shell:3, und:2, man:0, notes:"6-man pressure, 3 deep, 2 under" },
   { n:"LB Blitz 0",         badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"Cover 0, LBs blitz, man behind" },
   { n:"Mid Blitz 1",        badge:"BLITZ", rush:5, cont:0, spy:0, deep:1, shell:1, und:0, man:5, notes:"A-gap mid pressure, Cover 1" },
@@ -714,6 +718,7 @@ export const PLAYS = {
   { n:"Over Storm Brave",      badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"Storm all-out pressure, Cover 0" },      // VERIFY no-number
   { n:"Overload 3 Seam",       badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Overload seam pressure, Cover 3" },
   { n:"Overload Blitz",        badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"Overload all-out, Cover 0" },            // VERIFY no-number
+  { n:"Press Quarters", badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Quarters, 4 deep, 3 under" },
   { n:"Roll Cover 2 Invert",   badge:"ZONE",  rush:4, cont:0, spy:0, deep:2, shell:2, und:5, man:0, notes:"Roll to Cover 2 invert" },
   { n:"Roll Cover 3 Cloud",    badge:"ZONE",  rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"Roll to Cover 3 cloud" },
   { n:"Show SS Sim 2",         badge:"BLITZ", rush:4, cont:0, spy:0, deep:2, shell:2, und:5, man:0, notes:"SS shows, sim pressure, Cover 2" },
@@ -722,6 +727,7 @@ export const PLAYS = {
 ],
   "Nickel Wide": [
   { n:"Cov 3 Buzz Match Wk",  badge:"MATCH", rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"3 match, safety buzz weak" },
+  { n:"Cov 3Buzz Match Wk", badge:"MATCH", rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"Same call as Cov 3 Buzz Match Wk, spelled this way in the 4-3 Press Quarters book" },
   { n:"Cover 1 Hole",         badge:"MAN",   rush:4, cont:0, spy:0, deep:1, shell:1, und:1, man:5, notes:"FS deep, rat in the hole" },
   { n:"Cover 1 LB Blitz",     badge:"BLITZ", rush:5, cont:0, spy:0, deep:1, shell:1, und:0, man:5, notes:"LB blitz, Cover 1" },
   { n:"Cover 1 Robber Press", badge:"MAN",   rush:4, cont:0, spy:0, deep:1, shell:1, und:1, man:5, notes:"Cover 1, robber, press" },
@@ -738,6 +744,7 @@ export const PLAYS = {
   { n:"Nickel 2 Trap",        badge:"BLITZ", rush:5, cont:0, spy:0, deep:2, shell:2, und:4, man:0, notes:"Nickel pressure, Cover 2 trap" },
   { n:"Nickel Blitz 3",       badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Nickel blitz, fire zone, 3 deep" },
   { n:"Over Storm Brave",     badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"Storm all-out pressure, Cover 0" },
+  { n:"Press Quarters", badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Quarters, 4 deep, 3 under" },
   { n:"Silver Shoot Pinch",   badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"Silver package, DL pinch shoot, Cover 0" },  // VERIFY no-number
   { n:"Tampa 2 Contain",      badge:"ZONE",  rush:4, cont:2, spy:0, deep:2, shell:2, und:5, man:0, notes:"Tampa 2, edges contain" },
 ],
@@ -947,8 +954,11 @@ export const PLAYS = {
     { n:"Cover 3 Sky",         badge:"ZONE",  rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"3 deep, safety to flat" },
     { n:"Cover 4 Palms",       badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Palms 2-read, 4 deep" },
     { n:"Cover 4 Quarters",    badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Quarters, 4 deep" },
+    { n:"Cover 4 Zone", badge:"ZONE", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Spot-drop quarters, 4 deep, 3 under" },
     { n:"Cover 6",             badge:"MATCH", rush:4, cont:0, spy:0, deep:3, shell:6, und:4, man:0, notes:"Quarter-quarter-half, 3 deep" },
+    { n:"Cover 6 Zone", badge:"ZONE", rush:4, cont:0, spy:0, deep:3, shell:6, und:4, man:0, notes:"Quarter-quarter-half spot drops, 3 deep" },
     { n:"Cover 9 Show 2",      badge:"MATCH", rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"3-deep match; shows 2-high pre-snap" },
+    { n:"Cover 9 Zone", badge:"ZONE", rush:4, cont:0, spy:0, deep:3, shell:6, und:4, man:0, notes:"Half-quarter-quarter spot drops, 3 deep" },
     { n:"Dbl Safety Blitz",    badge:"BLITZ", rush:6, cont:0, spy:0, deep:0, shell:0, und:0, man:5, notes:"Both safeties blitz, Cover 0" },
     { n:"Nickel 2 Trap",       badge:"BLITZ", rush:5, cont:0, spy:0, deep:2, shell:2, und:4, man:0, notes:"Nickel pressure, Cover 2 trap" },
     { n:"Nickel Blitz 3",      badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Nickel blitz, fire zone, 3 deep" },
@@ -1161,6 +1171,7 @@ export const PLAYS = {
   "Dime Normal": [
     { n:"3 Double Buzz",       badge:"ZONE",  rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"3 deep, both safeties buzz" },
     { n:"Cov 3 Buzz Show 1",   badge:"ZONE",  rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"3 deep buzz; shows 1-high pre-snap" },
+    { n:"Cov 3Buzz Show 1", badge:"ZONE", rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"Same call as Cov 3 Buzz Show 1, spelled this way in three 4-2-5 books" },
     { n:"Cover 1 Contain",     badge:"MAN",   rush:4, cont:2, spy:1, deep:1, shell:1, und:0, man:5, notes:"Cover 1, edges contain, QB spy" },
     { n:"Cover 1 Robber Press",badge:"MAN",   rush:4, cont:0, spy:0, deep:1, shell:1, und:1, man:5, notes:"Cover 1, robber, press" },
     { n:"Cover 2 Man",         badge:"MAN",   rush:4, cont:0, spy:0, deep:2, shell:2, und:0, man:5, notes:"2 deep, man under" },
@@ -1203,6 +1214,7 @@ export const PLAYS = {
     { n:"Okie Eagle 3",        badge:"BLITZ", rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"Okie eagle stunt, 4 rush, Cover 3" },
     { n:"Okie Roll 2",         badge:"BLITZ", rush:5, cont:0, spy:0, deep:2, shell:2, und:4, man:0, notes:"Okie pressure, rolls to Cover 2" },
     { n:"Overload 3 Seam Press",badge:"BLITZ",rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Overload seam pressure, Cover 3" },
+    { n:"Press Quarters", badge:"MATCH", rush:4, cont:0, spy:0, deep:4, shell:4, und:3, man:0, notes:"Quarters, 4 deep, 3 under" },
     { n:"SS Zone Blitz",       badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"SS zone blitz, fire zone, 3 deep" },
     { n:"Strg Corner 2 Fire",  badge:"BLITZ", rush:5, cont:0, spy:0, deep:2, shell:2, und:4, man:0, notes:"Strong corner fire, Cover 2 behind" },
     { n:"Tampa 2",             badge:"ZONE",  rush:4, cont:0, spy:0, deep:2, shell:2, und:5, man:0, notes:"MLB carries the middle hole, 2 deep" },
@@ -1316,6 +1328,7 @@ export const PLAYS = {
     { n:"Blitz Tex 3",         badge:"BLITZ", rush:5, cont:0, spy:0, deep:3, shell:3, und:3, man:0, notes:"Tex stunt blitz, fire zone, 3 deep" },
     { n:"Bracket Switch Willie",badge:"MAN",  rush:4, cont:0, spy:0, deep:1, shell:1, und:0, man:6, notes:"Cover 1 bracket, Willie switch" },
     { n:"Cov 3 Buzz Show 1",   badge:"ZONE",  rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"3 deep buzz; shows 1-high pre-snap" },
+    { n:"Cov 3Buzz Show 1", badge:"ZONE", rush:4, cont:0, spy:0, deep:3, shell:3, und:4, man:0, notes:"Same call as Cov 3 Buzz Show 1, spelled this way in the 3-4 Man book" },
     { n:"Cover 1 Games",       badge:"BLITZ", rush:5, cont:0, spy:0, deep:1, shell:1, und:0, man:5, notes:"4 DL + 1 LB games blitz, Cover 1" },
     { n:"Cover 1 Hole",        badge:"MAN",   rush:4, cont:0, spy:0, deep:1, shell:1, und:1, man:5, notes:"FS deep, rat in the hole" },
     { n:"Cover 1 Robber Press",badge:"MAN",   rush:4, cont:0, spy:0, deep:1, shell:1, und:1, man:5, notes:"Cover 1, robber, press" },

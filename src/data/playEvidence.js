@@ -83,14 +83,14 @@ const EXTERNAL_PLAY_EVIDENCE = Object.freeze({
 const ASSIGNMENT_FIELDS = ['n', 'rush', 'deep', 'und', 'man', 'spy', 'cont', 'badge', 'shell'];
 export const VERIFIED_PLAY_ASSIGNMENTS = Object.freeze(Object.fromEntries(
   Object.entries(VALIDATED_PLAY_SNAPSHOT).flatMap(([formation, rows]) => rows.map(row => {
-    const corrected = row[ASSIGNMENT_FIELDS.length];
+    const [site, corrected] = row[ASSIGNMENT_FIELDS.length]?.startsWith('cfb.fan ') ? [true, row[ASSIGNMENT_FIELDS.length].slice(8)] : [false, row[ASSIGNMENT_FIELDS.length]];
     const assignments = Object.freeze(Object.fromEntries(ASSIGNMENT_FIELDS.map((field, i) => [field, row[i]])));
     const key = formation + '::' + assignments.n;
     const external = EXTERNAL_PLAY_EVIDENCE[key];
     return [key, Object.freeze({
       ...(external || {}), assignments,
-      source: external?.source || 'https://github.com/ckeysvt88/schemebuilderv2/blob/8baebc0d48896b248bcd4f62e980fbc4f28ca395/src/data/plays.js',
-      validationMethod: corrected ? 'Corrected against the owner’s play-call screenshots' : 'Owner-confirmed catalog assignments',
+      source: site ? 'https://cfb.fan/playbooks/formations/' : external?.source || 'https://github.com/ckeysvt88/schemebuilderv2/blob/8baebc0d48896b248bcd4f62e980fbc4f28ca395/src/data/plays.js',
+      validationMethod: site ? 'Read from the play art on cfb.fan' : corrected ? 'Corrected against the owner’s play-call screenshots' : 'Owner-confirmed catalog assignments',
       confirmedOn: corrected || '2026-09-15',
       checkedOn: corrected || external?.checkedOn || '2026-09-15',
       patch: external?.patch || 'Owner-validated CFB 27 catalog; exact patch unspecified',
