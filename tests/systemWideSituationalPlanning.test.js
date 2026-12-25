@@ -11,6 +11,8 @@ import { compareFormationPurpose, formationSituationFit } from '../src/engine/do
 import { getPressurePresentation } from '../src/engine/pressureProfile.js';
 import { buildCallSheetData } from '../src/engine/buildCallSheet.js';
 import { isDeepSafeCall } from '../src/data/coverageFlags.js';
+import { isLongYardageCall } from '../src/engine/callPolicy.js';
+import { PLAYS } from '../src/data/plays.js';
 
 const situations = [[1,2],[1,5],[1,10],[2,2],[2,5],[2,9],[3,2],[3,5],[3,10],[4,1],[4,5],[4,7]];
 function check(input, result, label) {
@@ -27,12 +29,19 @@ function check(input, result, label) {
     }
   }
   const primary = mix[0];
+  if (primary && input.down >= 3 && input.distance >= 7) {
+    assert.ok(isDeepSafeCall(primary.call), label);
+    assert.ok(mix.filter(c => c.pressure).length <= 1, label);
+  }
   for (const call of mix) {
     const original = result.formations.find(f => f.name === call.formation)?.rankedCoverages.find(c => c.name === call.call);
     assert.ok(original, label);
     assert.equal(call.sc, original.sc, label);
     assert.equal(original.matchup.status, 'verified', label);
-    if (input.down >= 3 && input.distance >= 7) assert.ok(isDeepSafeCall(call.call), label);
+    if (input.down >= 3 && input.distance >= 7) {
+      assert.ok(isLongYardageCall(call.call, PLAYS[call.formation].find(p => p.n === call.call)), label);
+      assert.ok(call.matchup.facts.deep >= 2, label);
+    }
     if (input.gameObjective === 'no_quick_td') { assert.ok(call.matchup.facts.deep >= 2, label); assert.equal(call.pressure, false, label); }
     if (input.traits.some(t => ['no_huddle', 'hurry_up', 'tempo_shift'].includes(t))) assert.equal(call.formation, primary.formation, label);
     if (input.down >= 3 && input.distance <= 3 && !FDB[primary.formation].avoidTags.includes('short_yardage_run')) {

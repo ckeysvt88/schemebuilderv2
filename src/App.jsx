@@ -1,9 +1,11 @@
 import { readActiveSession, writeActiveSession } from './data/activeSession.js';
-import { normalizeOpponentProfile, readOpponentProfiles, writeOpponentProfiles } from './data/opponentProfile.js';
+import { normalizeOpponentProfile, parseProfileImport, readOpponentProfiles, writeOpponentProfiles } from './data/opponentProfile.js';
 import { useState, useCallback, useEffect, useMemo, lazy, Suspense } from 'react';
 import { recommend, buildRecommendationShareText } from './engine/recommendations.js';
 import { scoreAll } from './engine/scoring.js';
-import { getAvailableFamilies, getDefaultFamily } from './data/personnel.js';
+import { groupTraits } from './data/traits.js';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
+import { PERSONNEL_FAMILIES, getAvailableFamilies, getDefaultFamily } from './data/personnel.js';
 import { DEFAULT_USER_PROFILE, normalizeUserProfile } from './data/userProfile.js';
 
 import TeamsScreen from './components/TeamsScreen.jsx';
@@ -23,7 +25,7 @@ export default function App() {
   });
   // ── Navigation ──────────────────────────────────────────────────────────────
   const [step, setStep] = useState(restored.step);
-  const [playArtFormation, setPlayArtFormation] = useState(null);
+  const [playArtStart, setPlayArtStart] = useState(null);
 
   // ── Theme ────────────────────────────────────────────────────────────────────
   const [isDark, setIsDark] = useState(() => {
@@ -104,7 +106,7 @@ export default function App() {
   const flat = useMemo(() => Object.values(sel).flat(), [sel]);
   const personnelSel = sel.personnel || [];
   const availableFamilies = getAvailableFamilies(flat, selectedTeam?.id);
-  const activeFamily = availableFamilies.includes(activeP) ? activeP : (availableFamilies[0] || null);
+  const activeFamily = PERSONNEL_FAMILIES[activeP] ? activeP : (availableFamilies[0] || null);
   const familyId = mainTab === 'personnel' ? activeFamily : null;
   const scored = useMemo(() => scoreAll(flat, myBook, runPass), [flat, myBook, runPass]);
   const recommendationInput = useMemo(() => ({ traits: flat, book: myBook, runPass, familyId, down: situDown, distance: situDist, userProfile, gameObjective }),
@@ -115,13 +117,15 @@ export default function App() {
   const [startInFinder, setStartInFinder] = useState(false);
   const navigate = useCallback((newStep, openFinder = false) => {
     setStartInFinder(newStep === "compare" && openFinder === true);
-    setPlayArtFormation(null);
+    setPlayArtStart(null);
     if (newStep !== "plan" && newStep !== "notes") {
       setSelFm(null);
       setQuickAdjOpen(false);
     }
     setStep(newStep);
   }, []);
+
+  const customizePlay = (formation, call) => { navigate("playart"); setPlayArtStart({ formation, call, blank: !call }); };
 
   // ── Helpers ───────────────────────────────────────────────────────────────────
   const saveProfiles = (updater) => {
@@ -202,12 +206,18 @@ export default function App() {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      try {
-        const parsed   = JSON.parse(ev.target.result);
-        const incoming = parsed.profiles || parsed;
-        if (typeof incoming === "object") { saveProfiles(p => ({ ...p, ...incoming })); setImportMsg(`✓ ${Object.keys(incoming).length} profile(s) imported`); }
-        else setImportMsg("✗ Invalid file format");
-      } catch(err) { setImportMsg("✗ Could not read file"); }
+      const { profiles: incoming, error } = parseProfileImport(ev.target.result);
+      if (error) setImportMsg('✗ ' + error);
+      else {
+        const replaced = Object.keys(incoming).filter(name => Object.hasOwn(profiles, name));
+        if (replaced.length && !window.confirm(`Replace ${replaced.length === 1 ? `your saved "${replaced[0]}"` : `${replaced.length} saved opponents`} with the imported version?`)) {
+          setImportMsg('Import canceled. Nothing changed.');
+        } else {
+          saveProfiles(p => ({ ...p, ...incoming }));
+          const count = Object.keys(incoming).length;
+          setImportMsg(`✓ ${count} opponent${count === 1 ? '' : 's'} imported`);
+        }
+      }
       setTimeout(() => setImportMsg(null), 3000);
     };
     reader.readAsText(file);
@@ -232,7 +242,7 @@ export default function App() {
     compareA, setCompareA,
     compareB, setCompareB,
     situDown, setSituDown, situDist, setSituDist, gameObjective, setGameObjective: chooseGameObjective, setupSelections,
-    setStep: navigate,
+    setStep: navigate, customizePlay,
     navigateToNotes: (profileName) => { setNotesInitProfile(profileName); navigate("notes"); },
     selectedTeam,
     userProfile, setUserProfile,
@@ -240,11 +250,9 @@ export default function App() {
 
   return (
     <>
+      <ErrorBoundary resetKey={step}>
       {step === "teams"   && <TeamsScreen   key="teams"   onBack={() => navigate("scout")} onBuildFromTeam={(team) => {
-        setMyBook("All");
-        setSetupSelections(current => ({ ...current, book: false }));
-        try { localStorage.removeItem("cfb26_myBook"); } catch(e) {}
-        setSel({ _team: team.traits });
+        setSel(groupTraits(team.traits)); // Keep the user's own playbook: it does not depend on the opponent.
         setRunPass(4); // Team presets describe available concepts, not measured frequency.
         setActiveP(getDefaultFamily(team.traits, team.id));
         setSelFm(null); setMainTab("personnel");
@@ -257,9 +265,10 @@ export default function App() {
       {step === "plan"    && <GamePlanScreen key="plan"    {...sharedProps} />}
       {step === "compare" && <CompareScreen  key="compare" startInFinder={startInFinder} compareA={compareA} setCompareA={setCompareA} compareB={compareB} setCompareB={setCompareB} setStep={navigate} />}
       {step === "macros"  && <MacroBuilder key="macros" />}
-      {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Art…</div>}><PlayArtBuilder initialFormation={playArtFormation} /></Suspense>}
-      {step === "info"    && <FormationInfo key="info" onCustomize={(name) => { navigate("playart"); setPlayArtFormation(name); }} />}
+      {step === "playart" && <Suspense fallback={<div style={{ padding: 24, color: "var(--color-text-2)" }}>Loading Play Builder…</div>}><PlayArtBuilder initialFormation={playArtStart?.formation} initialCall={playArtStart?.call} blank={playArtStart?.blank} /></Suspense>}
+      {step === "info"    && <FormationInfo key="info" onCustomize={customizePlay} />}
       {step === "notes"   && <NotesScreen    key={"notes" + (notesInitProfile || "")}   profiles={profiles} setStep={navigate} initProfile={notesInitProfile} handleShare={handleShare} shareToast={shareToast} />}
+      </ErrorBoundary>
 
       <BottomNav step={step} setStep={navigate} hasPlan={scored.length > 0} isDark={isDark} onToggle={onToggle} />
     </>

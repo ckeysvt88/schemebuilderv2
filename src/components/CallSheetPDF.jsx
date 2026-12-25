@@ -2,16 +2,13 @@ import { memo, useEffect, useRef, useState } from 'react';
 import SetupDialog from './SetupDialog.jsx';
 import { isAppleMobileDevice, savePdf } from '../utils/savePdf.js';
 import CallSheetPreview from './CallSheetPreview.jsx';
-import { pdf } from '@react-pdf/renderer';
 import { buildCallSheetData } from '../engine/buildCallSheet.js';
-import MixCallSheetDocument from './MixCallSheetPDF.jsx';
 import CallSheetEditor from './CallSheetEditor.jsx';
 import CallSheetExportActions from './CallSheetExportActions.jsx';
 import { applyCallSheetEdits, emptyCallSheetEdits } from '../engine/callSheetEdits.js';
 
-export function CallSheetDocument({ data }) {
-  return <MixCallSheetDocument data={data} />;
-}
+// The PDF engine is most of the app's download. Fetch it only for an export.
+const loadPdfEngine = () => Promise.all([import('@react-pdf/renderer'), import('./MixCallSheetPDF.jsx')]);
 
 // ── Exported button component ─────────────────────────────────────────────────
 // variant="compact"  →  small header button (default)
@@ -47,7 +44,8 @@ export const ExportPDFButton = memo(function ExportPDFButton({ input, sel, varia
       const currentEdits = reuse && source ? edits : emptyCallSheetEdits();
       if (!reuse || !source) {setSource(data);setEdits(currentEdits);setEditing(false);}
       const exportData = reuse ? applyCallSheetEdits(data,currentEdits) : data;
-      const blob = await pdf(<CallSheetDocument data={exportData} />).toBlob();
+      const [{ pdf }, { default: MixCallSheetDocument }] = await loadPdfEngine();
+      const blob = await pdf(<MixCallSheetDocument data={exportData} />).toBlob();
       if (id !== generation.current) return;
       if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
       objectUrl.current = URL.createObjectURL(blob);

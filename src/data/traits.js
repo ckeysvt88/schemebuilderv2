@@ -73,3 +73,12 @@ export const TRAITS = [
     { id: "two_minute_pass", label: "Strong 2-Minute Offense" }, { id: "tempo_shift", label: "Shifts Tempo Mid-Drive" },
   ]},
 ];
+
+// Presets store a flat list. File each id under its Scout card so Scout and
+// Adjust show it as selected and the user can turn it off.
+const GROUP_OF_TRAIT = new Map(TRAITS.flatMap(group => group.items.map(item => [item.id, group.id])));
+export function groupTraits(ids = []) {
+  const groups = {};
+  for (const id of new Set(ids)) (groups[GROUP_OF_TRAIT.get(id) || '_look'] ??= []).push(id);
+  return groups;
+}

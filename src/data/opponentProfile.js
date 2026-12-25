@@ -1,5 +1,7 @@
-import { TRAIT_LABELS } from './traits.js';
+import { TRAIT_LABELS, groupTraits } from './traits.js';
 import { normalizeRunPass } from './runPassBias.js';
+
+const record = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 
 // Accept old trait-only saves and new saves without carrying the last opponent's
 // tendency into the loaded profile. Unknown imported values never become traits.
@@ -8,7 +10,23 @@ export function normalizeOpponentProfile(value = {}) {
   const traits = source && typeof source === 'object' && !Array.isArray(source)
     ? Object.fromEntries(Object.entries(source).filter(([, ids])=>Array.isArray(ids))
       .map(([group, ids])=>[group,[...new Set(ids.filter(id=>typeof id==='string' && Object.hasOwn(TRAIT_LABELS,id)))]])) : {};
+  // Earlier versions kept a team preset in one hidden `_team` list.
+  if (traits._team) {
+    const grouped = groupTraits(Object.values(traits).flat());
+    return { schemaVersion: 2, traits: grouped, runPass: value?.traits ? normalizeRunPass(value.runPass) : 4 };
+  }
   return { schemaVersion: 2, traits, runPass: value?.traits ? normalizeRunPass(value.runPass) : 4 };
+}
+// Read an exported file. Returns only entries that hold at least one real trait,
+// so an unrelated JSON file cannot create junk opponents or empty a saved one.
+export function parseProfileImport(text) {
+  let data;
+  try { data = JSON.parse(text); } catch { return { error: 'Could not read that file.' }; }
+  const source = record(data && typeof data === 'object' && Object.hasOwn(data, 'profiles') ? data.profiles : data);
+  const profiles = Object.fromEntries(Object.entries(source)
+    .map(([name, value]) => [name.trim(), normalizeOpponentProfile(value)])
+    .filter(([name, value]) => name && Object.values(value.traits).some(ids => ids.length)));
+  return Object.keys(profiles).length ? { profiles } : { error: 'No opponent profiles found in that file.' };
 }
 export function saveOpponentProfile(traits, runPass) {
   return normalizeOpponentProfile({ traits, runPass });
@@ -19,7 +37,6 @@ export function saveOpponentProfile(traits, runPass) {
 const PROFILE_KEY = 'cfb26_profiles';
 const DETAILS_KEY = 'cfb27_profile_details';
 const BACKUP_KEY = 'cfb27_profiles_before_compatibility';
-const record = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 const signature = traits => JSON.stringify(Object.entries(traits).sort(([a], [b]) => a.localeCompare(b))
   .map(([group, ids]) => [group, [...ids].sort()]));
 export function writeOpponentProfiles(storage, profiles) {

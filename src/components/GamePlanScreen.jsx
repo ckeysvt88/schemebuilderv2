@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import DefensiveSetupRow from './DefensiveSetupRow.jsx';
 import PlanToolbar from './PlanToolbar.jsx';
+import SituationBar from './SituationBar.jsx';
+import useDiagrams from './playDiagram/useDiagrams.js';
 import { CONFERENCES } from '../data/teams.js';
 import { FDB } from '../data/formations.js';
 import { TRAITS } from '../data/traits.js';
@@ -61,13 +63,14 @@ export default function GamePlanScreen({
   toggle,
   compareA, setCompareA, compareB, setCompareB,
   situDown, setSituDown, situDist, setSituDist, gameObjective, setGameObjective, setupSelections,
-  setStep,
+  setStep, customizePlay,
   selectedTeam,
   userProfile, setUserProfile,
 }) {
   const [listOpacity, setListOpacity] = useState(1);
   const [showAlignment, setShowAlignment] = useState(false);
   const [showTeamInfo, setShowTeamInfo] = useState(false);
+  const [showAllFormations, setShowAllFormations] = useState(false);
   const [callTestDefaults, setCallTestDefaults] = useState(null);
   const [planLayout, setPlanLayout] = useState(readPlanLayout);
   const [formationBrowserOpen, setFormationBrowserOpen] = useState(Boolean(selFm));
@@ -114,6 +117,10 @@ export default function GamePlanScreen({
     return () => clearTimeout(t);
   }, [situDown, situDist]);
 
+  const diagrams = useDiagrams();
+  const lookOption = id => PERSONNEL_FAMILIES[id] ? [{ id, label: PERSONNEL_FAMILIES[id].label, personnel: PERS_COMP[PERSONNEL_FAMILIES[id].base] || '' }] : [];
+  const scoutedLooks = getAvailableFamilies(flat, selectedTeam?.id);
+  const otherLooks = Object.keys(PERSONNEL_FAMILIES).filter(id => !scoutedLooks.includes(id));
   const planList = recommendation.formations;
 
   // ── Recommended playbook ──────────────────────────────────────────────────────
@@ -182,10 +189,10 @@ export default function GamePlanScreen({
               Scheme Builders
             </div>
             <div className="plan-header-title" style={{ fontSize: 21, fontWeight: "700", color: "var(--color-text-1)", fontFamily: "var(--font-mono)", letterSpacing: "-0.2px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              Defensive Gameplan
+              {selectedTeam ? `vs ${selectedTeam.name}` : "Game Plan"}
             </div>
             <div style={{ fontSize: 15, fontWeight: "600", color: "var(--color-text-3)", fontFamily: "var(--font-mono)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              {planList.length} Formation{planList.length !== 1 ? "s" : ""}{myBook !== "All" ? " · " + myBook : ""}
+              {planList.length} formation{planList.length !== 1 ? "s" : ""}
             </div>
           </div>
           <div className="plan-header-actions" style={{ display: "flex", flexDirection: "column", gap: 6, flexShrink: 0 }}>
@@ -213,27 +220,22 @@ export default function GamePlanScreen({
           gameObjective={gameObjective} setGameObjective={setGameObjective} selections={setupSelections} />
 
         <PlanToolbar
-          down={situDown}
-          distance={situDist}
-          onSituationChange={(down, distance) => { setSituDown(down); setSituDist(distance); }}
           value={activeP}
           fallbackLabel={PMAP[activeP]?.label}
-          options={getAvailableFamilies(flat, selectedTeam?.id).flatMap(id => {
-            const family = PERSONNEL_FAMILIES[id];
-            return family ? [{ id, label: family.label, personnel: PERS_COMP[family.base] || '' }] : [];
-          })}
+          options={scoutedLooks.flatMap(lookOption)}
+          otherOptions={otherLooks.flatMap(lookOption)}
           onChange={id => { setActiveP(id); setSelFm(null); }}
         />
 
-        <p style={{ fontSize: 11, color: "var(--color-text-3)" }}>
-          {recommendation.familyLabel} · {recommendation.context.label} · Opponent: <strong>{RUN_PASS_LABELS[recommendation.runPass]}</strong>. Fit scores are rankings, not success probabilities.
+        <p style={{ fontSize: 13, margin: "0 0 4px", color: "var(--color-text-3)" }}>
+          <strong style={{ color: "var(--color-text-1)" }}>{recommendation.context.label === 'Base' ? 'Any down' : recommendation.context.label}</strong> · Opponent is {RUN_PASS_LABELS[recommendation.runPass].toLowerCase()} · Scores rank fit, not success
         </p>
         {!planList.length && <p role="status">No recommended call fits this scout, situation and playbook. Check the current offensive look or choose another defensive playbook.</p>}
-        {planLayout === 'original' ? <CallPlanPanel key={JSON.stringify(recommendationInput)} plan={recommendation.callPlan} mix={recommendation.plannedMix} userPosition={profileLabels.position}
+        {planLayout === 'original' ? <CallPlanPanel key={JSON.stringify(recommendationInput)} plan={recommendation.callPlan} mix={recommendation.plannedMix} userPosition={profileLabels.position} position={userProfile.position} diagrams={diagrams} onCustomize={customizePlay}
           onLogCall={entry => {
             const fm = planList.find(formation => formation.name === entry.formation);
             if (fm) openCallTest(fm, { call: entry.call, plan: entry.adjustmentPlan });
-          }} /> : <PlanPresentation key={`${planLayout}:${JSON.stringify(recommendationInput)}`} plan={recommendation.callPlan} mix={recommendation.plannedMix} layout={planLayout} userPosition={profileLabels.position}
+          }} /> : <PlanPresentation key={`${planLayout}:${JSON.stringify(recommendationInput)}`} plan={recommendation.callPlan} mix={recommendation.plannedMix} layout={planLayout} userPosition={profileLabels.position} position={userProfile.position} diagrams={diagrams} onCustomize={customizePlay}
           onLogCall={entry => {
             const fm = planList.find(formation => formation.name === entry.formation);
             if (fm) openCallTest(fm, { call: entry.call, plan: entry.adjustmentPlan });
@@ -260,7 +262,7 @@ export default function GamePlanScreen({
               const fam = PERSONNEL_FAMILIES[activeP];
               const pd  = fam ? PMAP[fam.base] : PMAP[activeP];
               const adj = FAMILY_ADJUSTMENTS[activeP];
-              const persMatches = recommendation.formations.slice(0, 10);
+              const persMatches = showAllFormations ? recommendation.formations : recommendation.formations.slice(0, 10);
 
               return (
                 <div>
@@ -379,10 +381,14 @@ export default function GamePlanScreen({
                   <div style={{ opacity: listOpacity, transition: "opacity 150ms ease" }}>
                   {persMatches.map(fm => (
                     <div key={fm.name} data-fm-name={fm.name}>
-                      <FormationCard fm={fm} onSelect={f => setSelFm(selFm === f.name ? null : f.name)} isSelected={selFm === fm.name} myBook={myBook} />
-                      {selFm === fm.name && <FormationDetail fm={fm} flat={fm.effectiveTraits} situation={{ down: situDown, distance: situDist }} onLogCall={selection => openCallTest(fm, selection)} />}
+                      <FormationCard fm={fm} onSelect={f => setSelFm(selFm === f.name ? null : f.name)} isSelected={selFm === fm.name} myBook={myBook} diagrams={diagrams} />
+                      {selFm === fm.name && <FormationDetail fm={fm} flat={fm.effectiveTraits} situation={{ down: situDown, distance: situDist }} position={userProfile.position} onCustomize={customizePlay} onLogCall={selection => openCallTest(fm, selection)} />}
                     </div>
                   ))}
+                  {recommendation.formations.length > 10 && <button type="button" aria-expanded={showAllFormations} onClick={() => setShowAllFormations(v => !v)}
+                    style={{ width: "100%", minHeight: 48, background: "transparent", border: "1px solid var(--color-border)", borderRadius: "var(--r-md)", color: "var(--color-text-1)", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+                    {showAllFormations ? "Show top 10" : `Show all ${recommendation.formations.length} formations`}
+                  </button>}
                   </div>
                 </div>
               );
@@ -400,8 +406,8 @@ export default function GamePlanScreen({
                 </div>
                 {group.formations.map(fm => (
                   <div key={fm.name} data-fm-name={fm.name}>
-                    <FormationCard fm={fm} onSelect={f => setSelFm(selFm === f.name ? null : f.name)} isSelected={selFm === fm.name} myBook={myBook} />
-                    {selFm === fm.name && <FormationDetail fm={fm} flat={fm.effectiveTraits} situation={{ down: situDown, distance: situDist }} onLogCall={selection => openCallTest(fm, selection)} />}
+                    <FormationCard fm={fm} onSelect={f => setSelFm(selFm === f.name ? null : f.name)} isSelected={selFm === fm.name} myBook={myBook} diagrams={diagrams} />
+                    {selFm === fm.name && <FormationDetail fm={fm} flat={fm.effectiveTraits} situation={{ down: situDown, distance: situDist }} position={userProfile.position} onCustomize={customizePlay} onLogCall={selection => openCallTest(fm, selection)} />}
                   </div>
                 ))}
               </div>
@@ -410,9 +416,12 @@ export default function GamePlanScreen({
         )}
           </div>
         </section>
+        <div style={{ height: 68 }} aria-hidden="true" />
       </div>
 
     </div>
+
+      <SituationBar down={situDown} distance={situDist} onChange={(down, distance) => { setSituDown(down); setSituDist(distance); }} />
 
       {callTestDefaults && <DriveLogger defaults={callTestDefaults} onClose={() => setCallTestDefaults(null)} />}
 
