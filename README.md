@@ -30,7 +30,7 @@ Selecting a team resets run/pass tendency to **Balanced**: the preset describes 
 | **Forms** | Personnel and alignment reference. **Play Art** opens every play in the formation, filtered by man, zone, match, or blitz; tap one to enlarge it and customize it. **Customize** opens a blank canvas of the formation. Also strengths/risks, formation comparison overlays, and links to Customize and Match Responsibilities. |
 | **Macros** | 62 problem-based adjustment recipes; select up to 10 for a reference loadout with setup, user responsibilities, and tradeoffs. |
 | **Play Builder** | Start from any diagrammed play or a blank canvas. Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
-| **Match Responsibilities — Beta** | Animated, release-dependent examples for six called-coverage contexts and 17 named concepts, with playback, scrubbing, and full rule explanations. |
+| **Match Responsibilities** | Animated, release-dependent examples for six called-coverage contexts and 17 named concepts, with playback, scrubbing, and full rule explanations. |
 | **Notes and call tests** | Opponent notes, drive entries, and manual Test This Call observations. These records do not automatically train the engine. |
 
 The catalog contains **72 formation reference entries**, **1,245 plays across 71 formations**, and **31 named defensive playbooks**. **Prevent 3-Deep** is reference-only without an exact-play inventory or customizable canvas. All is an aggregate filter, not a 32nd playbook. Counts describe the current dataset, not guaranteed coverage of every item in the game.
@@ -112,7 +112,7 @@ Team headers use full primary/secondary colors with contrasting text. Expanded l
 
 ## Play Builder
 
-Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. **Starting play** opens a picker with a diagram of every stock play (1,240 in all); Before then shows that play, and Reset returns to it. The field uses the same art as the play diagrams. Tap a defender to pick his job from a sheet above the menu. Starting over keeps the edits it replaced for that visit under **Bring back my last edits**. Five 3-3-5 Odd Ghost calls (Bear Claw 3, Cover 4 Palms, Cover 4 Quarters, Razor 3, Stinger 3) have no diagram yet. Diagrams are drawn from assignment data in `src/data/playDiagrams.js`; no game images ship with the app. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
+Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. **Starting play** opens a picker with a diagram of every stock play (1,245 in all); Before then shows that play, and Reset returns to it. The field uses the same art as the play diagrams. Tap a defender to pick his job from a sheet above the menu. Starting over keeps the edits it replaced for that visit under **Bring back my last edits**. Diagrams are drawn from assignment data in `src/data/playDiagrams.js`; no game images ship with the app. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
 
 - **Assignments:** supported zones, man labels, spies, rushes, blitzes, and contain. Man labels do not link to offensive receivers on this custom canvas; set matchups in the game.
 - **Zone drops:** Default or 0–30 yards in five-yard increments for flats, curl flats, and hooks. Hooks applies to Hook Curl, Vertical Hook, and 3 Rec Hook; Middle Read retains its Cover 2-specific depth.
@@ -138,7 +138,7 @@ Smooth green/red gradients show qualitative benefit/risk, with an intensity slid
 
 Play Builder macros do not automatically alter planner scores or execute in-game adjustments. **Report a bug** opens an email to help@schemebuilders.com with the setup included.
 
-## Match Responsibilities — Beta
+## Match Responsibilities
 
 Open from **Play Builder** or **Forms**. Select called coverage, offensive look, available check, and receiver releases. Play/pause/replay at fixed **2×**, scrub, jump between stages, follow a role, or flip the field. Reduced-motion preferences disable automatic playback while preserving manual controls.
 

@@ -4,6 +4,7 @@
 // Coordinates sit on a 1000-wide field; y grows toward the line of scrimmage.
 // Read from the owner's own play-call screenshots by scripts/play-art. Facts
 // only (who starts where and what his job is); no source artwork is stored.
+// Five 3-3-5 Odd Ghost plays were read by eye from the same art on cfb.fan.
 export const ZONES = [["deep",500,73],["hook",500,248],["flat",132,271],["flat",872,271],["hook",320,260],["hook",681,259],["deep",236,73],["deep",765,72],["middle",500,159],["curl",871,242],["deep",155,73],["deep",844,73],["hook",341,228],["hook",659,225],["curl",131,245],["deep",379,72],["deep",622,74],["deep",129,73],["deep",870,73],["quarterFlat",131,245],["quarterFlat",871,242],["flat",873,293],["hook",712,286],["flat",130,297],["hook",293,286],["hook",741,286],["hook",672,217],["hook",207,218],["hook",658,326]];
 export const DIAGRAMS = {
 "2-5 Over Wide":{p:[["FS",336,204],["SS",668,204],["CB2",166,264],["CB1",838,264],["WILL",418,308],["MIKE",502,304],["SAM",585,308],["REDG",378,364],["NT",476,364],["DT",552,364],["LEDG",626,364]],plays:{
@@ -156,7 +157,8 @@ export const DIAGRAMS = {
 "Sam Mike 3 Press":"z0@502,132 z9 z10 z11 z14 z1 r610 r416 r481 r545 r608",
 "Tampa 2":"z6 z7 z23 z21 z4 z8 z5 r459 r502 r549 r637",
 "Tampa Sim Pressure":"z6@440,162 z21 z23 z7 r322 z4 z8 r450 r502 r546 z5"}},
-"3-3-5 Odd Ghost":{p:[["FS",502,162],["CB1",144,318],["SS1",274,342],["SS2",688,266],["CB2",866,312],["WILL",357,284],["MIKE",471,308],["SAM",533,308],["DT1",429,369],["NT",502,369],["DT2",574,369]],plays:{
+"3-3-5 Odd Ghost":{p:[["FS",502,162],["CB1",143,318],["SS1",274,342],["SS2",688,266],["CB2",865,312],["WILL",357,283],["MIKE",471,308],["SAM",533,308],["DT1",429,368],["NT",502,368],["DT2",574,368]],plays:{
+"Bear Claw 3":"z0 z10 z14 z9 z11 z1 r615 r540 r460 r481 r498",
 "Cover 1 Dbl Hook":"z0 m m m m z12 m z13 r431 r503 r576",
 "Cover 2 Invert":"z6 z23 z4 z21 z7 z8 r483 z5 r461 r487 r542",
 "Cover 2 Man":"z6 m m z7 m m m r515 r408 r481 r551",
@@ -165,12 +167,16 @@ export const DIAGRAMS = {
 "Cover 3 Match":"z0 z10 z14 z9 z11 z12 r484 z13 r462 r488 r542",
 "Cover 3 Sky":"z0 z10 z14 z9 z11 z12 r483 z13 r461 r488 r539",
 "Cover 3 Sky Drop":"z0 z10 z14 z9 z11 z12 z1 z13 r463 r503 r544",
+"Cover 4 Palms":"z15 z17 z19 z16 z18 z1 r484 z20 r460 r481 r542",
+"Cover 4 Quarters":"z15 z17 z19 z16 z18 z1 r484 z20 r460 r481 r542",
 "Cover 6":"z15 z17 z19 z7 z21 z1 r483 z25 r461 r477 r544",
 "Hot Blitz 3":"z0 z10 r458@330,362 z13 z11 z12 r449 r517 r408 r572 r597",
 "LB Blitz 0":"m m m m m r475 r483 r518 r475 r502 r597",
 "Mid Blitz 1":"z0 m m m m m r444 r518 r408 r501 r597",
 "Mike Will 3":"z0 z10 z14 z9 z11 r375 r453 z1 r409 r594 r598",
+"Razor 3":"z0 z10 z14 z11 r824 z1 z9 r547 r460 r481 r498",
 "Saw Blitz 1":"z0 m m m m m r413 r600 r418 r503 r596",
+"Stinger 3":"z0 z10 z14 r569 z11 z1 z9 r542 r460 r481 r498",
 "Tampa Sim Pressure":"z6@440,162 z23 r330 z21 z7 z4@326,263 z8 z5 r453 r526 r599"}},
 "3-3-5 Over Flex":{p:[["FS",336,207],["SS2",668,207],["CB1",170,266],["CB2",834,267],["SS1",284,319],["MIKE",450,312],["WILL",554,312],["REDG",388,368],["NT",476,368],["DT",528,368],["LEDG",616,368]],plays:{
 "1 Double WR1":"m m m m m m m r372 r491 r568 r633",

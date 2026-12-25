@@ -27,6 +27,15 @@ for fm,n,labs in BARE:
 # Two arrows that crossed or overlapped were read as one end point.
 for fm,n,x0,x1 in (('46 Bear','46 Mid Blitz',502,570),('4-3 Even 6-1','Mike Will Blitz',467,495),('Dime 3-2 Single Mug','Dbl Safety Blitz',566,461),('Dime Single Mug','Dbl Safety Blitz',566,461)):
     a=min((a for a in F[(fm,n)] if a[3]=='rush' and a[2]>340),key=lambda a:abs(a[1]-x0)); assert abs(a[1]-x0)<9,(fm,n,a); a[4]=x1
+# Read by eye from cfb.fan, 2026-12-25: not in the screenshot set.
+def hand(n,**jobs):
+    k=('3-3-5 Odd Ghost','Cover 3 Sky'); F[(k[0],n)]=[[a[0],a[1],a[2],*(('rush',jobs[a[0]],425) if type(jobs[a[0]]) is int else jobs[a[0]])] for a in F[k]]
+L3,M3,R3=('deep',155,73),('deep',500,73),('deep',844,73); Q1,Q2,Q3,Q4=('deep',129,73),('deep',379,72),('deep',622,74),('deep',870,73)
+CL,CR,QL,QR,MID=('curl',131,245),('curl',871,242),('qflat',131,245),('qflat',871,242),('hook',500,248); DL=dict(DT1=460,NT=481,DT2=498)
+hand('Bear Claw 3',FS=M3,CB1=L3,SS1=CL,SS2=CR,CB2=R3,WILL=MID,MIKE=615,SAM=540,**DL)
+hand('Razor 3',FS=M3,CB1=L3,SS1=CL,SS2=R3,CB2=824,WILL=MID,MIKE=CR,SAM=547,**DL)
+hand('Stinger 3',FS=M3,CB1=L3,SS1=CL,SS2=569,CB2=R3,WILL=MID,MIKE=CR,SAM=542,**DL)
+for n in ('Cover 4 Palms','Cover 4 Quarters'): hand(n,FS=Q2,CB1=Q1,SS1=QL,SS2=Q3,CB2=Q4,WILL=MID,MIKE=484,SAM=QR,**{**DL,'DT2':542})
 T={'deep':'deep','curl':'curl','curlm':'curl','qflat':'quarterFlat','flat':'flat','mid':'middle','hook':'hook','hookw':'hook'}
 # One flat color can shift where a line crosses another zone. The shell settles it.
 for (fm,n),v in F.items():
@@ -72,6 +81,7 @@ js="""// Generated play diagrams. One token per defender, in the order of `p`.
 // Coordinates sit on a 1000-wide field; y grows toward the line of scrimmage.
 // Read from the owner's own play-call screenshots by scripts/play-art. Facts
 // only (who starts where and what his job is); no source artwork is stored.
+// Five 3-3-5 Odd Ghost plays were read by eye from the same art on cfb.fan.
 """
 js+='export const ZONES = '+json.dumps(Z,separators=(',',':'))+';\nexport const DIAGRAMS = {\n'
 for fm,d in forms.items():

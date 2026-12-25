@@ -93,7 +93,7 @@ export const ONBOARDING_PAGES = [
       'Pick the coverage, the offensive look, and the routes. Then play, pause, or drag the timeline.',
       'Numbers track the original receivers. Solid links show who has a receiver; dashed links show a read or help.',
       'Try RB flat / #2 drag to see defenders trade receivers. Why & Tradeoff explains the limits.',
-      'It still says Beta because these are teaching examples, not exact in-game reactions.',
+      'These are teaching examples, not exact in-game reactions.',
     ],
   },
   {

@@ -26,14 +26,14 @@ test('every diagram belongs to a catalog play and draws eleven defenders in boun
   }
 });
 
-test('only the five known plays are missing a diagram', () => {
+test('every catalog play has a diagram', () => {
   const missing = Object.entries(PLAYS).flatMap(([f, plays]) => plays.filter(p => !data.DIAGRAMS[f]?.plays[p.n]).map(p => `${f} · ${p.n}`));
-  assert.deepEqual(missing.sort(), ['Bear Claw 3', 'Cover 4 Palms', 'Cover 4 Quarters', 'Razor 3', 'Stinger 3'].map(n => `3-3-5 Odd Ghost · ${n}`));
+  assert.deepEqual(missing, []);
 });
 
-test('nearly every recommended call has art, and unknown calls are simply absent', () => {
+test('every recommended call has art, and unknown calls are simply absent', () => {
   const listed = Object.entries(FDB).flatMap(([f, d]) => d.coverages.filter(c => PLAYS[f]?.some(p => p.n === c.name)).map(c => [f, c.name]));
-  assert.ok(listed.filter(([f, c]) => decodePlay(data, f, c)).length >= listed.length - 5);
+  assert.ok(listed.filter(([f, c]) => decodePlay(data, f, c)).length === listed.length);
   assert.equal(decodePlay(data, 'Nickel Over', 'Not A Play'), null);
   assert.equal(decodePlay(data, 'Prevent 3-Deep', 'Cover 3'), null);
 });
@@ -92,7 +92,7 @@ test('a changed job sits beside the starting play instead of moving it', () => {
   assert.ok(Math.abs(zones.FS.x - zones.SLB1.x) > zones.FS.rx);
 });
 
-test('stored counts match the art for every play, apart from two known conventions', () => {
+test('stored counts match the art for every play, apart from one known convention', () => {
   const off = [];
   for (const [formation, call] of all) {
     const p = PLAYS[formation].find(x => x.n === call), players = decodePlay(data, formation, call), n = job => players.filter(x => x.job === job).length;
@@ -101,9 +101,7 @@ test('stored counts match the art for every play, apart from two known conventio
     const same = Object.keys(art).every(k => art[k] === p[k]);
     // Some Tampa 2 records count the pole runner as a deep defender.
     const pole = p.shell === 'tampa' && art.deep === p.deep - 1 && art.und === p.und + 1 && art.rush === p.rush;
-    // The card draws no safety zone on these, but the name says Cover 1. Unresolved.
-    const oneDouble = call.startsWith('1 Double') && p.deep === 1 && art.deep === 0 && art.man === p.man + 1 && art.rush === p.rush && art.und === p.und;
-    if (!same && !pole && !oneDouble) off.push(`${formation} · ${call}: art ${JSON.stringify(art)}`);
+    if (!same && !pole) off.push(`${formation} · ${call}: art ${JSON.stringify(art)}`);
   }
   assert.deepEqual(off, []);
 });
