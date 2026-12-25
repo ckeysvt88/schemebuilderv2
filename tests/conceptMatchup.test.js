@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessConceptMatchups, buildConceptScenarios } from '../src/engine/conceptMatchup.js';
 import { recommend } from '../src/engine/recommendations.js';
+import { PLAYS } from '../src/data/plays.js';
+import * as diagrams from '../src/data/playDiagrams.js';
+import { decodePlay } from '../src/components/playDiagram/diagram.js';
 
 const quarters = { n: 'Cover 4 Quarters', badge: 'MATCH', rush: 4, cont: 0, spy: 0, deep: 4, shell: 4, und: 3, man: 0 };
 const zero = { n: 'Zero Blitz', badge: 'BLITZ', rush: 6, cont: 0, spy: 0, deep: 0, shell: 0, und: 0, man: 5 };
@@ -94,5 +97,33 @@ test('owner-validated calls use assignment-aware scenarios for all six acceptanc
       assert.ok(formation.matchup.facts);
       assert.equal(formation.sc, formation.ledger.reduce((sum, entry) => sum + entry.delta, 0));
     }
+  }
+});
+
+const splitPlays = Object.entries(PLAYS).flatMap(([formation, plays]) => plays.filter(p => String(p.shell) === '6').map(p => [formation, p]));
+const gradeOf = (play, trait, id) => assessConceptMatchups(play, play.n, [trait]).scenarios.find(s => s.id === id).grade;
+
+test('Cover 6 earns the same grades however the catalog stores its shell', () => {
+  const six = shell => ({ n: 'Cover 6', badge: 'MATCH', rush: 4, cont: 0, spy: 0, deep: 3, shell, und: 4, man: 0 });
+  for (const [trait, id] of [['flat_attack', 'sideline'], ['seam_routes', 'vertical'], ['quick_game', 'quick'], ['crossers', 'crossers']]) {
+    assert.equal(gradeOf(six(6), trait, id), gradeOf(six('6'), trait, id), id);
+  }
+});
+
+test('a split field answers the sideline better than three deep and no better than Cover 2', () => {
+  const play = (n, deep, shell, und) => ({ n, badge: 'MATCH', rush: 4, cont: 0, spy: 0, deep, shell, und, man: 0 });
+  const split = gradeOf(play('Cover 6', 3, 6, 4), 'flat_attack', 'sideline');
+  assert.ok(split > gradeOf(play('Cover 3 Match', 3, 3, 4), 'flat_attack', 'sideline'));
+  assert.ok(split < gradeOf({ ...play('Cover 2', 2, 2, 5), badge: 'ZONE' }, 'flat_attack', 'sideline'));
+});
+
+test('split-field sideline credit needs an outside zone under the deep half in the play art', () => {
+  assert.ok(splitPlays.length >= 65);
+  for (const [formation, play] of splitPlays) {
+    const players = decodePlay(diagrams, formation, play.n);
+    const half = players.find(p => p.job === 'deep' && [236, 765].some(x => Math.abs(p.ex - x) < 9));
+    assert.ok(half, `${formation} · ${play.n}`);
+    const under = players.some(p => ['flat', 'curl', 'quarterFlat'].includes(p.job) && (half.ex < 500 ? p.ex < 250 : p.ex > 750));
+    assert.equal(gradeOf(play, 'flat_attack', 'sideline') > 50, under, `${formation} · ${play.n}`);
   }
 });
