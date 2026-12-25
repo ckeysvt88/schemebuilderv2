@@ -60,7 +60,7 @@ One shared service supplies the live plan, call details, share text, and PDF rec
 - **Owner play-calling policy** lives in `src/engine/callPolicy.js`, apart from matchup grades, and shows in each score's breakdown:
   - Fourth and 1 or 2 favors Cover 3 Buzz from a heavy front, with pressure as the second call when a safe one fits. 4-3 Even 6-1 is the only front with seven in the box that lists Cover 3 Buzz.
   - Man coverage is graded for what it does well (quick game, sideline routes, RPO passes) and gets a slot in the mix when it fits. Man playbooks favor man calls.
-  - Third or fourth and 7+ may add one five-man pressure as a change-up, only with two or more deep defenders. It never leads.
+  - Third or fourth and 7+ may add one five-man pressure with three deep as a change-up. Those calls never lead. Cover 0 and Cover 1 stay off long downs.
 - Defensive-back counts influence personnel fit. A base front is not assumed suitable for a pass-heavy spread merely because its general tags score well. **3-4 Grizzly is categorized as Pressure**; each call's actual rush count determines whether it sends extra rushers.
 - The engine reviews twelve situational foundations together and may select an eligible alternative within **four fit points** to reduce repeated exact calls and coverage structures. Scores are not altered to manufacture variety.
 - Variation must change meaningful responsibilities, not just the formation's name. Tempo restricts alternatives to one formation; other package changes require checking substitutions and available audibles.
