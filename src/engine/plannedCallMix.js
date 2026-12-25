@@ -5,7 +5,7 @@ import { getCoverageResponsibilities } from './coverageResponsibilities.js';
 import { adjustedScenarioGrade } from './complementaryPlan.js';
 import { assessCallRisk, hasVerifiedQbControl } from './personalizationSafety.js';
 import { getPressureProfile, getPressurePresentation } from './pressureProfile.js';
-import { isDeepSafeCall } from '../data/coverageFlags.js';
+import { isFourthAndShort, isLongYardageCall, scoreWithoutLead } from './callPolicy.js';
 
 // Separate game-plan selection from isolated-call fit. These budgets
 // are ordinal policy choices to review, not success probabilities or a claim
@@ -80,8 +80,8 @@ function projectedResponseGrade(candidate, response, result, traits) {
 
 export function eligible(anchor, candidate, result, traits, tempo) {
   if (!describe(candidate) || candidate.call.matchup.status !== 'verified' || !Number.isFinite(candidate.call.sc)) return false;
-  if (candidate.call.sc < anchor.call.sc - MIX_POLICY.maxFitLoss || !assessCallRisk(candidate.call, traits, result.purpose.coverageKey).eligible) return false;
-  if (result.purpose.coverageKey === '3lg' && !isDeepSafeCall(candidate.call.name)) return false;
+  if (scoreWithoutLead(candidate.call) < scoreWithoutLead(anchor.call) - MIX_POLICY.maxFitLoss || !assessCallRisk(candidate.call, traits, result.purpose.coverageKey).eligible) return false;
+  if (result.purpose.coverageKey === '3lg' && !isLongYardageCall(candidate.call.name, stockPlay(candidate))) return false;
   if (result.gameObjective.id === 'no_quick_td' && getPressureProfile(candidate.call).extraRush) return false;
   if (tempo && candidate.formation !== anchor.formation) return false;
   if (result.purpose.coverageKey === '3sh' && !anchor.shortYardageWarning && candidate.shortYardageWarning) return false;
@@ -150,13 +150,14 @@ export function buildPlannedCallMix(result, traits = []) {
   const sameAuthoredLook = c => !!anchorSignature && startingSignature(c) === anchorSignature;
 
 
-  function choose(role, reference, sameFormation = false, pressureOnly = false) {
+  function choose(role, reference, sameFormation = false, pressureOnly = false, manOnly = false) {
     const structure = describe(reference), response = structure.response;
     const referenceGrade = projectedResponseGrade(reference, response, result, traits);
     const usedSignatures = new Set(chosen.map(c => describe(c).signature));
     const options = pool.filter(c => !chosen.some(p => key(p) === key(c))
       && !usedSignatures.has(describe(c).signature)
       && (!sameFormation || c.formation === anchor.formation)
+      && (!manOnly || describe(c).family === 'man')
       && (pressureOnly ? describe(c).pressure : !describe(c).pressure))
       .map(candidate => {
         const grade = projectedResponseGrade(candidate, response, result, traits);
@@ -189,10 +190,15 @@ export function buildPlannedCallMix(result, traits = []) {
 
   // Prefer changing coverage from the same formation over announcing a new
   // package. Also anticipate the counter to the variation, not only the base.
+  const pressureAllowed = !anchorStructure.pressure && result.gameObjective.id !== 'no_quick_td';
+  // 4th and short: pressure is the second call, from the same front if possible.
+  if (isFourthAndShort(result.context) && pressureAllowed && !choose('conditional-pressure', anchor, true, true)) choose('conditional-pressure', anchor, false, true);
   if (!choose('coverage-variation', anchor, true)) choose('coverage-variation', anchor);
   if (chosen.length > 1) choose('response-counter', chosen[1]);
   if (calls.length < MIX_POLICY.maxCalls) choosePressureLook();
-  if (calls.length < MIX_POLICY.maxCalls && !anchorStructure.pressure && result.gameObjective.id !== 'no_quick_td') choose('conditional-pressure', anchor, false, true);
+  // Man belongs in the regular mix, so an eligible man call gets the next slot.
+  if (calls.length < MIX_POLICY.maxCalls && !chosen.some(c => describe(c).family === 'man')) choose('additional-variation', anchor, false, false, true);
+  if (calls.length < MIX_POLICY.maxCalls && pressureAllowed && !chosen.some(c => describe(c).pressure)) choose('conditional-pressure', anchor, false, true);
   if (calls.length < MIX_POLICY.maxCalls) choose('additional-variation', anchor);
 
   return { calls, status: calls.length > 1 ? 'available' : 'limited',

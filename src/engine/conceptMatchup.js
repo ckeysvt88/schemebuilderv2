@@ -263,6 +263,23 @@ function coverageStructure(play, coverageName) {
   return 'other';
 }
 
+function manGrade(play, scenario) {
+  if (!(play?.man >= 4)) return null;
+  if (scenario.id === 'rpo') return { grade: play.und > 0 ? 60 : 56,
+    support: 'Man coverage takes the read-side throw away, so nobody has to play both the run and the pass.',
+    concession: 'A rub route or a quarterback keep attacks man; keep a defender on the quarterback.' };
+  if (scenario.id === 'quick') return { grade: play.rush >= 6 ? 50 : play.deep >= 2 ? 66 : play.und > 0 ? 64 : 58,
+    support: 'Tight man coverage contests the first throw instead of rallying to it.',
+    concession: 'Stacks and rub routes can free a receiver right away.' };
+  if (scenario.id === 'sideline') return { grade: play.deep >= 2 ? 62 : 58,
+    support: 'Each receiver is covered, so the short and deep sideline routes do not share one defender.',
+    concession: 'A corner beaten at the break has no help underneath.' };
+  if (scenario.id === 'vertical' && !['seam', 'mixed'].includes(scenario.attack)) return { grade: play.deep >= 2 ? 72 : play.deep === 1 ? 44 : 12,
+    support: play.deep >= 2 ? 'Two deep safeties help over the top of man coverage.' : play.deep === 1 ? 'One deep safety can help on one side of the field.' : 'Nobody is deep; the rush has to win first.',
+    concession: play.deep === 0 ? 'There is no deep help behind a beaten defender.' : 'A receiver who wins away from the deep help has a big play.' };
+  return null;
+}
+
 function gradeScenario(play, coverageName, scenario) {
   if (!play && !['inside-run', 'edge-run', 'run-choice'].includes(scenario.id)) {
     return { grade: 50, support: 'Use the coverage coaching to plan your response.',
@@ -281,6 +298,11 @@ function gradeScenario(play, coverageName, scenario) {
   const responsibilities = getCoverageResponsibilities(play, coverageName);
   const fit = getCoverageRunSupport(coverageName);
   const base = { grade: 55, support: 'The call has a neutral starting point against this threat.', concession: 'Be ready to help the defender the offense puts in conflict.' };
+
+  // Man carries receivers instead of spots, so it has real strengths against
+  // access throws, sideline high-lows and RPO passes. Rubs and QB runs stay costly.
+  const man = manGrade(play, scenario);
+  if (man) return man;
 
   if (scenario.id === 'vertical') {
     const grades = [12, 35, 60, 72, 82];

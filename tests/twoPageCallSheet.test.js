@@ -49,7 +49,7 @@ test('print references preserve complete instructions and explicitly mark overfl
   const print = buildPrintCallSheet(data);
   assert.equal(print.hasAppReferences, false);
   for (const row of print.rows) for (const call of row.calls) {
-    assert.equal(print.setups.find(s => s.id === call.setupRef).text, call.quickSetup);
+    assert.equal(print.setups.find(s => s.id === call.setupRef).text, call.quickSetup || 'No additional quick setup prescribed.');
     assert.equal(print.jobs.find(j => j.id === call.jobRef).text, call.userJob);
   }
   assert.equal(JSON.stringify(data), before);

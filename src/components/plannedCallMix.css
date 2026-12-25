@@ -48,3 +48,4 @@
 .mix-why .mix-section:first-of-type { margin-top:0; }
 .mix-detail-anchor { scroll-margin-top:calc(env(safe-area-inset-top) + 158px); }
 .mix-detail-title { margin-top:2px; }
+@media (max-width:379px) { .mix-detail-anchor { scroll-margin-top:calc(env(safe-area-inset-top) + 192px); } }

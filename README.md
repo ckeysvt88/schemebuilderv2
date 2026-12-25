@@ -23,13 +23,13 @@ Selecting a team resets run/pass tendency to **Balanced**: the preset describes 
 | Area | Current capabilities |
 |---|---|
 | **Scout and Teams** | Manual tendencies, seven-level run/pass tendency, 138 team presets, saved opponent profiles, import/export, and in-game Adjust. |
-| **Plan** | Personalized exact-call rankings, four layouts, a compact call mix, setup and coaching, optional match checks, and situation-aware alternatives. |
+| **Plan** | A play diagram on every call that has one, with your defender marked and a tap for any defender's job. A down-and-distance bar stays above the menu. Personalized exact-call rankings, four layouts, a compact call mix, setup and coaching, optional match checks, and situation-aware alternatives. |
 | **Call Sheet** | Two-page PDF, in-app preview with zoom, export-only editor, iPhone/iPad sharing, and direct desktop download. |
 | **Compare** | Two-playbook comparison, shared/unique formations, and alphabetical scrolling school lists for each defensive playbook. |
 | **Find my playbook** | Browse formation families, set Must have/Optional priorities, see ranked matches, and compare two playbooks in a grid. |
-| **Forms** | Personnel and alignment reference, strengths/risks, formation comparison overlays, and links to Customize and Match Responsibilities. |
+| **Forms** | Every play in each formation as a diagram, filtered by man, zone, match, or blitz. Personnel and alignment reference, strengths/risks, formation comparison overlays, and links to Customize and Match Responsibilities. |
 | **Macros** | 62 problem-based adjustment recipes; select up to 10 for a reference loadout with setup, user responsibilities, and tradeoffs. |
-| **Play Art — Beta** | Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
+| **Play Art — Beta** | Start from any diagrammed play or a blank canvas. Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
 | **Match Responsibilities — Beta** | Animated, release-dependent examples for six called-coverage contexts and 17 named concepts, with playback, scrubbing, and full rule explanations. |
 | **Notes and call tests** | Opponent notes, drive entries, and manual Test This Call observations. These records do not automatically train the engine. |
 
@@ -57,6 +57,10 @@ The mix contains up to four meaningful answers: **Foundation**, coverage **Varia
 One shared service supplies the live plan, call details, share text, and PDF recommendations. It combines observed threats, run/pass tendency, current personnel, playbook inventory, exact-call evidence, coverage and run support, down/distance purpose, user preference, and objective.
 
 - Situations distinguish early-down balance, second-and-short shot risk, short conversion downs, and long conversion downs. A short distance does not automatically mean an all-out blitz.
+- **Owner play-calling policy** lives in `src/engine/callPolicy.js`, apart from matchup grades, and shows in each score's breakdown:
+  - Fourth and 1 or 2 favors Cover 3 Buzz from a heavy front, with pressure as the second call when a safe one fits. 4-3 Even 6-1 is the only front with seven in the box that lists Cover 3 Buzz.
+  - Man coverage is graded for what it does well (quick game, sideline routes, RPO passes) and gets a slot in the mix when it fits. Man playbooks favor man calls.
+  - Third or fourth and 7+ may add one five-man pressure as a change-up, only with two or more deep defenders. It never leads.
 - Defensive-back counts influence personnel fit. A base front is not assumed suitable for a pass-heavy spread merely because its general tags score well. **3-4 Grizzly is categorized as Pressure**; each call's actual rush count determines whether it sends extra rushers.
 - The engine reviews twelve situational foundations together and may select an eligible alternative within **four fit points** to reduce repeated exact calls and coverage structures. Scores are not altered to manufacture variety.
 - Variation must change meaningful responsibilities, not just the formation's name. Tempo restricts alternatives to one formation; other package changes require checking substitutions and available audibles.
@@ -108,7 +112,7 @@ Team headers use full primary/secondary colors with contrasting text. Expanded l
 
 ## Play Art — Beta
 
-Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. There is no selectable stock-play library or original-image panel. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
+Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. **Start from a play** loads any of 1,240 stock plays; Before then shows that play, and Reset returns to it. Five 3-3-5 Odd Ghost calls (Bear Claw 3, Cover 4 Palms, Cover 4 Quarters, Razor 3, Stinger 3) have no diagram yet. Diagrams are drawn from assignment data in `src/data/playDiagrams.js`; no game images ship with the app. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
 
 - **Assignments:** supported zones, man labels, spies, rushes, blitzes, and contain. Man labels do not link to offensive receivers on this custom canvas; set matchups in the game.
 - **Zone drops:** Default or 0–30 yards in five-yard increments for flats, curl flats, and hooks. Hooks applies to Hook Curl, Vertical Hook, and 3 Rec Hook; Middle Read retains its Cover 2-specific depth.
@@ -193,7 +197,7 @@ The app uses React 19, Vite 8, JavaScript, CSS/SVG, React PDF, and PDF.js. `src/
 
 GitHub Actions deploys `main` to [schemebuilders.com](https://schemebuilders.com) through GitHub Pages. Deployment runs locked install, a high-severity dependency audit, tests, and build. `public/CNAME` defines the domain. Review workflow definitions before assuming a particular check runs on every push.
 
-The November 10 documentation review rechecked the dataset and ran the regression suite/build. All 338 tests and the production build passed; prior match visual-validation scope is recorded in [the research audit](docs/MATCH_COVERAGE_RESEARCH_2026_10.md). A successful build may still report a large-chunk warning; performance splitting remains follow-up work.
+The November 10 documentation review rechecked the dataset and ran the regression suite/build. All 338 tests at that time and the production build passed; prior match visual-validation scope is recorded in [the research audit](docs/MATCH_COVERAGE_RESEARCH_2026_10.md). A successful build may still report a large-chunk warning; performance splitting remains follow-up work.
 
 ## Contributing and accuracy
 

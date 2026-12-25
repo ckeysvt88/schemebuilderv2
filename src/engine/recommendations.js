@@ -12,7 +12,7 @@ import { buildAdjustmentPlan } from './adjustmentPlan.js';
 import { evaluateCoverage } from './playMatchup.js';
 import { PLAYS } from '../data/plays.js';
 import { getPlayAssignmentEvidence } from '../data/playEvidence.js';
-import { isDeepSafeCall } from '../data/coverageFlags.js';
+import { getPolicyBonus, isLongChangeup, isLongYardageCall, leadsOnLong } from './callPolicy.js';
 import { TRAIT_LABELS } from '../data/traits.js';
 import { PERSONNEL_FAMILIES } from '../data/personnel.js';
 import { normalizeUserProfile, userProfileLabels } from '../data/userProfile.js';
@@ -38,18 +38,26 @@ export function rankSituation({ traits = [], book = 'All', runPass = 4, familyId
     const plays = PLAYS[f.name] || [];
     const verified = f.coverages.filter(c => plays.some(p => p.n === c.name));
     const eligible = sit === '3lg'
-      ? verified.filter(c => isDeepSafeCall(c.name))
+      ? verified.filter(c => isLongYardageCall(c.name, plays.find(p => p.n === c.name)))
       : verified;
-    if (!eligible.length) return [];
+    if (!eligible.length || (sit === '3lg' && !eligible.some(c => leadsOnLong(c.name)))) return [];
     const baseline = rankCoveragesForSituation({ ...f, coverages: eligible }, sit, f.effectiveTraits);
     const rankedCoverages = baseline.map((c, index) => {
       const evidence = getPlayAssignmentEvidence(f.name, c.name, plays.find(p => p.n === c.name));
       const adjustmentPlan = buildAdjustmentPlan({ ...f, runPass, gameObjective: objective.id, recommendedCoverage: c.name, rankedCoverages: [c] }, f.effectiveTraits, { down, distance });
       const evaluated = evaluateCoverage(c, plays.find(p => p.n === c.name), f.effectiveTraits, f.sc, evidence, sit, objective.id, runPass, adjustmentPlan, conceptSituation);
       if (!evaluated) return null;
-      const sc = Math.max(0, evaluated.sc + personnelFit.delta);
-      return { ...evaluated, sc, personnelFit, baselineOrder: index, ledger: [...evaluated.ledger,
-        { id: 'personnel:fit', label: 'Personnel matchup', delta: sc - evaluated.sc, reason: personnelFit.reason }] };
+      const fitted = Math.max(0, evaluated.sc + personnelFit.delta);
+      const play = plays.find(p => p.n === c.name);
+      let sc = fitted;
+      const policy = (evidence ? getPolicyBonus({ formation: f.name, coverage: c.name, play, book, context, receivers: personnelFit.receivers }) : []).map(row => {
+        const next = Math.min(evaluated.matchup?.scoreCap ?? 100, sc + row.delta), delta = Math.max(0, next - sc);
+        sc += delta;
+        return { ...row, delta };
+      });
+      return { ...evaluated, sc, personnelFit, baselineOrder: index,
+        ...(sit === '3lg' && isLongChangeup(c.name, play) ? { changeupOnly: true } : {}), ledger: [...evaluated.ledger,
+        { id: 'personnel:fit', label: 'Personnel matchup', delta: fitted - evaluated.sc, reason: personnelFit.reason }, ...policy] };
     }).filter(c => c && c.sc > 0).sort((a, b) => b.sc - a.sc || a.baselineOrder - b.baselineOrder);
     if (!rankedCoverages.length) return [];
     const selection = selectFormationCalls(rankedCoverages, f.effectiveTraits, sit, normalizedUserProfile);
