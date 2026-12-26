@@ -157,10 +157,10 @@ function FormationFirst({ plan, userPosition, onLogCall }) {
   </section>;
 }
 
-export default function PlanPresentation({ plan, mix, layout = 'quick', userPosition, position, diagrams, onCustomize, onLogCall }) {
+export default function PlanPresentation({ plan, mix, layout = 'quick', userPosition, onLogCall }) {
   const [expandedAlternative, setExpandedAlternative] = useState(null);
   const changeExpansion = (role, open) => setExpandedAlternative(current => open ? role : current === role ? null : current);
-  if (mix?.calls?.length) return <PlannedCallMix mix={mix} purpose={plan?.purpose} layout={layout} userPosition={userPosition} position={position} diagrams={diagrams} onCustomize={onCustomize} onLogCall={onLogCall} />;
+  if (mix?.calls?.length) return <PlannedCallMix mix={mix} purpose={plan?.purpose} layout={layout} userPosition={userPosition} onLogCall={onLogCall} />;
   if (!plan?.primary) return null;
   if (layout === 'formation') return <FormationFirst plan={plan} userPosition={userPosition} onLogCall={onLogCall} />;
   const entry = plan.primary;

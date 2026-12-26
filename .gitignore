@@ -25,8 +25,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Play art reader inputs and scratch output
-scripts/play-art/grids/
-scripts/play-art/*.json
-scripts/play-art/*.pkl

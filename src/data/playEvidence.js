@@ -29,10 +29,10 @@ const EXTERNAL_PLAY_EVIDENCE = Object.freeze({
     notes: 'Artwork shows four rushers, three deep defenders, and four underneath zones with the weak rotation.',
   }),
   '4-3 Over Solid::FS Blitz': Object.freeze({
-    assignments: Object.freeze({"n":"FS Blitz","rush":5,"deep":1,"und":0,"man":5,"spy":0,"cont":2,"badge":"BLITZ","shell":1}),
+    assignments: Object.freeze({"n":"FS Blitz","rush":5,"deep":1,"und":0,"man":5,"spy":0,"cont":0,"badge":"BLITZ","shell":1}),
     source: 'https://cfb.fan/27/playbooks/4-3-press-quarters-def/4--3-over-solid/fs-blitz/',
     checkedOn: '2026-09-13', patch: 'CFB 27 public playbook snapshot', platform: 'Cross-platform database',
-    notes: 'Artwork shows five rushers, one deep defender, and five man assignments with no underneath zone helper. Both edges contain.',
+    notes: 'Artwork shows five rushers, one deep defender, and five man assignments with no underneath zone helper.',
   }),
   '4-3 Over Solid::Hammer 0 Blast': Object.freeze({
     assignments: Object.freeze({"n":"Hammer 0 Blast","rush":6,"deep":0,"und":0,"man":5,"spy":0,"cont":0,"badge":"BLITZ","shell":0}),
@@ -83,16 +83,15 @@ const EXTERNAL_PLAY_EVIDENCE = Object.freeze({
 const ASSIGNMENT_FIELDS = ['n', 'rush', 'deep', 'und', 'man', 'spy', 'cont', 'badge', 'shell'];
 export const VERIFIED_PLAY_ASSIGNMENTS = Object.freeze(Object.fromEntries(
   Object.entries(VALIDATED_PLAY_SNAPSHOT).flatMap(([formation, rows]) => rows.map(row => {
-    const [site, corrected] = row[ASSIGNMENT_FIELDS.length]?.startsWith('cfb.fan ') ? [true, row[ASSIGNMENT_FIELDS.length].slice(8)] : [false, row[ASSIGNMENT_FIELDS.length]];
     const assignments = Object.freeze(Object.fromEntries(ASSIGNMENT_FIELDS.map((field, i) => [field, row[i]])));
     const key = formation + '::' + assignments.n;
     const external = EXTERNAL_PLAY_EVIDENCE[key];
     return [key, Object.freeze({
       ...(external || {}), assignments,
-      source: site ? 'https://cfb.fan/playbooks/formations/' : external?.source || 'https://github.com/ckeysvt88/schemebuilderv2/blob/8baebc0d48896b248bcd4f62e980fbc4f28ca395/src/data/plays.js',
-      validationMethod: site ? 'Read from the play art on cfb.fan' : corrected ? 'Corrected against the owner’s play-call screenshots' : 'Owner-confirmed catalog assignments',
-      confirmedOn: corrected || '2026-09-15',
-      checkedOn: corrected || external?.checkedOn || '2026-09-15',
+      source: external?.source || 'https://github.com/ckeysvt88/schemebuilderv2/blob/8baebc0d48896b248bcd4f62e980fbc4f28ca395/src/data/plays.js',
+      validationMethod: 'Owner-confirmed catalog assignments',
+      confirmedOn: '2026-09-15',
+      checkedOn: external?.checkedOn || '2026-09-15',
       patch: external?.patch || 'Owner-validated CFB 27 catalog; exact patch unspecified',
       platform: external?.platform || 'Owner validation; platform unspecified',
       notes: external?.notes || 'Use the validated assignment counts. Exact player identities, run-gap ownership and gameplay outcomes are not inferred from counts.',

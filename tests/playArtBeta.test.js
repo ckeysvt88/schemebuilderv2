@@ -14,7 +14,7 @@ test('Play Art feedback is a user-send email with the exact current setup and sa
   assert.equal(url.pathname, 'help@schemebuilders.com');
   const body = url.searchParams.get('body');
   for (const part of ['What went wrong?', 'Nickel Over', 'Cover 3 Sky & custom', 'flats: 25', 'FS: third (middle)', 'show: secondary']) assert.ok(body.includes(part));
-  assert.equal(url.searchParams.get('subject'), 'Play Builder — Bug report');
+  assert.equal(url.searchParams.get('subject'), 'Play Art Beta — Bug report');
 });
 
 test('Play Art storage retains saved macros and drafts independently of scouting storage', () => {

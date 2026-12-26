@@ -1,7 +1,7 @@
 import { hasCoverageLeverage } from '../../engine/leverageVisual.js';
 import { PLAY_ART_FORMATIONS, shiftLinebacker } from './catalog.js';
 import { isRush, selectedContainIds, stuntRoutes } from './front.js';
-import { dropNames, zoneGroup } from './zoneLayout.js';
+import { zoneGroup } from './zoneLayout.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const same = (a, b) => a.length === b.length && a.every((id, i) => id === b[i]);
@@ -66,11 +66,7 @@ export function applyMacroToFormation(source, baseline, target) {
   setting('team', 'show', 'Show blitz', groups([...showGroups(source.team.show), ...showGroups(target.team.show)]));
   setting('front', 'technique', 'DL technique', groups(['dl', 'edge']));
   for (const key of ['flats', 'curls', 'hooks']) {
-    if (source.zones[key] === baseline.zones[key]) continue;
-    // Drops are team-wide, so one that no zone uses here yet still carries over.
-    const ids = to.filter(([id]) => zoneGroup(state.a[id].job) === key).map(p => p[0]), label = dropNames[key] + ' drop';
-    if (ids.length && !safe(ids)) { skipped.push(label + ' (another defender here already uses it)'); continue; }
-    state.zones[key] = source.zones[key]; applied.push(label);
+    setting('zones', key, key + ' drops', to.filter(([id]) => zoneGroup(state.a[id].job) === key).map(p => p[0]));
   }
   if ((source.zones.shading || 'default') !== (baseline.zones.shading || 'default')) {
     const ids = to.filter(([id]) => hasCoverageLeverage(state.a[id].job)).map(p => p[0]);

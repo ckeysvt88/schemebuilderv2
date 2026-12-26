@@ -21,7 +21,6 @@ export function assessCallRisk(call, traits = [], situation = 'base') {
 export function assessPersonalChoice(call, overall, traits = [], situation = 'base') {
   const risk = assessCallRisk(call, traits, situation);
   if (!risk.eligible) return risk;
-  if (call.changeupOnly) return { eligible: false, reason: 'On long yardage this pressure is a change-up, not the first call.' };
   if (call.name !== overall.name && Number.isFinite(call.sc) && Number.isFinite(overall.sc)
     && overall.sc - call.sc > MAX_PERSONAL_FIT_LOSS) {
     return { eligible: false, reason: 'Your preferred alternative gives up too much against this matchup. Use the stronger call.' };
@@ -30,5 +29,5 @@ export function assessPersonalChoice(call, overall, traits = [], situation = 'ba
 }
 
 export function selectOverallCall(calls = [], traits = [], situation = 'base') {
-  return calls.find(call => !call.changeupOnly && assessCallRisk(call, traits, situation).eligible) || null;
+  return calls.find(call => assessCallRisk(call, traits, situation).eligible) || null;
 }

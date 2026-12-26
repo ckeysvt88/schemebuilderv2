@@ -1,24 +1,16 @@
 // Schematic landmarks, not measured stopping points or coverage success areas.
 // Oval proportions follow the published example art; depth remains a separate
 // coordinate so decluttering can never silently change a numeric zone drop.
-// Same groups as the game's Zone Drops menus.
 export const zoneGroup = job => ['hard', 'cloud', 'soft'].includes(job) ? 'flats'
   : ['curl', 'seam', 'quarterflat'].includes(job) ? 'curls'
     : ['hook', 'vertical', 'rec3'].includes(job) ? 'hooks' : null;
-export const dropNames = { flats: 'Flats', curls: 'Curl flats', hooks: 'Hooks' };
-// Default depths sit where the stock play diagrams draw the same job.
-export const defaultDrop = { hard: 6, cloud: 7.4, soft: 7.4, curl: 9, seam: 9, quarterflat: 9,
-  hook: 8.5, vertical: 9.5, middle: 14.4, rec3: 8.9, bluff: 5, third: 19.8, half: 19.8, quarter: 19.8 };
+const defaultDrop = { hard: 1.5, cloud: 3.2, soft: 3.2, curl: 5.5, seam: 5.5, quarterflat: 5.5,
+  hook: 6, vertical: 6, middle: 9, rec3: 5.5, bluff: 3.5, third: 13, half: 13, quarter: 13 };
 const laneBounds = { 'outside-left': [.105, .30], 'inside-left': [.25, .46],
   middle: [.40, .60], 'inside-right': [.54, .75], 'outside-right': [.70, .895] };
 
-// Which defenders each Zone Drops menu moves in this setup.
-export const dropTargets = (players, assignments) => Object.fromEntries(['flats', 'curls', 'hooks']
-  .map(group => [group, players.map(p => p[0]).filter(id => zoneGroup(assignments[id].job) === group)]));
-
-// landmarks: exact { x, depth } for defenders still on their starting play's job.
-export function layoutCoverageZones(players, shown, positions, width, scale, los, { margin = 24, stretch = 1, landmarks = {} } = {}) {
-  const left = margin, right = width - margin, field = right - left;
+export function layoutCoverageZones(players, shown, positions, width, scale, los) {
+  const left = 24, right = width - 24, field = right - left;
   const zones = [];
   for (const [order, [id, bx, , positionGroup]] of players.entries()) {
     const a = shown.a[id];
@@ -49,25 +41,21 @@ export function layoutCoverageZones(players, shown, positions, width, scale, los
     } else if (a.job === 'bluff') {
       center = (positions[id].x - left) / field; radius = .07; lane = null;
     }
-    aspect *= stretch;
-    const rx = field * radius, mark = landmarks[id];
-    const stock = !!mark && setting === 'default' && !(deep && shown.team.sDepth !== 'default');
-    if (stock) depth = mark.depth + (depth - defaultDrop[a.job]);
-    // A numeric drop changes depth only; the zone keeps its column from the play.
-    const x = stock || (mark && !deep) ? mark.x : Math.max(left + rx, Math.min(right - rx, left + field * center));
+    const rx = field * radius;
+    const x = Math.max(left + rx, Math.min(right - rx, left + field * center));
     zones.push({ id, job: a.job, group, depth, explicit: setting !== 'default', x, y: los - depth * scale,
-      rx, ry: rx * aspect, stock, lane: deep ? null : lane, sourceX: bx, order, aspect });
+      rx, ry: rx * aspect, lane: deep ? null : lane, sourceX: bx, order, aspect });
   }
 
   // Resolve coincident/heavily overlapping same-lane symbols only. Adjacent
   // coverage areas may legitimately overlap; deep responsibility lanes stay put.
   for (const [lane, bounds] of Object.entries(laneBounds)) {
-    const remaining = zones.filter(z => z.lane === lane && !z.stock).sort((a, b) => a.y - b.y || a.order - b.order);
+    const remaining = zones.filter(z => z.lane === lane).sort((a, b) => a.y - b.y || a.order - b.order);
     while (remaining.length) {
       const first = remaining.shift(), cluster = [first];
       for (let i = 0; i < remaining.length;) {
         const next = remaining[i];
-        if (Math.abs(first.y - next.y) <= Math.min(first.ry, next.ry) * .75 && Math.abs(first.x - next.x) < Math.max(first.rx, next.rx) * 1.2) cluster.push(...remaining.splice(i, 1));
+        if (Math.abs(first.y - next.y) <= Math.min(first.ry, next.ry) * .75) cluster.push(...remaining.splice(i, 1));
         else i++;
       }
       if (cluster.length < 2) continue;
@@ -85,17 +73,6 @@ export function layoutCoverageZones(players, shown, positions, width, scale, los
         zone.ry = zone.rx * zone.aspect;
       });
     }
-  }
-  // A new job never slides the starting play's zones; it moves beside them. A
-  // drop that reaches a deep zone overlaps it instead of leaving its own lane.
-  for (const zone of zones.filter(z => z.lane && !z.stock)) {
-    const near = zones.find(z => z.stock && z.lane && Math.abs(z.x - zone.x) < zone.rx * .9 && Math.abs(z.y - zone.y) < zone.ry * 1.4);
-    if (!near) continue;
-    const away = zone.x === near.x ? (zone.x < (left + right) / 2 ? 1 : -1) : Math.sign(zone.x - near.x);
-    const fits = x => x >= left + zone.rx && x <= right - zone.rx
-      && !zones.some(z => z !== zone && Math.abs(z.x - x) < z.rx * .5 && Math.abs(z.y - zone.y) < z.ry);
-    const spot = [1.3, -1.3, .6, -.6].map(step => near.x + away * zone.rx * step).find(fits);
-    if (spot !== undefined) zone.x = spot;
   }
   return zones.map(({ id, job, group, depth, explicit, x, y, rx, ry }) => ({ id, job, group, depth, explicit, x, y, rx, ry }));
 }

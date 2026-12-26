@@ -256,29 +256,11 @@ function coverageStructure(play, coverageName) {
   if (play.badge === 'MAN' && play.deep >= 2) return 'two-man';
   if (play.badge === 'MAN') return 'one-man';
   if (getCoverageResponsibilities(play, coverageName)?.pole) return 'tampa-two';
-  // The catalog stores this shell as both '6' and 6.
-  if (String(play.shell) === '6') return 'split-field-six';
+  if (play.shell === '6') return 'split-field-six';
   if (play.deep >= 4) return 'quarters';
   if (play.deep === 3) return play.badge === 'MATCH' ? 'three-match' : 'three-zone';
   if (play.deep === 2) return 'two-zone';
   return 'other';
-}
-
-function manGrade(play, scenario) {
-  if (!(play?.man >= 4)) return null;
-  if (scenario.id === 'rpo') return { grade: play.und > 0 ? 60 : 56,
-    support: 'Man coverage takes the read-side throw away, so nobody has to play both the run and the pass.',
-    concession: 'A rub route or a quarterback keep attacks man; keep a defender on the quarterback.' };
-  if (scenario.id === 'quick') return { grade: play.rush >= 6 ? 50 : play.deep >= 2 ? 66 : play.und > 0 ? 64 : 58,
-    support: 'Tight man coverage contests the first throw instead of rallying to it.',
-    concession: 'Stacks and rub routes can free a receiver right away.' };
-  if (scenario.id === 'sideline') return { grade: play.deep >= 2 ? 62 : 58,
-    support: 'Each receiver is covered, so the short and deep sideline routes do not share one defender.',
-    concession: 'A corner beaten at the break has no help underneath.' };
-  if (scenario.id === 'vertical' && !['seam', 'mixed'].includes(scenario.attack)) return { grade: play.deep >= 2 ? 72 : play.deep === 1 ? 44 : 12,
-    support: play.deep >= 2 ? 'Two deep safeties help over the top of man coverage.' : play.deep === 1 ? 'One deep safety can help on one side of the field.' : 'Nobody is deep; the rush has to win first.',
-    concession: play.deep === 0 ? 'There is no deep help behind a beaten defender.' : 'A receiver who wins away from the deep help has a big play.' };
-  return null;
 }
 
 function gradeScenario(play, coverageName, scenario) {
@@ -300,11 +282,6 @@ function gradeScenario(play, coverageName, scenario) {
   const fit = getCoverageRunSupport(coverageName);
   const base = { grade: 55, support: 'The call has a neutral starting point against this threat.', concession: 'Be ready to help the defender the offense puts in conflict.' };
 
-  // Man carries receivers instead of spots, so it has real strengths against
-  // access throws, sideline high-lows and RPO passes. Rubs and QB runs stay costly.
-  const man = manGrade(play, scenario);
-  if (man) return man;
-
   if (scenario.id === 'vertical') {
     const grades = [12, 35, 60, 72, 82];
     let grade = structure === 'quarters' && play.badge === 'MATCH'
@@ -317,7 +294,7 @@ function gradeScenario(play, coverageName, scenario) {
       else if (structure === 'two-zone') seamGrade = 48;
       else if (responsibilities?.threeMatch) seamGrade = 76;
       else if (structure === 'three-zone' || structure === 'three-match') seamGrade = 66;
-      else if (structure === 'split-field-six') seamGrade = 68;
+      else if (responsibilities?.split) seamGrade = 68;
       else if (structure === 'quarters' && play.badge === 'MATCH') seamGrade = 82;
       grade = scenario.attack === 'mixed' ? Math.round((grade + seamGrade) / 2) : seamGrade;
       return { grade,
@@ -327,7 +304,7 @@ function gradeScenario(play, coverageName, scenario) {
             ? 'Two deep halves cap the outside throws; the inside seam still stresses the middle underneath defender.'
             : responsibilities?.threeMatch || (structure === 'quarters' && play.badge === 'MATCH')
               ? 'Match responsibilities can carry the inside vertical release; confirm the check against this formation.'
-              : structure === 'split-field-six'
+              : responsibilities?.split
                 ? 'The quarters side and half-field side answer seams differently; identify which side the offense attacks.'
                 : 'Deep middle help can cap a seam, but underneath collision and receiver distribution still matter.',
         concession: responsibilities?.pole
@@ -455,11 +432,7 @@ function gradeScenario(play, coverageName, scenario) {
     if (responsibilities?.cloud) return { grade: 58,
       support: 'The cloud corner layers the flat beneath deep help on the rotated side.',
       concession: 'Only the cloud side gets that structure; the attack side and drop depth are not known.' };
-    // One half plays like Cover 2 (58) and the other has no flat corner (50), so a
-    // split field sits between them. Cover 6 Willie's half-side corner is in man.
-    if (structure === 'split-field-six') return play.man > 0
-      ? { grade: 50, support: 'The half-field corner plays man under a deep half; nobody sits in the flat on that side.', concession: 'A flood-like high-low can stress one outside defender.' }
-      : { grade: 54, support: 'The half-field side includes a cloud corner with a deep cap.', concession: 'The offense can attack the opposite side, and the call side is not known.' };
+    if (structure === 'split-field-six') return { grade: 66, support: 'The half-field side includes a cloud corner with a deep cap.', concession: 'The offense can attack the opposite side, and the call side is not known.' };
     if (structure === 'two-zone' || structure === 'tampa-two') return { grade: 58, support: 'A flat defender and deep half can layer the sideline.', concession: 'A high-low combination can still force that flat defender to choose.' };
     return { grade: 50, support: 'The exact curl/flat depth and sideline leverage are not stored.', concession: 'A flood-like high-low can stress one outside defender.' };
   }

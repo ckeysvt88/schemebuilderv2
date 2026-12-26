@@ -72,7 +72,7 @@ test('bias shifts run/pass threat weight monotonically without inventing a run d
   }
 });
 
-test('all 1,258 validated plays receive bias-aware matchup evaluation without changing their counts', () => {
+test('all 1,245 validated plays receive bias-aware matchup evaluation without changing their counts', () => {
   const before = JSON.stringify(PLAYS);
   let count=0; const seen=new Set();
   for (const [formation,plays] of Object.entries(PLAYS)) for (const play of plays) {
@@ -88,7 +88,7 @@ test('all 1,258 validated plays receive bias-aware matchup evaluation without ch
     const fit=getCoverageRunSupport(play.n);
     assert.ok(fit.fitIn>=0 && fit.fitOut>=0);
   }
-  assert.equal(count,1258);assert.equal(seen.size,71);
+  assert.equal(count,1245);assert.equal(seen.size,71);
   assert.equal(JSON.stringify(PLAYS),before);
 });
 
@@ -170,7 +170,7 @@ test('every macro checks every exact catalog play across four situations; none r
     if(['deep','deepInside','playAction'].includes(plan.profile)&&play.deep<2)assert.equal(plan.ready,false);
     if(plan.ready)assert.ok(plan.compatible&&plan.settings.length);
   }
-  assert.equal(evaluated,311984);
+  assert.equal(evaluated,308760);
   assert.equal(JSON.stringify(PLAYS),before);
 });
 
