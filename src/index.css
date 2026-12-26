@@ -212,7 +212,7 @@ button, label { user-select: none; -webkit-user-select: none; }
   }
 }
 
-/* Offensive look: one compact row that opens a list. */
+/* Shared compact toolbar: centered selections, green situation, blue formation. */
 .plan-toolbar {
   --toolbar-blue: #8bb9eb;
   margin-bottom: 12px;
@@ -220,59 +220,74 @@ button, label { user-select: none; -webkit-user-select: none; }
   border-radius: var(--r-md);
   background: var(--color-surface-1);
 }
-[data-theme="light"] .plan-toolbar { --toolbar-blue: #315f8e; }
+.plan-toolbar__row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 .plan-toolbar__trigger {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 34px 12px 14px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 7px 20px;
   border: 0;
-  border-radius: var(--r-md);
-  background: transparent;
   color: var(--color-text-1);
-  text-align: left;
+  text-align: center;
   cursor: pointer;
 }
-.plan-toolbar__label { font: 600 13px/1.3 var(--font-sans); color: var(--color-text-3); }
-.plan-toolbar__value { font: 700 15px/1.3 var(--font-sans); overflow-wrap: anywhere; }
-.plan-toolbar__composition { font: 400 13px/1.4 var(--font-sans); color: var(--color-text-2); }
-.plan-toolbar__chevron { position: absolute; right: 12px; top: 50%; margin-top: -11px; font-size: 16px; color: var(--color-text-2); transition: transform 320ms ease; }
+.plan-toolbar__situation {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--color-success) 16%, var(--color-surface-1)), color-mix(in srgb, var(--color-success) 5%, var(--color-surface-1)));
+  border-radius: var(--r-md) 0 0 var(--r-md);
+}
+.plan-toolbar__formation {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--toolbar-blue) 12%, var(--color-surface-1)), color-mix(in srgb, var(--toolbar-blue) 5%, var(--color-surface-1)));
+  border-left: 1px solid var(--color-border);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+.plan-toolbar[data-expanded="true"] .plan-toolbar__row { border-bottom: 1px solid var(--color-border); }
+.plan-toolbar[data-expanded="true"] .plan-toolbar__trigger { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.plan-toolbar__label { font: 700 12px/1.3 var(--font-sans); }
+.plan-toolbar__situation .plan-toolbar__label { color: var(--color-success); }
+.plan-toolbar__formation .plan-toolbar__label { color: var(--toolbar-blue); }
+.plan-toolbar__value { font: 800 15px/1.3 var(--font-sans); overflow-wrap: anywhere; }
+.plan-toolbar__composition { display: block; font: 600 12px/1.4 var(--font-sans); color: var(--color-text-2); }
+.plan-toolbar__chevron { position: absolute; right: 7px; top: 50%; margin-top: -8px; font-size: 16px; color: var(--color-text-2); transition: transform 320ms ease; }
 .plan-toolbar__trigger[aria-expanded="true"] .plan-toolbar__chevron { transform: rotate(180deg); }
 .plan-toolbar__reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms cubic-bezier(.4, 0, .2, 1); }
 .plan-toolbar__reveal[data-open="true"] { grid-template-rows: 1fr; }
 .plan-toolbar__clip { min-height: 0; overflow: hidden; }
-.plan-toolbar__heading { margin: 4px 12px 0; font: 600 13px/1.4 var(--font-sans); color: var(--color-text-3); }
-.plan-toolbar__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px 10px 10px; }
+.plan-toolbar__options { display: grid; gap: 6px; padding: 10px; }
+.plan-toolbar__formations, .plan-toolbar__situations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .plan-toolbar__options button {
   min-width: 0;
-  min-height: 48px;
-  padding: 7px 10px;
+  min-height: 44px;
+  padding: 8px;
   border: 1px solid var(--color-border);
   border-radius: var(--r-sm);
   background: var(--color-surface-2);
   color: var(--color-text-1);
-  text-align: left;
-  font: 600 14px/1.3 var(--font-sans);
+  text-align: center;
+  font: 700 13px/1.4 var(--font-sans);
   cursor: pointer;
 }
-.plan-toolbar__options .plan-toolbar__composition { display: block; font-size: 12px; }
 .plan-toolbar__options button[aria-pressed="true"] { border-color: var(--toolbar-blue); background: color-mix(in srgb, var(--toolbar-blue) 12%, var(--color-surface-1)); }
+.plan-toolbar__situations button[aria-pressed="true"] { border-color: var(--color-success); background: var(--color-surface-success); }
 .plan-toolbar button:focus-visible { outline: 2px solid var(--toolbar-blue); outline-offset: -3px; }
+@media (max-width: 400px) {
+  .plan-toolbar__trigger { padding: 7px 18px; }
+  .plan-toolbar__value { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-toolbar__reveal, .plan-toolbar__chevron { transition: none; }
+}
 
-/* Down and distance: always in thumb reach on the Plan screen. */
-.situation-bar { position: fixed; z-index: 85; left: 0; right: 0; bottom: var(--nav-total); background: var(--nav-bg-color); border-top: 1px solid var(--color-gold-border); }
-.situation-bar__row { display: flex; gap: 3px; max-width: 720px; margin: 0 auto; padding: 5px 6px; }
-.situation-bar button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 2px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--color-text-1); font: 600 14px var(--font-sans); cursor: pointer; }
-.situation-bar button[aria-pressed="true"] { border-color: var(--color-gold); background: var(--color-gold-surface); font-weight: 700; }
-.situation-bar button:disabled { color: var(--color-text-3); opacity: .55; cursor: default; }
-.situation-bar button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: -2px; }
-.situation-bar__divider { width: 1px; margin: 8px 2px; background: var(--color-border); }
-@media (max-width: 374px) { .situation-bar button { font-size: 13px; } }
-@media (prefers-reduced-motion: reduce) { .plan-toolbar__reveal, .plan-toolbar__chevron { transition: none; } }
+[data-theme="light"] .plan-toolbar { --toolbar-blue: #315f8e; }
+.plan-toolbar__choice-column { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.plan-toolbar__column-title { padding-bottom: 6px; border-bottom: 1px solid var(--color-border); text-align: center; font: 700 12px/1.4 var(--font-sans); color: var(--color-text-1); }
+.plan-toolbar__options button:disabled { opacity: .45; cursor: default; }
+.plan-toolbar__distance-hint { text-align: center; font: 400 12px/1.4 var(--font-sans); color: var(--color-text-2); }
+
 
 /* Shared by the Scout and Plan playbook popups. */
 .playbook-choice-grid {

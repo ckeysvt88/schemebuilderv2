@@ -6,7 +6,6 @@ import { createPortal } from 'react-dom';
 import { TRAITS } from '../data/traits.js';
 import PlaybookModal from './PlaybookModal.jsx';
 import { FDB } from '../data/formations.js';
-import PlayDiagram from './playDiagram/PlayDiagram.jsx';
 
 const ICONS = {
   runStyle:   '🏃',
@@ -96,7 +95,6 @@ export default function ScoutScreen({
 
             <div style={{ background: "var(--color-bg)", border: "1px solid var(--color-border-subtle)", borderRadius: "var(--r-md)", padding: "12px 13px", marginBottom: 18 }}>
               <div style={{ fontSize: 12.5, color: "var(--color-text-2)", lineHeight: 1.55, marginBottom: 10 }}>{onboarding.body}</div>
-              {onboarding.play && <div style={{ marginBottom: 12 }}><PlayDiagram {...onboarding.play} tall /></div>}
               {onboarding.points.map(point => (
                 <div key={point} style={{ display: "flex", gap: 8, fontSize: 12.5, color: "var(--color-text-2)", lineHeight: 1.5, marginTop: 7 }}>
                   <span style={{ color: "var(--color-gold)", flexShrink: 0 }}>▸</span>
@@ -174,7 +172,7 @@ export default function ScoutScreen({
                 </label>
               </div>
             </div>
-            {importMsg && <div role="status" style={{ fontSize: 12, color: importMsg.startsWith("✗") ? "var(--color-danger)" : "var(--color-success)", marginBottom: 8 }}>{importMsg}</div>}
+            {importMsg && <div style={{ fontSize: 11, color: "var(--color-success)", marginBottom: 8, fontFamily: "var(--font-mono)" }}>{importMsg}</div>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {Object.keys(profiles).map(n => (
                 pendingDelete === n ? (
@@ -355,14 +353,6 @@ export default function ScoutScreen({
               Save Opponent Profile
             </button>
           )}
-
-          {Object.keys(profiles).length === 0 && <>
-            <label style={{ minHeight: 44, display: 'inline-flex', alignItems: 'center', fontSize: 12, color: 'var(--color-text-3)', textDecoration: 'underline', cursor: 'pointer' }}>
-              Import saved opponents
-              <input type="file" accept=".json" onChange={importProfiles} style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} />
-            </label>
-            {importMsg && <div role="status" style={{ fontSize: 12, color: importMsg.startsWith('✗') ? 'var(--color-danger)' : 'var(--color-text-2)' }}>{importMsg}</div>}
-          </>}
 
           {/* ── Primary CTA ── */}
           <button

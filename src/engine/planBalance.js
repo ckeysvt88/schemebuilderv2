@@ -1,6 +1,6 @@
 import { describe, eligible } from './plannedCallMix.js';
 
-export const PLAN_SITUATIONS = [[1,2],[1,5],[1,10],[2,2],[2,5],[2,9],[3,2],[3,5],[3,10],[4,1],[4,5],[4,10]];
+export const PLAN_SITUATIONS = [[1,2],[1,5],[1,10],[2,2],[2,5],[2,9],[3,2],[3,5],[3,10],[4,1],[4,5],[4,7]];
 export const PLAN_BALANCE_POLICY = Object.freeze({ maxFitLoss: 4, repeatCost: 2, familyCost: 0.35 });
 const tempoTags = ['no_huddle', 'hurry_up', 'tempo_shift'];
 export function foundationCandidates(result, traits) {

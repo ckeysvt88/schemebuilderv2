@@ -69,8 +69,7 @@ test('situational objectives change the personalized alternative and remain full
   const longChoice = long.find(call => call.isPlayerChoice);
   const shortChoice = short.find(call => call.isPlayerChoice);
   assert.ok(longChoice.optionRoles.some(role => role.id === 'safe'));
-  // CK 2026-12-25: short yardage no longer overrides the best matchup.
-  assert.ok(shortChoice.optionRoles.some(role => role.id === 'overall'));
+  assert.ok(shortChoice.optionRoles.some(role => role.id === 'run'));
   for (const choice of [longChoice, shortChoice]) {
     assert.equal(choice.personalFit.style + choice.personalFit.userPosition + choice.personalFit.situation, choice.personalFit.total);
     assert.match(choice.personalFit.basis, /not a gameplay success probability/);
@@ -99,8 +98,7 @@ test('mixed-run choice keeps Best Overall and explains its split support', () =>
   assert.ok(options[0].optionRoles.some(role => role.id === 'overall'));
   const run = options.find(call => call.optionRoles.some(role => role.id === 'run'));
   assert.equal(run.name, 'Cover 6');
-  assert.equal(run.isPlayerChoice, false);
-  assert.equal(options[0].isPlayerChoice, true);
+  assert.equal(run.isPlayerChoice, true);
   const reason = run.optionRoles.find(role => role.id === 'run').reason;
   assert.match(reason, /quarters-side safety/i);
   assert.match(reason, /Cover 2-side corner/);

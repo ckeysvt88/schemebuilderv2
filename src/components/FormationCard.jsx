@@ -1,4 +1,3 @@
-import { PlayThumb } from './playDiagram/PlayDiagram.jsx';
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -118,7 +117,7 @@ function BooksSheet({ fm, books, active, onClose }) {
   );
 }
 
-export default function FormationCard({ fm, onSelect, isSelected, myBook, diagrams }) {
+export default function FormationCard({ fm, onSelect, isSelected, myBook }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const ordered = orderBooks(fm.books, myBook);
   const visible = ordered.slice(0, 3);
@@ -185,7 +184,7 @@ export default function FormationCard({ fm, onSelect, isSelected, myBook, diagra
               </span>
             )}
           </div>
-          <div style={{ display: myBook === "All" ? "flex" : "none", flexWrap: "wrap", gap: 5, marginTop: 2, alignItems: "center" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 2, alignItems: "center" }}>
             {visible.map(b => (
               <span key={b} style={{
                 fontSize: 10.5, fontWeight: b === myBook ? 700 : 600, fontFamily: "var(--font-mono)",
@@ -225,11 +224,11 @@ export default function FormationCard({ fm, onSelect, isSelected, myBook, diagra
         </div>
       </div>
 
-      {fm.recommendedCoverage && <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 136px) minmax(0, 1fr)", gap: 12, alignItems: "center", marginTop: 8 }}>
-        <PlayThumb data={diagrams} formation={fm.name} call={fm.personalizedCoverage || fm.recommendedCoverage} />
-        <div style={{ gridColumn: 2, lineHeight: 1.4 }}>
-          <div style={{ fontSize: 15, fontWeight: 600, color: "var(--color-text-1)" }}>{fm.personalizedCoverage || fm.recommendedCoverage}</div>
-          {fm.personalizedCoverage && fm.personalizedCoverage !== fm.recommendedCoverage && <div style={{ fontSize: 13, color: "var(--color-text-3)" }}>Picked for you. Best overall: {fm.recommendedCoverage}</div>}
+      {fm.recommendedCoverage && <div style={{ fontSize: 12, color: "var(--color-text-2)", marginTop: 6, lineHeight: 1.45 }}>
+        <div><strong>Best overall:</strong> {fm.recommendedCoverage}</div>
+        <div style={{ color: "var(--color-gold)", display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <span><strong>Best for you:</strong> {fm.personalizedCoverage || fm.recommendedCoverage}</span>
+          {fm.personalizedRole && <span style={{ fontSize: 9, padding: "1px 5px", border: "1px solid var(--color-gold)", borderRadius: 4, fontFamily: "var(--font-mono)", fontWeight: 800 }}>{fm.personalizedRole}</span>}
         </div>
       </div>}
 

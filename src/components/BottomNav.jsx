@@ -72,7 +72,7 @@ const TABS = [
   },
   {
     id: "playart",
-    label: "Play Builder",
+    label: "Play Art",
     icon: (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="5" cy="17" r="2" />

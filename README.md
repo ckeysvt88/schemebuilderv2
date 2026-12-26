@@ -23,17 +23,17 @@ Selecting a team resets run/pass tendency to **Balanced**: the preset describes 
 | Area | Current capabilities |
 |---|---|
 | **Scout and Teams** | Manual tendencies, seven-level run/pass tendency, 138 team presets, saved opponent profiles, import/export, and in-game Adjust. |
-| **Plan** | A play diagram on every call that has one, with your defender marked and a tap for any defender's job. A down-and-distance bar stays above the menu. Personalized exact-call rankings, four layouts, a compact call mix, setup and coaching, optional match checks, and situation-aware alternatives. |
+| **Plan** | Personalized exact-call rankings, four layouts, a compact call mix, setup and coaching, optional match checks, and situation-aware alternatives. |
 | **Call Sheet** | Two-page PDF, in-app preview with zoom, export-only editor, iPhone/iPad sharing, and direct desktop download. |
 | **Compare** | Two-playbook comparison, shared/unique formations, and alphabetical scrolling school lists for each defensive playbook. |
 | **Find my playbook** | Browse formation families, set Must have/Optional priorities, see ranked matches, and compare two playbooks in a grid. |
-| **Forms** | Personnel and alignment reference. **Play Art** opens every play in the formation, filtered by man, zone, match, or blitz; tap one to enlarge it and customize it. **Customize** opens a blank canvas of the formation. Also strengths/risks, formation comparison overlays, and links to Customize and Match Responsibilities. |
+| **Forms** | Personnel and alignment reference, strengths/risks, formation comparison overlays, and links to Customize and Match Responsibilities. |
 | **Macros** | 62 problem-based adjustment recipes; select up to 10 for a reference loadout with setup, user responsibilities, and tradeoffs. |
-| **Play Builder** | Start from any diagrammed play or a blank canvas. Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
-| **Match Responsibilities** | Animated, release-dependent examples for six called-coverage contexts and 17 named concepts, with playback, scrubbing, and full rule explanations. |
+| **Play Art — Beta** | Custom defensive canvases, defender assignments, alignment, zone drops, shading, rush controls, Before/After, and saved macros with cross-formation Apply here. |
+| **Match Responsibilities — Beta** | Animated, release-dependent examples for six called-coverage contexts and 17 named concepts, with playback, scrubbing, and full rule explanations. |
 | **Notes and call tests** | Opponent notes, drive entries, and manual Test This Call observations. These records do not automatically train the engine. |
 
-The catalog contains **72 formation reference entries**, **1,258 plays across 71 formations**, and **31 named defensive playbooks**. **Prevent 3-Deep** is reference-only without an exact-play inventory or customizable canvas. All is an aggregate filter, not a 32nd playbook. Counts describe the current dataset, not guaranteed coverage of every item in the game.
+The catalog contains **72 formation reference entries**, **1,245 plays across 71 formations**, and **31 named defensive playbooks**. **Prevent 3-Deep** is reference-only without an exact-play inventory or customizable canvas. All is an aggregate filter, not a 32nd playbook. Counts describe the current dataset, not guaranteed coverage of every item in the game.
 
 ## Planning and recommendations
 
@@ -57,10 +57,6 @@ The mix contains up to four meaningful answers: **Foundation**, coverage **Varia
 One shared service supplies the live plan, call details, share text, and PDF recommendations. It combines observed threats, run/pass tendency, current personnel, playbook inventory, exact-call evidence, coverage and run support, down/distance purpose, user preference, and objective.
 
 - Situations distinguish early-down balance, second-and-short shot risk, short conversion downs, and long conversion downs. A short distance does not automatically mean an all-out blitz.
-- **Owner play-calling policy** lives in `src/engine/callPolicy.js`, apart from matchup grades, and shows in each score's breakdown:
-  - Fourth and 1 or 2 favors Cover 3 Buzz from a heavy front, with pressure as the second call when a safe one fits. 4-3 Even 6-1 is the only front with seven in the box that lists Cover 3 Buzz.
-  - Man coverage is graded for what it does well (quick game, sideline routes, RPO passes) and gets a slot in the mix when it fits. Man playbooks favor man calls.
-  - Third or fourth and 7+ may add one five-man pressure with three deep as a change-up. Those calls never lead. Cover 0 and Cover 1 stay off long downs.
 - Defensive-back counts influence personnel fit. A base front is not assumed suitable for a pass-heavy spread merely because its general tags score well. **3-4 Grizzly is categorized as Pressure**; each call's actual rush count determines whether it sends extra rushers.
 - The engine reviews twelve situational foundations together and may select an eligible alternative within **four fit points** to reduce repeated exact calls and coverage structures. Scores are not altered to manufacture variety.
 - Variation must change meaningful responsibilities, not just the formation's name. Tempo restricts alternatives to one formation; other package changes require checking substitutions and available audibles.
@@ -110,12 +106,12 @@ The **Find my playbook** topic in Scout → Guide walks through the same steps a
 
 Team headers use full primary/secondary colors with contrasting text. Expanded light-mode details use a muted secondary color, or muted primary when secondary is white; the surrounding border remains consistent with the app theme.
 
-## Play Builder
+## Play Art — Beta
 
-Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. **Starting play** opens a picker with a diagram of every stock play (1,258 in all); Before then shows that play, and Reset returns to it. The field uses the same art as the play diagrams. Tap a defender to pick his job from a sheet above the menu. Starting over keeps the edits it replaced for that visit under **Bring back my last edits**. Diagrams are drawn from assignment data in `src/data/playDiagrams.js`; no game images ship with the app. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
+Choose **Family → Formation** and tap a defender. All **71 customizable formations** start from Custom: LOS defensive tackles and edge players show standard rush; coverage players start unassigned. Reset restores that baseline. There is no selectable stock-play library or original-image panel. Limited authored call data remains internally for existing saved macros and verified starting-look explanations.
 
 - **Assignments:** supported zones, man labels, spies, rushes, blitzes, and contain. Man labels do not link to offensive receivers on this custom canvas; set matchups in the game.
-- **Zone drops:** Default or 0–30 yards in five-yard increments for flats, curl flats, and hooks. Hooks applies to Hook Curl, Vertical Hook, and 3 Rec Hook; Middle Read retains its Cover 2-specific depth. The groups match the game's menus: Flats moves hard flat, cloud flat, and soft squat; Curl flats moves curl, seam, and quarter flats. Each menu names the defenders it moves. A menu with no matching zone says so and offers the other flat menu. A numeric drop changes depth only and is labeled on the zone. Drops, shading, alignment, and line technique carry over when the starting play changes; stunts, contain, and point of attack do not.
+- **Zone drops:** Default or 0–30 yards in five-yard increments for flats, curl flats, and hooks. Hooks applies to Hook Curl, Vertical Hook, and 3 Rec Hook; Middle Read retains its Cover 2-specific depth.
 - **Alignment:** corner/safety depth and width, linebacker shifts, and Show Blitz. Secondary Show Blitz moves safeties to six yards while retaining corner positions.
 - **Rush controls:** front technique, point of attack, compatible stunts, and left/right/both-edge contain. When a stunt and contain need the same defender, the latest selection takes priority.
 - **Before / After:** Before is read-only; After edits the macro. Show changes starts off. Saving during a preview saves the full current macro. The redundant custom-canvas change list and Step through controls are removed.
@@ -136,11 +132,11 @@ Smooth green/red gradients show qualitative benefit/risk, with an intensity slid
 - Pre-snap view uses eligible position overlays. Before hides overlays; After restores the chosen display. A centered zone uses its owner's side when available; if both are centered, inside/outside is not guessed.
 - Underneath/Overtop slightly shifts supported linebacker Hook Curl landmarks; explicit numeric hook depth wins. Other zone sizes and pre-snap positions do not change. The offset is illustrative.
 
-Play Builder macros do not automatically alter planner scores or execute in-game adjustments. **Report a bug** opens an email to help@schemebuilders.com with the setup included.
+Play Art macros do not automatically alter planner scores or execute in-game adjustments. **Report a bug** opens an email to help@schemebuilders.com with the setup included.
 
-## Match Responsibilities
+## Match Responsibilities — Beta
 
-Open from **Play Builder** or **Forms**. Select called coverage, offensive look, available check, and receiver releases. Play/pause/replay at fixed **2×**, scrub, jump between stages, follow a role, or flip the field. Reduced-motion preferences disable automatic playback while preserving manual controls.
+Open from **Play Art** or **Forms**. Select called coverage, offensive look, available check, and receiver releases. Play/pause/replay at fixed **2×**, scrub, jump between stages, follow a role, or flip the field. Reduced-motion preferences disable automatic playback while preserving manual controls.
 
 The first **Match Adjustment** disclosure is gold and **collapsed by default**, including when the check changes. Descriptions include inherited rules, so Bingo can be understood without jumping to Box. The old Menu coverage & sources section is removed; source metadata remains in code and documentation.
 
@@ -156,9 +152,9 @@ These are schematic teaching examples for the relevant coverage group, not a ful
 
 On iPhone, use Safari → Share → Add to Home Screen. Other supported browsers offer Install/Add to Home Screen. The service worker caches the app shell and visited assets; this is not a guarantee every unvisited feature works offline.
 
-Profiles, notes, observations, preferences, macro loadouts, and Play Builder saves are browser-local and do not sync between devices. Active navigation/scouting is additionally restored through session storage. **Profile Export/Import backs up opponent profiles, not all app data or Play Art macros.** Localhost and the live domain have separate storage.
+Profiles, notes, observations, preferences, macro loadouts, and Play Art saves are browser-local and do not sync between devices. Active navigation/scouting is additionally restored through session storage. **Profile Export/Import backs up opponent profiles, not all app data or Play Art macros.** Localhost and the live domain have separate storage.
 
-Coverage Lab, a My Defense workspace, public Play Builder macro sharing, automatic live tendency tracking, and prototype workload/RPO controls are **not shipped features**. Review files do not make a feature live.
+Coverage Lab, a My Defense workspace, public Play Art macro sharing, automatic live tendency tracking, and prototype workload/RPO controls are **not shipped features**. Review files do not make a feature live.
 
 ## Development
 
@@ -197,7 +193,7 @@ The app uses React 19, Vite 8, JavaScript, CSS/SVG, React PDF, and PDF.js. `src/
 
 GitHub Actions deploys `main` to [schemebuilders.com](https://schemebuilders.com) through GitHub Pages. Deployment runs locked install, a high-severity dependency audit, tests, and build. `public/CNAME` defines the domain. Review workflow definitions before assuming a particular check runs on every push.
 
-The November 10 documentation review rechecked the dataset and ran the regression suite/build. All 338 tests at that time and the production build passed; prior match visual-validation scope is recorded in [the research audit](docs/MATCH_COVERAGE_RESEARCH_2026_10.md). A successful build may still report a large-chunk warning; performance splitting remains follow-up work.
+The November 10 documentation review rechecked the dataset and ran the regression suite/build. All 338 tests and the production build passed; prior match visual-validation scope is recorded in [the research audit](docs/MATCH_COVERAGE_RESEARCH_2026_10.md). A successful build may still report a large-chunk warning; performance splitting remains follow-up work.
 
 ## Contributing and accuracy
 

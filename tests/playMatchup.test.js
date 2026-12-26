@@ -185,8 +185,7 @@ test('owner validation covers every catalog record and enables its exact assignm
     for (const play of plays) {
       const evidence = getPlayAssignmentEvidence(formation, play.n, play);
       assert.ok(evidence, `${formation}: ${play.n}`);
-      assert.match(evidence.validationMethod, /^(Owner-confirmed catalog assignments|Corrected against the owner’s play-call screenshots|Read from the play art on cfb\.fan)$/);
-      assert.match(evidence.confirmedOn, /^2026-(09-15|12-25)$/);
+      assert.equal(evidence.validationMethod, 'Owner-confirmed catalog assignments');
       const call = evaluateCoverage({ name: play.n }, play, ['mobile_qb'], 70, evidence);
       assert.equal(call.matchup.status, 'verified');
       assert.deepEqual([call.matchup.facts.rushers, call.matchup.facts.contain, call.matchup.facts.spy,
@@ -195,7 +194,7 @@ test('owner validation covers every catalog record and enables its exact assignm
       count++;
     }
   }
-  assert.equal(count, 1258);
+  assert.equal(count, 1245);
   assert.equal(Object.keys(PLAYS).length, 71);
 });
 

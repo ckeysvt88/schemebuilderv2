@@ -23,9 +23,7 @@ export const PERSONAL_CALL_WEIGHTS = Object.freeze({
   }),
   situation: Object.freeze({
     '3lg': { safe: 10 },
-    // Small nudge only. At 10 and 6 this overrode the matchup and put four-deep
-    // calls first on 4th and 1.
-    '3sh': { run: 1, quick: 1 },
+    '3sh': { run: 10, quick: 6 },
     '3md': { quick: 6, overall: 3 },
   }),
 });
