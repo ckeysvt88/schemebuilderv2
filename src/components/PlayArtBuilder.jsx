@@ -39,7 +39,7 @@ export default function PlayArtBuilder({ initialFormation, initialCall, blank = 
 
   const plays = start && data ? Object.keys(data.DIAGRAMS[start.formation]?.plays || {}) : [];
   const players = start?.play ? decodePlay(data, start.formation, start.play) : null;
-  const pick = call => { app.current?.startFrom(call); setPicking(false); };
+  const pick = call => { app.current?.startFrom(call, { keepTeam: true }); setPicking(false); };
   return <>
     <section id="sb-play-art" ref={root} hidden={responsibilities!==null} aria-label="Play Builder" />
     {start?.slot && plays.length > 0 && createPortal(<button type="button" className="nm-start" onClick={() => setPicking(true)}>

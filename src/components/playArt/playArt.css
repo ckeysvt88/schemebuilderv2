@@ -61,6 +61,13 @@
 #sb-play-art .nm-zone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #sb-play-art .nm-zone select{padding:9px 3px}
 #sb-play-art .nm-zone .nm-sub{margin-top:8px;font-size:11px}
+#sb-play-art .nm-drop label>span{display:flex;align-items:center;gap:6px}
+#sb-play-art .nm-drop-dot{width:12px;height:8px;border-radius:50%;flex:none}
+#sb-play-art .nm-drop-who{margin:4px 0 2px;font-size:12px;line-height:1.35;color:var(--nm-muted)}
+#sb-play-art .nm-drop-who.nm-none{font-style:italic}
+#sb-play-art .nm-drop-note{margin:8px 0 0;padding:10px 12px;border:1px solid var(--nm-gold);border-radius:8px;font-size:13px}
+#sb-play-art .nm-drop-note p{margin:0 0 8px}#sb-play-art .nm-drop-note p:last-child{margin:0}
+#sb-play-art .nm-drop-note button{width:100%}
 
 /* Align action controls to the select itself, below the field label. */
 #sb-play-art .nm-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px}
@@ -166,6 +173,7 @@
 #sb-play-art .nm-field{height:auto;border:0;border-radius:10px;background:var(--nm-turf)}
 #sb-play-art .nm-field svg{height:100%}
 #sb-play-art .nm-field svg .nm-name-tag{font:600 10px var(--font-sans);fill:#dbe8e0;paint-order:stroke;stroke:#0a1612;stroke-width:2.5px;stroke-linejoin:round}
+#sb-play-art .nm-field svg .nm-depth-tag{font:700 10px var(--font-sans);fill:#fff;paint-order:stroke;stroke:#0a1612;stroke-width:3px;stroke-linejoin:round}
 #sb-play-art .nm-player .nm-glyph{display:none}
 #sb-play-art .nm-player[aria-pressed=true]:after{width:26px;height:26px;border:2.5px solid #ffc83d}
 #sb-play-art .nm-player.nm-changed:before{width:26px;height:26px;border-color:#ffc83d}
