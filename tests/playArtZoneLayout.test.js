@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultDrop, layoutCoverageZones } from '../src/components/playArt/zoneLayout.js';
+import { defaultDrop, dropTargets, layoutCoverageZones, zoneGroup } from '../src/components/playArt/zoneLayout.js';
 import { PLAY_ART_FORMATIONS } from '../src/components/playArt/catalog.js';
+import { PLAYS } from '../src/data/plays.js';
+import * as diagrams from '../src/data/playDiagrams.js';
+import { decodePlay, toBuilderAssignments } from '../src/components/playDiagram/diagram.js';
 
 function setup(players, overrides = {}) {
   return { a: Object.fromEntries(players.map(([id, x]) => [id, { job: 'blank', area: x < 50 ? 'left' : 'right', shade: 'default', ...overrides[id] }])),
@@ -110,4 +113,32 @@ test('shading biases only LB hook curls; numeric drops stay authoritative', () =
   }
   state.zones.shading='underneath';state.zones.hooks='15';
   assert.equal(draw(players,state).find(z=>z.id==='SLB1').depth,15);
+});
+
+test('drop menus use the game groups and name the defenders they move', () => {
+  const groups = { flats: ['hard', 'cloud', 'soft'], curls: ['curl', 'seam', 'quarterflat'], hooks: ['hook', 'vertical', 'rec3'] };
+  for (const [group, jobs] of Object.entries(groups)) for (const job of jobs) assert.equal(zoneGroup(job), group, job);
+  const players = [['CB1', 10, 40, 'cb'], ['SLB2', 60, 45, 'lb'], ['DT', 55, 63, 'dl'], ['FS', 40, 20, 's']];
+  const { a } = setup(players, { CB1: { job: 'third' }, SLB2: { job: 'curl' }, DT: { job: 'curl' }, FS: { job: 'hook' } });
+  assert.deepEqual(dropTargets(players, a), { flats: [], curls: ['SLB2', 'DT'], hooks: ['FS'] });
+});
+
+test('every numeric drop lands on its yardage in every play, without stacking or leaving its side', () => {
+  const W = 398, LOS = 283, YARDS = 390 / 16;
+  for (const [formation, plays] of Object.entries(PLAYS)) for (const { n } of plays) {
+    const spots = decodePlay(diagrams, formation, n), a = toBuilderAssignments(spots, n), players = PLAY_ART_FORMATIONS[formation];
+    const at = Object.fromEntries(spots.map(p => [p.id, { x: p.x * W / 1000, y: p.y }]));
+    const landmarks = Object.fromEntries(spots.filter(p => p.ex !== undefined).map(p => [p.id, { x: p.ex * W / 1000, depth: (390 - p.ey) / 16 }]));
+    for (const [group, ids] of Object.entries(dropTargets(players, a))) if (ids.length) for (const yards of ['0', '5', '10', '15', '20', '25', '30']) {
+      const zones = { flats: 'default', curls: 'default', hooks: 'default', shading: 'default', [group]: yards };
+      const drawn = layoutCoverageZones(players, { a, zones, team: { sDepth: 'default' } }, at, W, LOS / Math.max(YARDS, +yards + 5), LOS, { margin: 4, stretch: 1.27, landmarks });
+      const moved = drawn.filter(z => z.group === group), label = `${formation} · ${n} · ${group} ${yards}`;
+      assert.deepEqual(moved.map(z => z.id).sort(), [...ids].sort(), label);
+      for (const z of moved) {
+        assert.equal(z.depth, Number(yards), label);
+        if (group !== 'hooks') assert.equal(z.x < W / 2, landmarks[z.id].x < W / 2, `${label} ${z.id} changed sides`);
+        assert.ok(!moved.some(o => o !== z && Math.abs(o.x - z.x) < z.rx * .5), `${label} ${z.id} is hidden`);
+      }
+    }
+  }
 });

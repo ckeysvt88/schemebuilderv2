@@ -39,7 +39,13 @@ test('group drops skip unmatched recipients and preserve their current settings'
   const baseline=base(),source=clone(baseline),target=base('3-4 Over');
   source.zones.hooks='15';target.a.MIKE.job='hook';target.zones.hooks='5';
   const result=applyMacroToFormation(source,baseline,target);
-  assert.equal(result.state.zones.hooks,'5');assert(result.skipped.some(s=>s.startsWith('hooks drops')));
+  assert.equal(result.state.zones.hooks,'5');assert(result.skipped.some(s=>s.startsWith('Hooks drop')));
+});
+test('a drop no zone uses yet still carries to the new formation',()=>{
+  const baseline=base(),source=clone(baseline);source.zones.flats='25';source.zones.curls='5';
+  const result=applyMacroToFormation(source,baseline,base('Nickel Wide'));
+  assert.equal(result.state.zones.flats,'25');assert.equal(result.state.zones.curls,'5');assert.equal(result.state.zones.hooks,'default');
+  assert.deepEqual(result.applied,['Flats drop','Curl flats drop']);
 });
 test('compatible stunts carry stock rush dependencies; incompatible fronts skip the stunt',()=>{
   const baseline=base();for(const p of formations[baseline.formation])if(['dl','edge'].includes(p[3]))baseline.a[p[0]].job='standardRush';

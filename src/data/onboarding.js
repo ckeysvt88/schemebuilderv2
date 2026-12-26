@@ -81,7 +81,8 @@ export const ONBOARDING_PAGES = [
     topic: 'Play Builder: alignments and rushes', icon: '↔️', title: 'Make the picture match your setup',
     body: 'Open Zone drops, Defensive line, or Player alignment & show blitz beneath the field. These controls change the play art.',
     points: [
-      'Set zone depth, CB and safety alignment, or shift linebackers. Secondary Show Blitz brings safeties to 6 yards; it does not move your corners.',
+      'Zone drops lists the defenders each menu moves. Flats moves blue zones, Curl flats moves purple, Hooks moves yellow. Your drops and alignment stay on when you change the starting play.',
+      'Set CB and safety alignment, or shift linebackers. Secondary Show Blitz brings safeties to 6 yards; it does not move your corners.',
       'Selecting a stunt or QB contain assigns the needed rushers. If both need the same defender, your latest choice takes priority. Unavailable stunts explain why.',
       'Assignments shows paths; Pre-snap shows alignment. The diagram illustrates the setup, not exact in-game movement.',
     ],
